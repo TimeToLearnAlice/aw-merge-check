@@ -362,14 +362,18 @@ def now() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
 
 
+def uncoloured(out: str) -> str:
+    return re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", out)
+
+
 def failures(out: str) -> list[str]:
-    plain = re.sub(r"\x1b\[[0-9;]*m", "", out)
+    plain = uncoloured(out)
     found = {m.strip() for p in FAILED for m in re.findall(p, plain, re.M)}
     return sorted(x for x in found if not x.startswith(("error: test failed", "error: 1 target", "error: could not")))
 
 
 def passed(out: str) -> int:
-    plain = re.sub(r"\x1b\[[0-9;]*m", "", out)
+    plain = uncoloured(out)
     return sum(int(next(g for g in m.groups() if g)) for m in COUNT.finditer(plain))
 
 
@@ -444,7 +448,7 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
             Path(f"logs/{label}-{name}.log").write_text(out[-400_000:], encoding="utf-8")
             res["checks"][name] = {"ok": rc == 0, "passed": passed(out), "failed": failures(out)[:40]}
             if rc and not res["checks"][name]["failed"]:
-                res["checks"][name]["tail"] = out.strip().split("\n")[-6:]
+                res["checks"][name]["tail"] = [x.strip() for x in uncoloured(out).strip().split("\n") if x.strip()][-6:]
         res["seconds"] = round(time.time() - t)
         return res
 

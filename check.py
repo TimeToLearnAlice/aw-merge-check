@@ -179,7 +179,7 @@ FAILED = [
     r"^\s*● (.+ › .+?)\s*$",  # jest
     r"^\s*(?:not ok \d+ - |✖ )(?!failing tests)(.+?)(?: \([\d.]+ms\))?$",  # node --test
     r"^(\S+ > .+) FAILED$",  # gradle
-    r"^(error(?:\[E\d+\]|:) .+)$",  # rustc
+    r"^(error(?:\[E\d+\])?: .+)$",  # rustc
     r"^(e: file\S+ .+)$",  # kotlinc
     r"^((?:src|test)\S+\(\d+,\d+\): error .+)$",  # tsc
 ]

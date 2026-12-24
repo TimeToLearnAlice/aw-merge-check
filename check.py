@@ -9,6 +9,7 @@ own tests on the result, and compares with the same tests on master alone.
     check.py plan                    trial merges, writes plan.json and the job matrix
     check.py run REPO OS N,N,...     tests on master, then on each merged pull request
     check.py stack REPO OS N,N,...   merges them on top of each other; which ones break the rest?
+    check.py batch REPO=N,N;...      job matrix for exactly these, in this order, all together
     check.py report DIR              puts the results together: results.json and RESULTS.md
 """
 
@@ -173,6 +174,7 @@ PROJECTS: dict[str, dict] = {
         "checks": {"build": "poetry run make html"},
     },
 }
+NAMES = {"ubuntu": "Linux", "windows": "Windows", "macos": "macOS"}
 FAILED = [
     r"^(?:FAILED|ERROR) (\S+)",  # pytest
     r"^test (\S+) \.\.\. FAILED",  # cargo
@@ -309,33 +311,44 @@ def plan(only: set[str]) -> None:
     jobs = []
     for repo, p in PROJECTS.items():
         ns = [x["n"] for x in prs if x["repo"] == repo and x["state"] == "fits"]
-        parts = [ns[i :: -(-len(ns) // p["chunk"])] for i in range(-(-len(ns) // p["chunk"]))] if ns else []
-        jobs += [
-            {
-                "repo": repo,
-                "what": "run",
-                "os": o,
-                "prs": ",".join(map(str, part)),
-                "part": i + 1,
-                "apt": p.get("apt", "") if o == LINUX else "",
-                "python": p.get("python", "3.9"),
-                "poetry": "poetry" in p["install"],
-                "rust": "cargo" in str(p["checks"]),
-                "node": p.get("node", ""),
-                "java": bool(p.get("ndk")),
-            }
-            for o in p["on"]
-            for i, part in enumerate(parts)
-        ]
-    for repo in PROJECTS:
+        count = -(-len(ns) // p["chunk"])
+        jobs += [job(repo, "run", o, ns[i::count], i + 1) for o in p["on"] for i in range(count)]
         ns = [x["n"] for x in sorted((x for x in prs if x["repo"] == repo and "order" in x), key=lambda x: x["order"])]
-        like = next((j for j in jobs if j["repo"] == repo and j["os"] == LINUX), None)
-        if like and len(ns) > 1:
-            jobs.append({**like, "what": "stack", "prs": ",".join(map(str, ns)), "part": "stack"})
+        if len(ns) > 1:
+            jobs.append(job(repo, "stack", LINUX, ns, "stack"))
+    tell(jobs)
+    print(f"{len(prs)} open, {sum(x['state'] == 'fits' for x in prs)} fit today's master, {len(jobs)} jobs")
+
+
+def job(repo: str, what: str, osname: str, numbers: list[int], part: int | str) -> dict:
+    p = PROJECTS[repo]
+    return {
+        "repo": repo,
+        "what": what,
+        "os": osname,
+        "prs": ",".join(map(str, numbers)),
+        "part": part,
+        "apt": p.get("apt", "") if osname == LINUX else "",
+        "python": p.get("python", "3.9"),
+        "poetry": "poetry" in p["install"],
+        "node": p.get("node", ""),
+        "java": bool(p.get("ndk")),
+    }
+
+
+def tell(jobs: list[dict]) -> None:
     if out := os.environ.get("GITHUB_OUTPUT"):
         with open(out, "a") as f:
             f.write("jobs=" + json.dumps(jobs) + "\n")
-    print(f"{len(prs)} open, {sum(x['state'] == 'fits' for x in prs)} fit today's master, {len(jobs)} jobs")
+
+
+def batch(spec: str) -> None:
+    jobs = []
+    for part in filter(None, re.split(r"[;\s]+", spec)):
+        repo, _, ns = part.partition("=")
+        jobs += [job(repo, "stack", o, [int(n) for n in ns.split(",")], "batch") for o in PROJECTS[repo]["on"]]
+    tell(jobs)
+    print(len(jobs), "jobs")
 
 
 def now() -> str:
@@ -471,6 +484,15 @@ def breaks(master: dict, res: dict) -> list[str]:
     return out
 
 
+def report_batch(folder: str) -> None:
+    out = ["| Repo | On | Go in together | Fall out |", "|---|---|---|---|"]
+    for f in sorted(Path(folder).glob("**/result.json")):
+        for r in json.loads(f.read_text()):
+            fell = "; ".join(f"{o['n']} ({', '.join(o['breaks'][:2])[:200]})" for o in r["out"]) or "none"
+            out.append(f"| {r['repo']} | {NAMES[r['os'].split('-')[0]]} | {len(r['kept'])}: {', '.join(map(str, r['kept']))} | {fell} |")
+    print("\n".join(out))
+
+
 def report(folder: str) -> None:
     plan_ = json.loads(Path("plan.json").read_text())
     got: dict[tuple[str, int], list[dict]] = defaultdict(list)
@@ -508,7 +530,7 @@ def report(folder: str) -> None:
 
 def table(d: dict) -> str:
     prs = d["prs"]
-    names = {"ubuntu": "Linux", "windows": "Windows", "macos": "macOS"}
+    names = NAMES
     ok = [x for x in prs if x["state"] == "fits" and x["tested_on"] and not x["breaks"]]
     bad = [x for x in prs if x["breaks"]]
     con = [x for x in prs if x["state"] == "conflict"]
@@ -560,9 +582,11 @@ if __name__ == "__main__":
     what, *rest = sys.argv[1:] or [""]
     if what == "plan":
         plan({r for a in rest for r in a.split(",") if r})
+    elif what == "batch" and len(rest) == 1:
+        batch(rest[0])
     elif what in ("run", "stack") and len(rest) == 3:
         run(rest[0], rest[1], [int(n) for n in rest[2].split(",")], what == "stack")
     elif what == "report" and len(rest) == 1:
-        report(rest[0])
+        report(rest[0]) if Path("plan.json").exists() else report_batch(rest[0])
     else:
         sys.exit(__doc__)

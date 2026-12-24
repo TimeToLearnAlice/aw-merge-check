@@ -411,10 +411,12 @@ def passed(out: str) -> int:
 def stack(repo, osname, where, base, numbers, test, master) -> None:
     """Merge them all, in this order. Where something breaks, find the one it starts with and go on without it."""
     tip, kept, out, rest = base, [], [], list(numbers)
+    count = lambda res: {name: c["passed"] for name, c in res["checks"].items()}  # noqa: E731
+    ran: dict = {"master": count(master)}
 
     def save() -> None:
         unfit = [n for n in numbers if n not in kept and n not in rest and n not in [o["n"] for o in out]]
-        got = {"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out, "unfit": unfit}
+        got = {"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out, "unfit": unfit, "tests": ran}
         Path("result.json").write_text(json.dumps([got]))
 
     def pile(ns: list[int]) -> tuple[str, list[int]]:
@@ -428,8 +430,12 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
     def broken(ns: list[int]) -> list[str]:
         at, _ = pile(ns)
         changed = git(where, "diff", "--name-only", base, at).stdout.split("\n")
-        bad = breaks(master, test(f"stack-{len(kept) + len(ns)}-{ns[-1]}", at, changed))
-        print(f"{len(kept)} + {len(ns)} up to {ns[-1]}:", "ok" if not bad else "BREAKS " + "; ".join(bad)[:500], flush=True)
+        res = test(f"stack-{len(kept) + len(ns)}-{ns[-1]}", at, changed)
+        bad = breaks(master, res)
+        if not bad:
+            ran["all"] = count(res)
+        print(f"{len(kept)} + {len(ns)} up to {ns[-1]}:", "ok" if not bad else "BREAKS " + "; ".join(bad)[:500],
+              "| tests passed:", count(res), "| on master:", ran["master"], flush=True)
         return bad
 
     while rest:

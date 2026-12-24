@@ -11,6 +11,9 @@ own tests on the result, and compares with the same tests on master alone.
     check.py stack REPO OS N,N,...   merges them on top of each other; which ones break the rest?
     check.py batch REPO=N,N;...      job matrix for exactly these, in this order, all together
     check.py report DIR              puts the results together: results.json and RESULTS.md
+
+12@owner:branch instead of 12 takes that pull request from a branch of owner's fork, to try a
+repaired copy of it before it is pushed.
 """
 
 from __future__ import annotations
@@ -234,6 +237,20 @@ def merged(where: str, base: str, n: int) -> tuple[str | None, list[str]]:
     return git(where, "commit-tree", tree, "-p", base, "-p", f"refs/pr/{n}", "-m", "merge").stdout.strip(), []
 
 
+REPAIRED: dict[int, str] = {}  # pull request -> owner:branch of a repaired copy in somebody's fork
+
+
+def read_numbers(text: str) -> list[int]:
+    """12,13@owner:branch stands for pull request 12 as it is and 13 as it is on that branch of owner's fork."""
+    out = []
+    for part in text.split(","):
+        n, _, copy = part.partition("@")
+        out.append(int(n))
+        if copy:
+            REPAIRED[int(n)] = copy
+    return out
+
+
 def fetch(repo: str, where: str, numbers: list[int], bare: bool = False) -> str:
     if not Path(where).exists():
         subprocess.run(
@@ -243,6 +260,11 @@ def fetch(repo: str, where: str, numbers: list[int], bare: bool = False) -> str:
     for i in range(0, len(numbers), 40):
         refs = [f"+refs/pull/{n}/head:refs/pr/{n}" for n in numbers[i : i + 40]]
         r = git(where, "fetch", "-q", "origin", "+HEAD:refs/base", *refs)
+        if r.returncode:
+            raise RuntimeError(r.stderr[-400:])
+    for n in filter(REPAIRED.get, numbers):
+        owner, _, branch = REPAIRED[n].partition(":")
+        r = git(where, "fetch", "-q", f"https://github.com/{owner}/{repo}.git", f"+refs/heads/{branch}:refs/pr/{n}")
         if r.returncode:
             raise RuntimeError(r.stderr[-400:])
     return git(where, "rev-parse", "refs/base").stdout.strip()
@@ -325,7 +347,7 @@ def plan(only: set[str]) -> None:
     print(f"{len(prs)} open, {sum(x['state'] == 'fits' for x in prs)} fit today's master, {len(jobs)} jobs")
 
 
-def job(repo: str, what: str, osname: str, numbers: list[int], part: int | str) -> dict:
+def job(repo: str, what: str, osname: str, numbers: list, part: int | str) -> dict:
     p = PROJECTS[repo]
     return {
         "repo": repo,
@@ -353,7 +375,7 @@ def batch(spec: str) -> None:
         repo, _, ns = part.partition("=")
         p = PROJECTS[repo]
         on = p["on"] + ([MAC] if p.get("mac") else [])
-        jobs += [job(repo, "stack", o, [int(n) for n in ns.split(",")], "batch") for o in on]
+        jobs += [job(repo, "stack", o, ns.split(","), "batch") for o in on]
     tell(jobs)
     print(len(jobs), "jobs")
 
@@ -381,6 +403,11 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
     """Merge them all, in this order. Where something breaks, find the one it starts with and go on without it."""
     tip, kept, out, rest = base, [], [], list(numbers)
 
+    def save() -> None:
+        unfit = [n for n in numbers if n not in kept and n not in rest and n not in [o["n"] for o in out]]
+        got = {"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out, "unfit": unfit}
+        Path("result.json").write_text(json.dumps([got]))
+
     def pile(ns: list[int]) -> tuple[str, list[int]]:
         at, inn = tip, []
         for n in ns:
@@ -400,6 +427,7 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
         why = broken(rest)
         if not why:
             kept += pile(rest)[1]
+            rest = []
             break
         good, bad = 0, len(rest)
         while bad - good > 1:
@@ -413,8 +441,8 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
             tip, inn = pile(rest[:good])
             kept += inn
         rest = rest[bad:]
-        Path("result.json").write_text(json.dumps([{"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out}]))
-    Path("result.json").write_text(json.dumps([{"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out}]))
+        save()
+    save()
 
 
 def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> None:
@@ -499,7 +527,11 @@ def report_batch(folder: str) -> None:
     out = ["| Repo | On | Go in together | Fall out |", "|---|---|---|---|"]
     for f in sorted(Path(folder).glob("**/result.json")):
         for r in json.loads(f.read_text()):
-            fell = "; ".join(f"{o['n']} ({', '.join(o['breaks'][:2])[:200]})" for o in r["out"]) or "none"
+            fell = "; ".join(
+                [f"{o['n']} ({', '.join(o['breaks'][:2])[:200]})" for o in r["out"]]
+                + [f"{n} (conflicts with master or one before it)" for n in r.get("unfit", [])]
+            )
+            fell = fell or "none"
             out.append(
                 f"| {r['repo']} | {NAMES[r['os'].split('-')[0]]} | {len(r['kept'])}: {', '.join(map(str, r['kept']))} | {fell} |"
             )
@@ -609,7 +641,7 @@ if __name__ == "__main__":
     elif what == "batch" and len(rest) == 1:
         batch(rest[0])
     elif what in ("run", "stack") and len(rest) == 3:
-        run(rest[0], rest[1], [int(n) for n in rest[2].split(",")], what == "stack")
+        run(rest[0], rest[1], read_numbers(rest[2]), what == "stack")
     elif what == "report" and len(rest) == 1:
         report(rest[0]) if Path("plan.json").exists() else report_batch(rest[0])
     else:

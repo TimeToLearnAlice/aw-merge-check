@@ -73,7 +73,8 @@ jobs:
           java-version: '17'
       - if: matrix.java
         run: |
-          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" < <(yes) > /dev/null
+          test -d "$ANDROID_SDK_ROOT/ndk/28.2.13676358"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
       - run: python check.py ${{ matrix.what }} ${{ matrix.repo }} ${{ matrix.os }} ${{ matrix.prs }}
       - if: always()

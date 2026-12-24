@@ -41,6 +41,12 @@ POETRY = "poetry install -q --no-interaction && (poetry run python -c 'import py
 BASH = shutil.which("bash") or "bash"
 PYTEST = "poetry run python -m pytest -q -p no:cacheprovider"
 
+# As in aw-tauri's own build.yml: without this manifest the test program doesn't start on Windows.
+TAURI_WINDOWS = r"""if [ "$RUNNER_OS" = Windows ]; then
+CARGO_ENCODED_RUSTFLAGS=$(printf '%s\x1f%s' '-Clink-arg=/MANIFEST:EMBED' "-Clink-arg=/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'")
+export CARGO_ENCODED_RUSTFLAGS
+fi;"""
+
 # install: runs before the tests, again only when a pull request touches one of `deps`.
 # checks: what the project's own CI runs. chunk: pull requests per job.
 PROJECTS: dict[str, dict] = {
@@ -90,7 +96,7 @@ PROJECTS: dict[str, dict] = {
         "apt": "libgtk-3-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev libxdo-dev",
         "install": "npm ci --no-audit --no-fund && make prebuild",
         "deps": r"^(package(-lock)?\.json|Makefile|aw-webui)$",
-        "checks": {"tests": "cd src-tauri && cargo test --lib"},
+        "checks": {"tests": f"{TAURI_WINDOWS} cd src-tauri && cargo test --lib"},
     },
     "aw-android": {
         "on": [LINUX],

@@ -403,6 +403,11 @@ def failures(out: str) -> list[str]:
     return sorted(x for x in found if not x.startswith(("error: test failed", "error: 1 target", "error: could not")))
 
 
+BUSY = re.compile(
+    r"status code (?:429|50[0234])|Too Many Requests|Temporary failure in name resolution|Connection (?:reset|timed out)"
+)
+
+
 def passed(out: str) -> int:
     plain = uncoloured(out)
     return sum(int(next(g for g in m.groups() if g)) for m in COUNT.finditer(plain))
@@ -483,6 +488,11 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
                 res["checks"]["install"] = {"ok": False, "failed": out.strip().split("\n")[-3:]}
         for name, cmd in p["checks"].items():
             rc, out = sh(cmd, where, env)
+            for wait in (45, 120):  # a package server that is busy says nothing about the pull request
+                if not (rc and BUSY.search(out)):
+                    break
+                time.sleep(wait)
+                rc, out = sh(cmd, where, env)
             if rc and label != "master" and set(failures(out)) - set(master["checks"][name]["failed"]):
                 rc2, out2 = sh(cmd, where, env)  # once more: some tests depend on luck
                 if rc2 == 0 or len(failures(out2)) < len(failures(out)):

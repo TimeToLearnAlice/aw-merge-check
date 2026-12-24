@@ -30,7 +30,8 @@ from pathlib import Path
 
 ORG = "ActivityWatch"
 LINUX, WINDOWS, MAC = "ubuntu-24.04", "windows-latest", "macos-latest"
-ALL = [LINUX, WINDOWS, MAC]
+# macOS machines are scarce, so there a project's pull requests are only tested all together.
+BOTH = [LINUX, WINDOWS]
 # Not every project lists pytest itself.
 POETRY = "poetry install -q --no-interaction && (poetry run python -c 'import pytest' || poetry run pip install -q pytest)"
 # On Windows a plain "bash" is the one of WSL, which has nothing installed.
@@ -67,7 +68,8 @@ PROJECTS: dict[str, dict] = {
         },
     },
     "aw-server-rust": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "chunk": 4,
         "submodules": False,
         "install": "mkdir -p aw-webui/dist",
@@ -77,7 +79,8 @@ PROJECTS: dict[str, dict] = {
         },
     },
     "aw-tauri": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "node": "22",
         "chunk": 5,
         "submodules": True,
@@ -94,24 +97,26 @@ PROJECTS: dict[str, dict] = {
         "install": "true",
         "checks": {"tests": "./gradlew --console=plain testStandardDebugUnitTest --continue"},
     },
-    "aw-core": {"on": ALL, "chunk": 9, "install": POETRY, "checks": {"tests": f"{PYTEST} tests"}},
+    "aw-core": {"mac": True, "on": BOTH, "chunk": 9, "install": POETRY, "checks": {"tests": f"{PYTEST} tests"}},
     "aw-client": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "chunk": 10,
         "install": POETRY,
         "checks": {
-            "tests": f"{PYTEST} tests --ignore=tests/test_client.py"
-            " --ignore=tests/test_failqueue.py --ignore=tests/test_auth.py"
+            "tests": f"{PYTEST} tests --ignore=tests/test_client.py --ignore=tests/test_failqueue.py --ignore=tests/test_auth.py"
         },
     },
     "aw-server": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "chunk": 9,
         "install": f"{POETRY} && mkdir -p aw_server/static",
         "checks": {"tests": f"{PYTEST} tests --ignore=tests/test_client.py --ignore=tests/test_version.py"},
     },
     "aw-qt": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "chunk": 7,
         "apt": "libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1",
         "install": POETRY,
@@ -119,12 +124,13 @@ PROJECTS: dict[str, dict] = {
         "env": {"QT_QPA_PLATFORM": "offscreen"},
     },
     "aw-watcher-afk": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "chunk": 9,
         "install": POETRY,
         "checks": {"tests": f"{PYTEST} tests --ignore=tests/test_continuous_events.py"},
     },
-    "aw-watcher-window": {"on": ALL, "chunk": 8, "install": POETRY, "checks": {"tests": f"{PYTEST} tests"}},
+    "aw-watcher-window": {"mac": True, "on": BOTH, "chunk": 8, "install": POETRY, "checks": {"tests": f"{PYTEST} tests"}},
     "aw-watcher-window-wayland": {
         "on": [LINUX],
         "chunk": 6,
@@ -133,7 +139,8 @@ PROJECTS: dict[str, dict] = {
         "checks": {"tests": "cargo test", "build": "cargo build"},
     },
     "aw-notify-rs": {
-        "on": ALL,
+        "mac": True,
+        "on": BOTH,
         "chunk": 6,
         "apt": "pkg-config libssl-dev libdbus-1-dev",
         "install": "true",
@@ -215,9 +222,7 @@ ID |= {"GIT_COMMITTER_NAME": "check", "GIT_COMMITTER_EMAIL": "check@localhost"}
 
 
 def git(where: str, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(
-        ["git", "-C", where, *args], capture_output=True, text=True, errors="replace", env={**os.environ, **ID}
-    )
+    return subprocess.run(["git", "-C", where, *args], capture_output=True, text=True, errors="replace", env={**os.environ, **ID})
 
 
 def merged(where: str, base: str, n: int) -> tuple[str | None, list[str]]:
@@ -315,7 +320,7 @@ def plan(only: set[str]) -> None:
         jobs += [job(repo, "run", o, ns[i::count], i + 1) for o in p["on"] for i in range(count)]
         ns = [x["n"] for x in sorted((x for x in prs if x["repo"] == repo and "order" in x), key=lambda x: x["order"])]
         if len(ns) > 1:
-            jobs.append(job(repo, "stack", LINUX, ns, "stack"))
+            jobs += [job(repo, "stack", o, ns, "stack") for o in ([LINUX, MAC] if p.get("mac") else [LINUX])]
     tell(jobs)
     print(f"{len(prs)} open, {sum(x['state'] == 'fits' for x in prs)} fit today's master, {len(jobs)} jobs")
 
@@ -346,7 +351,9 @@ def batch(spec: str) -> None:
     jobs = []
     for part in filter(None, re.split(r"[;\s]+", spec)):
         repo, _, ns = part.partition("=")
-        jobs += [job(repo, "stack", o, [int(n) for n in ns.split(",")], "batch") for o in PROJECTS[repo]["on"]]
+        p = PROJECTS[repo]
+        on = p["on"] + ([MAC] if p.get("mac") else [])
+        jobs += [job(repo, "stack", o, [int(n) for n in ns.split(",")], "batch") for o in on]
     tell(jobs)
     print(len(jobs), "jobs")
 
@@ -489,7 +496,9 @@ def report_batch(folder: str) -> None:
     for f in sorted(Path(folder).glob("**/result.json")):
         for r in json.loads(f.read_text()):
             fell = "; ".join(f"{o['n']} ({', '.join(o['breaks'][:2])[:200]})" for o in r["out"]) or "none"
-            out.append(f"| {r['repo']} | {NAMES[r['os'].split('-')[0]]} | {len(r['kept'])}: {', '.join(map(str, r['kept']))} | {fell} |")
+            out.append(
+                f"| {r['repo']} | {NAMES[r['os'].split('-')[0]]} | {len(r['kept'])}: {', '.join(map(str, r['kept']))} | {fell} |"
+            )
     print("\n".join(out))
 
 
@@ -497,7 +506,7 @@ def report(folder: str) -> None:
     plan_ = json.loads(Path("plan.json").read_text())
     got: dict[tuple[str, int], list[dict]] = defaultdict(list)
     master_red: dict[tuple[str, str], list[str]] = {}
-    stacks: dict[str, dict] = {}
+    stacks: dict[str, list[dict]] = defaultdict(list)
     for f in sorted(Path(folder).glob("**/result.json")):
         for r in json.loads(f.read_text()):
             if r["n"] == "master":
@@ -505,7 +514,7 @@ def report(folder: str) -> None:
                 if bad:
                     master_red[(r["repo"], r["os"])] = bad
             elif r["n"] == "stack":
-                stacks[r["repo"]] = r
+                stacks[r["repo"]].append(r)
             else:
                 got[(r["repo"], r["n"])].append(r)
     for x in plan_["prs"]:
@@ -514,9 +523,13 @@ def report(folder: str) -> None:
         x["breaks"] = {r["os"].split("-")[0]: r["breaks"] for r in rs if r.get("breaks")}
         x["passed"] = max((c.get("passed", 0) for r in rs for c in r.get("checks", {}).values()), default=0)
         x["when"] = plan_["when"]
-        if st := stacks.get(x["repo"]):  # the order that was really tested together
-            x["order"] = st["kept"].index(x["n"]) + 1 if x["n"] in st["kept"] else None
-            x["not_with_others"] = next((o["breaks"] for o in st["out"] if o["n"] == x["n"]), [])
+        x["not_with_others"] = {}
+        for st in sorted(stacks.get(x["repo"], []), key=lambda st: st["os"] == LINUX):
+            # On macOS a pull request only runs in the pile: what falls out there may also fail alone.
+            if why := next((o["breaks"] for o in st["out"] if o["n"] == x["n"]), None):
+                x["not_with_others"][st["os"].split("-")[0]] = why
+            if st["os"] == LINUX:  # the order that was really tested together
+                x["order"] = st["kept"].index(x["n"]) + 1 if x["n"] in st["kept"] else None
     plan_["master_red"] = {f"{a} on {b}": v for (a, b), v in master_red.items()}
     if Path("results.json").exists():  # a check of a few repos keeps the results of the others
         old = json.loads(Path("results.json").read_text())
@@ -541,11 +554,13 @@ def table(d: dict) -> str:
         f"Checked {d['when'][:16].replace('T', ' ')} UTC. {len(prs)} open: **{len(ok)} fit and pass**, "
         f"**{len(bad)} break something**, {len(con)} conflict, "
         f"{len(prs) - len(ok) - len(bad) - len(con)} not tested.\n",
-        '"Pass" means: merged into master, the project\'s own tests fail nowhere they don\'t fail on master too. '
+        "\"Pass\" means: merged into master, the project's own tests fail nowhere they don't fail on master too. "
         "It says nothing about whether the change is wanted.\n",
     ]
     if d["master_red"]:
-        out.append("Master itself fails: " + "; ".join(f"{k} ({clean(', '.join(v))[:160]})" for k, v in d["master_red"].items()) + "\n")
+        out.append(
+            "Master itself fails: " + "; ".join(f"{k} ({clean(', '.join(v))[:160]})" for k, v in d["master_red"].items()) + "\n"
+        )
     out += ["## Break something\n", "| Pull request | Title | Where | What fails |", "|---|---|---|---|"]
     for x in bad:
         what = sorted({b for v in x["breaks"].values() for b in v})
@@ -558,10 +573,15 @@ def table(d: dict) -> str:
         out += [
             "\n## Pass alone, but break together with others that pass\n",
             "These need a change once the ones listed for the same repo further down are in.\n",
-            "| Pull request | Title | What fails |",
-            "|---|---|---|",
+            "| Pull request | Title | Where | What fails |",
+            "|---|---|---|---|",
         ]
-        out += [f"| {link(x)} | {clean(x['title'])[:80]} | {clean('; '.join(x['not_with_others'][:2]))[:300]} |" for x in odd]
+        for x in odd:
+            what = sorted({b for v in x["not_with_others"].values() for b in v})
+            out.append(
+                f"| {link(x)} | {clean(x['title'])[:80]} | {', '.join(names[o] for o in x['not_with_others'])} "
+                f"| {clean('; '.join(what[:2]))[:300]} |"
+            )
     out += [
         "\n## Fit and pass\n",
         "In an order in which they go in one after another: the numbered ones were also tested together. "

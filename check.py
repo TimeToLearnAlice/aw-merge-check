@@ -11,6 +11,9 @@ own tests on the result, and compares with the same tests on master alone.
     check.py stack REPO OS N,N,...   merges them on top of each other; which ones break the rest?
     check.py batch REPO=N,N;...      job matrix for exactly these, in this order, all together
     check.py report DIR              puts the results together: results.json and RESULTS.md
+
+12@owner:branch instead of 12 takes that pull request from a branch of owner's fork, to try a
+repaired copy of it before it is pushed.
 """
 
 from __future__ import annotations
@@ -38,8 +41,24 @@ POETRY = "poetry install -q --no-interaction && (poetry run python -c 'import py
 BASH = shutil.which("bash") or "bash"
 PYTEST = "poetry run python -m pytest -q -p no:cacheprovider"
 
+# As in aw-tauri's own build.yml: without this manifest the test program doesn't start on Windows.
+TAURI_WINDOWS = r"""if [ "$RUNNER_OS" = Windows ]; then
+CARGO_ENCODED_RUSTFLAGS=$(printf '%s\x1f%s' '-Clink-arg=/MANIFEST:EMBED' "-Clink-arg=/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='*' publicKeyToken='6595b64144ccf1df' language='*'")
+export CARGO_ENCODED_RUSTFLAGS
+fi;"""
+
 # install: runs before the tests, again only when a pull request touches one of `deps`.
 # checks: what the project's own CI runs. chunk: pull requests per job.
+# Maven Central often refuses GitHub's machines ("429 Too Many Requests"). Google runs an official mirror of it.
+CENTRAL = "https://maven-central.storage-download.googleapis.com/maven2/"
+MIRROR = f"""\
+def central = {{ repos -> repos.all {{ r ->
+    if (r instanceof MavenArtifactRepository && r.url.host == 'repo.maven.apache.org') r.url = '{CENTRAL}'
+}} }}
+beforeSettings {{ it.pluginManagement.repositories {{ maven {{ url = '{CENTRAL}' }}; gradlePluginPortal() }} }}
+beforeProject {{ central(it.buildscript.repositories); central(it.repositories) }}
+"""
+
 PROJECTS: dict[str, dict] = {
     "aw-webui": {
         "on": [LINUX],
@@ -87,7 +106,7 @@ PROJECTS: dict[str, dict] = {
         "apt": "libgtk-3-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev libxdo-dev",
         "install": "npm ci --no-audit --no-fund && make prebuild",
         "deps": r"^(package(-lock)?\.json|Makefile|aw-webui)$",
-        "checks": {"tests": "cd src-tauri && cargo test --lib"},
+        "checks": {"tests": f"{TAURI_WINDOWS} cd src-tauri && cargo test --lib"},
     },
     "aw-android": {
         "on": [LINUX],
@@ -234,6 +253,20 @@ def merged(where: str, base: str, n: int) -> tuple[str | None, list[str]]:
     return git(where, "commit-tree", tree, "-p", base, "-p", f"refs/pr/{n}", "-m", "merge").stdout.strip(), []
 
 
+REPAIRED: dict[int, str] = {}  # pull request -> owner:branch of a repaired copy in somebody's fork
+
+
+def read_numbers(text: str) -> list[int]:
+    """12,13@owner:branch stands for pull request 12 as it is and 13 as it is on that branch of owner's fork."""
+    out = []
+    for part in text.split(","):
+        n, _, copy = part.partition("@")
+        out.append(int(n))
+        if copy:
+            REPAIRED[int(n)] = copy
+    return out
+
+
 def fetch(repo: str, where: str, numbers: list[int], bare: bool = False) -> str:
     if not Path(where).exists():
         subprocess.run(
@@ -243,6 +276,11 @@ def fetch(repo: str, where: str, numbers: list[int], bare: bool = False) -> str:
     for i in range(0, len(numbers), 40):
         refs = [f"+refs/pull/{n}/head:refs/pr/{n}" for n in numbers[i : i + 40]]
         r = git(where, "fetch", "-q", "origin", "+HEAD:refs/base", *refs)
+        if r.returncode:
+            raise RuntimeError(r.stderr[-400:])
+    for n in filter(REPAIRED.get, numbers):
+        owner, _, branch = REPAIRED[n].partition(":")
+        r = git(where, "fetch", "-q", f"https://github.com/{owner}/{repo}.git", f"+refs/heads/{branch}:refs/pr/{n}")
         if r.returncode:
             raise RuntimeError(r.stderr[-400:])
     return git(where, "rev-parse", "refs/base").stdout.strip()
@@ -325,7 +363,7 @@ def plan(only: set[str]) -> None:
     print(f"{len(prs)} open, {sum(x['state'] == 'fits' for x in prs)} fit today's master, {len(jobs)} jobs")
 
 
-def job(repo: str, what: str, osname: str, numbers: list[int], part: int | str) -> dict:
+def job(repo: str, what: str, osname: str, numbers: list, part: int | str) -> dict:
     p = PROJECTS[repo]
     return {
         "repo": repo,
@@ -351,9 +389,12 @@ def batch(spec: str) -> None:
     jobs = []
     for part in filter(None, re.split(r"[;\s]+", spec)):
         repo, _, ns = part.partition("=")
+        if repo not in PROJECTS:
+            print(f"::warning::{repo} has no tests this can run, left out")
+            continue
         p = PROJECTS[repo]
         on = p["on"] + ([MAC] if p.get("mac") else [])
-        jobs += [job(repo, "stack", o, [int(n) for n in ns.split(",")], "batch") for o in on]
+        jobs += [job(repo, "stack", o, ns.split(","), "batch") for o in on]
     tell(jobs)
     print(len(jobs), "jobs")
 
@@ -362,20 +403,36 @@ def now() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
 
 
+def uncoloured(out: str) -> str:
+    return re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", out)
+
+
 def failures(out: str) -> list[str]:
-    plain = re.sub(r"\x1b\[[0-9;]*m", "", out)
+    plain = uncoloured(out)
     found = {m.strip() for p in FAILED for m in re.findall(p, plain, re.M)}
     return sorted(x for x in found if not x.startswith(("error: test failed", "error: 1 target", "error: could not")))
 
 
+BUSY = re.compile(
+    r"status code (?:429|50[0234])|Too Many Requests|Temporary failure in name resolution|Connection (?:reset|timed out)"
+)
+
+
 def passed(out: str) -> int:
-    plain = re.sub(r"\x1b\[[0-9;]*m", "", out)
+    plain = uncoloured(out)
     return sum(int(next(g for g in m.groups() if g)) for m in COUNT.finditer(plain))
 
 
 def stack(repo, osname, where, base, numbers, test, master) -> None:
     """Merge them all, in this order. Where something breaks, find the one it starts with and go on without it."""
     tip, kept, out, rest = base, [], [], list(numbers)
+    count = lambda res: {name: c["passed"] for name, c in res["checks"].items()}  # noqa: E731
+    ran: dict = {"master": count(master)}
+
+    def save() -> None:
+        unfit = [n for n in numbers if n not in kept and n not in rest and n not in [o["n"] for o in out]]
+        got = {"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out, "unfit": unfit, "tests": ran}
+        Path("result.json").write_text(json.dumps([got]))
 
     def pile(ns: list[int]) -> tuple[str, list[int]]:
         at, inn = tip, []
@@ -388,14 +445,19 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
     def broken(ns: list[int]) -> list[str]:
         at, _ = pile(ns)
         changed = git(where, "diff", "--name-only", base, at).stdout.split("\n")
-        bad = breaks(master, test(f"stack-{len(kept) + len(ns)}-{ns[-1]}", at, changed))
-        print(f"{len(kept)} + {len(ns)} up to {ns[-1]}:", "ok" if not bad else "BREAKS " + "; ".join(bad)[:500], flush=True)
+        res = test(f"stack-{len(kept) + len(ns)}-{ns[-1]}", at, changed)
+        bad = breaks(master, res)
+        if not bad:
+            ran["all"] = count(res)
+        print(f"{len(kept)} + {len(ns)} up to {ns[-1]}:", "ok" if not bad else "BREAKS " + "; ".join(bad)[:500],
+              "| tests passed:", count(res), "| on master:", ran["master"], flush=True)
         return bad
 
     while rest:
         why = broken(rest)
         if not why:
             kept += pile(rest)[1]
+            rest = []
             break
         good, bad = 0, len(rest)
         while bad - good > 1:
@@ -409,12 +471,16 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
             tip, inn = pile(rest[:good])
             kept += inn
         rest = rest[bad:]
-        Path("result.json").write_text(json.dumps([{"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out}]))
-    Path("result.json").write_text(json.dumps([{"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out}]))
+        save()
+    save()
 
 
 def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> None:
     p, where = PROJECTS[repo], "work"
+    if repo == "aw-android":
+        init = Path.home() / ".gradle/init.d/mirror.gradle"
+        init.parent.mkdir(parents=True, exist_ok=True)
+        init.write_text(MIRROR)
     base = fetch(repo, where, numbers)
     env, installed = p.get("env", {}), None
     results: list[dict] = []
@@ -436,6 +502,11 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
                 res["checks"]["install"] = {"ok": False, "failed": out.strip().split("\n")[-3:]}
         for name, cmd in p["checks"].items():
             rc, out = sh(cmd, where, env)
+            for wait in (45, 120):  # a package server that is busy says nothing about the pull request
+                if not (rc and BUSY.search(out)):
+                    break
+                time.sleep(wait)
+                rc, out = sh(cmd, where, env)
             if rc and label != "master" and set(failures(out)) - set(master["checks"][name]["failed"]):
                 rc2, out2 = sh(cmd, where, env)  # once more: some tests depend on luck
                 if rc2 == 0 or len(failures(out2)) < len(failures(out)):
@@ -444,7 +515,7 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
             Path(f"logs/{label}-{name}.log").write_text(out[-400_000:], encoding="utf-8")
             res["checks"][name] = {"ok": rc == 0, "passed": passed(out), "failed": failures(out)[:40]}
             if rc and not res["checks"][name]["failed"]:
-                res["checks"][name]["tail"] = out.strip().split("\n")[-6:]
+                res["checks"][name]["tail"] = [x.strip() for x in uncoloured(out).strip().split("\n") if x.strip()][-6:]
         res["seconds"] = round(time.time() - t)
         return res
 
@@ -495,7 +566,11 @@ def report_batch(folder: str) -> None:
     out = ["| Repo | On | Go in together | Fall out |", "|---|---|---|---|"]
     for f in sorted(Path(folder).glob("**/result.json")):
         for r in json.loads(f.read_text()):
-            fell = "; ".join(f"{o['n']} ({', '.join(o['breaks'][:2])[:200]})" for o in r["out"]) or "none"
+            fell = "; ".join(
+                [f"{o['n']} ({', '.join(o['breaks'][:2])[:200]})" for o in r["out"]]
+                + [f"{n} (conflicts with master or one before it)" for n in r.get("unfit", [])]
+            )
+            fell = fell or "none"
             out.append(
                 f"| {r['repo']} | {NAMES[r['os'].split('-')[0]]} | {len(r['kept'])}: {', '.join(map(str, r['kept']))} | {fell} |"
             )
@@ -605,7 +680,7 @@ if __name__ == "__main__":
     elif what == "batch" and len(rest) == 1:
         batch(rest[0])
     elif what in ("run", "stack") and len(rest) == 3:
-        run(rest[0], rest[1], [int(n) for n in rest[2].split(",")], what == "stack")
+        run(rest[0], rest[1], read_numbers(rest[2]), what == "stack")
     elif what == "report" and len(rest) == 1:
         report(rest[0]) if Path("plan.json").exists() else report_batch(rest[0])
     else:

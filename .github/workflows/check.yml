@@ -12,7 +12,7 @@ on:
     - cron: '17 3 * * *'
 
 permissions: {}
-concurrency: ${{ inputs.batch && 'batch' || 'check' }}
+concurrency: ${{ inputs.batch && format('batch-{0}', github.run_id) || 'check' }}
 
 jobs:
   plan:
@@ -73,7 +73,8 @@ jobs:
           java-version: '17'
       - if: matrix.java
         run: |
-          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
+          "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" < <(yes) > /dev/null
+          test -d "$ANDROID_SDK_ROOT/ndk/28.2.13676358"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
       - run: python check.py ${{ matrix.what }} ${{ matrix.repo }} ${{ matrix.os }} ${{ matrix.prs }}
       - if: always()
@@ -107,4 +108,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results.json RESULTS.md
           git diff --cached --quiet || git commit -qm "Results of $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git pull -q --rebase
           git push -q

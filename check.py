@@ -49,6 +49,16 @@ fi;"""
 
 # install: runs before the tests, again only when a pull request touches one of `deps`.
 # checks: what the project's own CI runs. chunk: pull requests per job.
+# Maven Central often refuses GitHub's machines ("429 Too Many Requests"). Google runs an official mirror of it.
+CENTRAL = "https://maven-central.storage-download.googleapis.com/maven2/"
+MIRROR = f"""\
+def central = {{ repos -> repos.all {{ r ->
+    if (r instanceof MavenArtifactRepository && r.url.host == 'repo.maven.apache.org') r.url = '{CENTRAL}'
+}} }}
+beforeSettings {{ it.pluginManagement.repositories {{ maven {{ url = '{CENTRAL}' }}; gradlePluginPortal() }} }}
+beforeProject {{ central(it.buildscript.repositories); central(it.repositories) }}
+"""
+
 PROJECTS: dict[str, dict] = {
     "aw-webui": {
         "on": [LINUX],
@@ -467,6 +477,10 @@ def stack(repo, osname, where, base, numbers, test, master) -> None:
 
 def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> None:
     p, where = PROJECTS[repo], "work"
+    if repo == "aw-android":
+        init = Path.home() / ".gradle/init.d/mirror.gradle"
+        init.parent.mkdir(parents=True, exist_ok=True)
+        init.write_text(MIRROR)
     base = fetch(repo, where, numbers)
     env, installed = p.get("env", {}), None
     results: list[dict] = []

@@ -18,6 +18,7 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -29,7 +30,10 @@ from pathlib import Path
 ORG = "ActivityWatch"
 LINUX, WINDOWS, MAC = "ubuntu-24.04", "windows-latest", "macos-latest"
 ALL = [LINUX, WINDOWS, MAC]
-POETRY = "poetry install -q --no-interaction"
+# Not every project lists pytest itself.
+POETRY = "poetry install -q --no-interaction && (poetry run python -c 'import pytest' || poetry run pip install -q pytest)"
+# On Windows a plain "bash" is the one of WSL, which has nothing installed.
+BASH = shutil.which("bash") or "bash"
 PYTEST = "poetry run python -m pytest -q -p no:cacheprovider"
 
 # install: runs before the tests, again only when a pull request touches one of `deps`.
@@ -188,7 +192,7 @@ COUNT = re.compile(
 def sh(cmd: str, cwd: str | None = None, env: dict | None = None, timeout: int = 1500) -> tuple[int, str]:
     try:
         r = subprocess.run(
-            ["bash", "-c", cmd],
+            [BASH, "-c", cmd],
             cwd=cwd,
             env={**os.environ, **(env or {})},
             stdout=subprocess.PIPE,
@@ -425,6 +429,10 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
         return res
 
     master = test("master", base, [])
+    if not works(master):
+        # Nothing to compare with. Better no answer than "passes" for something that never ran.
+        print(json.dumps(master["checks"], indent=1))
+        sys.exit(f"{repo} on {osname}: the tests don't run on master itself")
     if together:
         stack(repo, osname, where, base, numbers, test, master)
         return
@@ -443,6 +451,11 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
         print(n, "ok" if not res["breaks"] else "BREAKS " + "; ".join(res["breaks"])[:600], f"{res['seconds']} s", flush=True)
         Path("result.json").write_text(json.dumps(results, indent=1))
     Path("result.json").write_text(json.dumps(results, indent=1))
+
+
+def works(master: dict) -> bool:
+    checks = master["checks"]
+    return "install" not in checks and all(c["ok"] or c["passed"] or c["failed"] for c in checks.values())
 
 
 def breaks(master: dict, res: dict) -> list[str]:

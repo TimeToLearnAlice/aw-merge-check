@@ -9,7 +9,7 @@ So every night this merges each open pull request into that day's master, one at
 ## What it doesn't say
 
 - Whether a change is wanted, or right. It only says that the tests fail nowhere they don't also fail on master.
-- How several pull requests behave together. Each one is tested alone; the order only says that they merge without conflicts.
+- How every combination behaves. Each one is tested alone, and then all of a repo together in one order, on Linux.
 - Anything a unit test can't see: a real macOS permission dialog, a phone, an installer.
 - Repos without tests are listed, but not tested.
 

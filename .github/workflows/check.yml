@@ -70,7 +70,7 @@ jobs:
         run: |
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
-      - run: python check.py run ${{ matrix.repo }} ${{ matrix.os }} ${{ matrix.prs }}
+      - run: python check.py ${{ matrix.what }} ${{ matrix.repo }} ${{ matrix.os }} ${{ matrix.prs }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:

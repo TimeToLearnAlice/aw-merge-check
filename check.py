@@ -8,6 +8,7 @@ own tests on the result, and compares with the same tests on master alone.
 
     check.py plan                    trial merges, writes plan.json and the job matrix
     check.py run REPO OS N,N,...     tests on master, then on each merged pull request
+    check.py stack REPO OS N,N,...   merges them on top of each other; which ones break the rest?
     check.py report DIR              puts the results together: results.json and RESULTS.md
 """
 
@@ -308,6 +309,7 @@ def plan(only: set[str]) -> None:
         jobs += [
             {
                 "repo": repo,
+                "what": "run",
                 "os": o,
                 "prs": ",".join(map(str, part)),
                 "part": i + 1,
@@ -321,6 +323,11 @@ def plan(only: set[str]) -> None:
             for o in p["on"]
             for i, part in enumerate(parts)
         ]
+    for repo in PROJECTS:
+        ns = [x["n"] for x in sorted((x for x in prs if x["repo"] == repo and "order" in x), key=lambda x: x["order"])]
+        like = next((j for j in jobs if j["repo"] == repo and j["os"] == LINUX), None)
+        if like and len(ns) > 1:
+            jobs.append({**like, "what": "stack", "prs": ",".join(map(str, ns)), "part": "stack"})
     if out := os.environ.get("GITHUB_OUTPUT"):
         with open(out, "a") as f:
             f.write("jobs=" + json.dumps(jobs) + "\n")
@@ -342,7 +349,47 @@ def passed(out: str) -> int:
     return sum(int(next(g for g in m.groups() if g)) for m in COUNT.finditer(plain))
 
 
-def run(repo: str, osname: str, numbers: list[int]) -> None:
+def stack(repo, osname, where, base, numbers, test, master) -> None:
+    """Merge them all, in this order. Where something breaks, find the one it starts with and go on without it."""
+    tip, kept, out, rest = base, [], [], list(numbers)
+
+    def pile(ns: list[int]) -> tuple[str, list[int]]:
+        at, inn = tip, []
+        for n in ns:
+            commit, _ = merged(where, at, n)
+            if commit:
+                at, inn = commit, [*inn, n]
+        return at, inn
+
+    def broken(ns: list[int]) -> list[str]:
+        at, _ = pile(ns)
+        changed = git(where, "diff", "--name-only", base, at).stdout.split("\n")
+        bad = breaks(master, test(f"stack-{len(kept) + len(ns)}-{ns[-1]}", at, changed))
+        print(f"{len(kept)} + {len(ns)} up to {ns[-1]}:", "ok" if not bad else "BREAKS " + "; ".join(bad)[:500], flush=True)
+        return bad
+
+    while rest:
+        why = broken(rest)
+        if not why:
+            kept += pile(rest)[1]
+            break
+        good, bad = 0, len(rest)
+        while bad - good > 1:
+            half = (good + bad) // 2
+            if found := broken(rest[:half]):
+                bad, why = half, found
+            else:
+                good = half
+        out.append({"n": rest[bad - 1], "breaks": why})
+        if good:
+            tip, inn = pile(rest[:good])
+            kept += inn
+        rest = rest[bad:]
+        Path("result.json").write_text(json.dumps([{"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out}]))
+    Path("result.json").write_text(json.dumps([{"repo": repo, "os": osname, "n": "stack", "kept": kept, "out": out}]))
+
+
+def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> None:
     p, where = PROJECTS[repo], "work"
     base = fetch(repo, where, numbers)
     env, installed = p.get("env", {}), None
@@ -378,6 +425,9 @@ def run(repo: str, osname: str, numbers: list[int]) -> None:
         return res
 
     master = test("master", base, [])
+    if together:
+        stack(repo, osname, where, base, numbers, test, master)
+        return
     results.append(master)
     print("master", json.dumps(master["checks"])[:900], flush=True)
     for n in numbers:
@@ -412,12 +462,15 @@ def report(folder: str) -> None:
     plan_ = json.loads(Path("plan.json").read_text())
     got: dict[tuple[str, int], list[dict]] = defaultdict(list)
     master_red: dict[tuple[str, str], list[str]] = {}
+    stacks: dict[str, dict] = {}
     for f in sorted(Path(folder).glob("**/result.json")):
         for r in json.loads(f.read_text()):
             if r["n"] == "master":
                 bad = [f"{k}: {', '.join(c['failed'][:3]) or 'fails'}" for k, c in r["checks"].items() if not c["ok"]]
                 if bad:
                     master_red[(r["repo"], r["os"])] = bad
+            elif r["n"] == "stack":
+                stacks[r["repo"]] = r
             else:
                 got[(r["repo"], r["n"])].append(r)
     for x in plan_["prs"]:
@@ -426,6 +479,9 @@ def report(folder: str) -> None:
         x["breaks"] = {r["os"].split("-")[0]: r["breaks"] for r in rs if r.get("breaks")}
         x["passed"] = max((c.get("passed", 0) for r in rs for c in r.get("checks", {}).values()), default=0)
         x["when"] = plan_["when"]
+        if st := stacks.get(x["repo"]):  # the order that was really tested together
+            x["order"] = st["kept"].index(x["n"]) + 1 if x["n"] in st["kept"] else None
+            x["not_with_others"] = next((o["breaks"] for o in st["out"] if o["n"] == x["n"]), [])
     plan_["master_red"] = {f"{a} on {b}": v for (a, b), v in master_red.items()}
     if Path("results.json").exists():  # a check of a few repos keeps the results of the others
         old = json.loads(Path("results.json").read_text())
@@ -462,16 +518,25 @@ def table(d: dict) -> str:
         out.append(
             f"| {link(x)} | {clean(x['title'])[:80]} | {', '.join(names[o] for o in x['breaks'])} | {clean('; '.join(what[:2]))[:260]}{more} |"
         )
+    odd = [x for x in ok if x.get("not_with_others")]
+    if odd:
+        out += [
+            "\n## Pass alone, but break together with others that pass\n",
+            "These need a change once the ones listed for the same repo further down are in.\n",
+            "| Pull request | Title | What fails |",
+            "|---|---|---|",
+        ]
+        out += [f"| {link(x)} | {clean(x['title'])[:80]} | {clean('; '.join(x['not_with_others'][:2]))[:300]} |" for x in odd]
     out += [
         "\n## Fit and pass\n",
-        "In an order in which each still fits after the ones above it in the same repo; "
-        "a dash means it collides with one of them.\n",
+        "In an order in which they go in one after another: the numbered ones were also tested together. "
+        "A dash means that it collides with one of them, so it needs an update once that one is in.\n",
         "| Order | Pull request | Title | Behind | Tested on |",
         "|---:|---|---|---:|---|",
     ]
-    for x in sorted(ok, key=lambda x: (x["repo"], x.get("order", 999), x["n"])):
+    for x in sorted(ok, key=lambda x: (x["repo"], x.get("order") or 999, x["n"])):
         out.append(
-            f"| {x.get('order', '–')} | {link(x)} | {clean(x['title'])[:90]}{' (draft)' if x['draft'] else ''} | {x['behind']} | {', '.join(names[o] for o in x['tested_on'])} |"
+            f"| {x.get('order') or '–'} | {link(x)} | {clean(x['title'])[:90]}{' (draft)' if x['draft'] else ''} | {x['behind']} | {', '.join(names[o] for o in x['tested_on'])} |"
         )
     out += ["\n## Conflict with master\n", "| Pull request | Title | Files |", "|---|---|---|"]
     out += [f"| {link(x)} | {clean(x['title'])[:90]} | {clean(', '.join(x['conflicts'][:4]))[:160]} |" for x in con]
@@ -482,8 +547,8 @@ if __name__ == "__main__":
     what, *rest = sys.argv[1:] or [""]
     if what == "plan":
         plan({r for a in rest for r in a.split(",") if r})
-    elif what == "run" and len(rest) == 3:
-        run(rest[0], rest[1], [int(n) for n in rest[2].split(",")])
+    elif what in ("run", "stack") and len(rest) == 3:
+        run(rest[0], rest[1], [int(n) for n in rest[2].split(",")], what == "stack")
     elif what == "report" and len(rest) == 1:
         report(rest[0])
     else:

@@ -12,7 +12,7 @@ on:
     - cron: '17 3 * * *'
 
 permissions: {}
-concurrency: ${{ inputs.batch && 'batch' || 'check' }}
+concurrency: ${{ inputs.batch && format('batch-{0}', github.run_id) || 'check' }}
 
 jobs:
   plan:

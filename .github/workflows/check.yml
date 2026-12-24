@@ -1,0 +1,102 @@
+name: check
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Only these repos, separated by commas (empty: all)'
+        default: ''
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions: {}
+concurrency: check
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        run: python3 check.py plan "$ONLY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+
+  # Code from open pull requests runs here, so this job gets no token and no secrets.
+  test:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.repo }} ${{ matrix.part }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - if: matrix.apt != ''
+        run: sudo apt-get -qq update && sudo apt-get -qq install -y ${{ matrix.apt }} > /dev/null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - if: matrix.poetry
+        run: pip install -q poetry
+      - if: matrix.node != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - if: matrix.java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: matrix.java
+        run: |
+          yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/28.2.13676358" >> "$GITHUB_ENV"
+      - run: python check.py run ${{ matrix.repo }} ${{ matrix.os }} ${{ matrix.prs }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.repo }}-${{ matrix.part }}-${{ matrix.os }}
+          path: |
+            result.json
+            logs
+          retention-days: 14
+
+  report:
+    needs: [plan, test]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: got
+      - run: |
+          mv got/plan/plan.json .
+          python3 check.py report got
+          head -c 900000 RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "merge check"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.json RESULTS.md
+          git diff --cached --quiet || git commit -qm "Results of $(date -u '+%Y-%m-%d %H:%M') UTC"
+          git push -q

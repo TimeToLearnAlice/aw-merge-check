@@ -5,11 +5,14 @@ on:
       only:
         description: 'Only these repos, separated by commas (empty: all)'
         default: ''
+      batch:
+        description: 'Test exactly these together, in this order: aw-core=235,227;aw-qt=171 (leaves the table alone)'
+        default: ''
   schedule:
     - cron: '17 3 * * *'
 
 permissions: {}
-concurrency: check
+concurrency: ${{ inputs.batch && 'batch' || 'check' }}
 
 jobs:
   plan:
@@ -23,11 +26,13 @@ jobs:
         with:
           persist-credentials: false
       - id: plan
-        run: python3 check.py plan "$ONLY"
+        run: if [ -n "$BATCH" ]; then python3 check.py batch "$BATCH"; else python3 check.py plan "$ONLY"; fi
         env:
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
-      - uses: actions/upload-artifact@v4
+          BATCH: ${{ inputs.batch }}
+      - if: ${{ !inputs.batch }}
+        uses: actions/upload-artifact@v4
         with:
           name: plan
           path: plan.json
@@ -91,7 +96,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: got
-      - run: |
+      - if: ${{ inputs.batch }}
+        run: python3 check.py report got | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: ${{ !inputs.batch }}
+        run: |
           mv got/plan/plan.json .
           python3 check.py report got
           head -c 900000 RESULTS.md >> "$GITHUB_STEP_SUMMARY"

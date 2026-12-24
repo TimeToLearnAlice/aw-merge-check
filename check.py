@@ -379,6 +379,9 @@ def batch(spec: str) -> None:
     jobs = []
     for part in filter(None, re.split(r"[;\s]+", spec)):
         repo, _, ns = part.partition("=")
+        if repo not in PROJECTS:
+            print(f"::warning::{repo} has no tests this can run, left out")
+            continue
         p = PROJECTS[repo]
         on = p["on"] + ([MAC] if p.get("mac") else [])
         jobs += [job(repo, "stack", o, ns.split(","), "batch") for o in on]

@@ -1,0 +1,70 @@
+name: What does Microsoft Defender say about a release
+on:
+  push:
+    branches: [defender-scan]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [v0.13.2, v0.14.4, v0.14.5, v0.14.6]
+    steps:
+      - name: Turn Defender on as on a normal PC
+        shell: pwsh
+        run: |
+          Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
+          foreach ($p in (Get-MpPreference).ExclusionPath) { Remove-MpPreference -ExclusionPath $p }
+          Set-MpPreference -DisableRealtimeMonitoring $false -DisableBehaviorMonitoring $false -DisableIOAVProtection $false -DisableScriptScanning $false -DisableBlockAtFirstSeen $false -DisableArchiveScanning $false -MAPSReporting Advanced -SubmitSamplesConsent SendSafeSamples -PUAProtection Enabled
+          Update-MpSignature
+          Get-MpComputerStatus | Format-List AMRunningMode,RealTimeProtectionEnabled,BehaviorMonitorEnabled,IoavProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated
+          & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -ValidateMapsConnection
+          exit 0
+      - name: Control, Defender must catch the EICAR test file
+        shell: pwsh
+        run: |
+          $e = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR' + '-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
+          mkdir C:\ctl | Out-Null
+          try { [IO.File]::WriteAllText('C:\ctl\eicar.com', $e) } catch { "write: $_" }
+          Start-Sleep 5
+          & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File C:\ctl
+          "still there: $(Test-Path C:\ctl\eicar.com)"
+          Get-MpThreatDetection | Format-List Resources,ThreatID,InitialDetectionTime
+          exit 0
+      - name: Download, unpack and scan
+        shell: pwsh
+        env: { TAG: "${{ matrix.tag }}" }
+        run: |
+          $ProgressPreference='SilentlyContinue'
+          mkdir C:\aw | Out-Null
+          foreach ($f in "activitywatch-$env:TAG-windows-x86_64.zip","activitywatch-$env:TAG-windows-x86_64-setup.exe") {
+            try { Invoke-WebRequest "https://github.com/ActivityWatch/activitywatch/releases/download/$env:TAG/$f" -OutFile "C:\aw\$f" } catch { "download ${f}: $_" }
+            if (Test-Path "C:\aw\$f") { Set-Content "C:\aw\$f" -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" }
+          }
+          Get-FileHash C:\aw\* | Format-List Path,Hash
+          Expand-Archive "C:\aw\activitywatch-$env:TAG-windows-x86_64.zip" C:\aw\x
+          & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File C:\aw
+          "exit $LASTEXITCODE"
+          Get-ChildItem C:\aw\x -Recurse -Filter *.exe | Select-Object -ExpandProperty FullName
+          exit 0
+      - name: Start it as a user does, one minute
+        shell: pwsh
+        run: |
+          $q = "C:\aw\x\activitywatch\aw-qt.exe"
+          if (Test-Path $q) { try { Start-Process $q -WorkingDirectory (Split-Path $q) } catch { "start: $_" } } else { "aw-qt.exe is gone" }
+          Start-Sleep 60
+          Get-Process aw-* | Format-Table Name,Id
+          "aw-qt.exe still there: $(Test-Path $q)"
+          Get-ChildItem C:\aw\x -Recurse -Filter *.exe | Select-Object -ExpandProperty FullName
+          exit 0
+      - name: Everything Defender detected
+        shell: pwsh
+        run: |
+          "DETECTIONS"
+          Get-MpThreatDetection | ForEach-Object { "$($_.InitialDetectionTime) id=$($_.ThreatID) $($_.Resources -join ' | ')" }
+          "THREATS"
+          Get-MpThreat | ForEach-Object { "$($_.ThreatID) $($_.ThreatName)" }
+          exit 0

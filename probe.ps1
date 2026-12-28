@@ -34,10 +34,18 @@ function shot($f) {
   $g.CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
   $i.Save("$PWD\out\$f.png")
 }
-Start-Process taskmgr -ArgumentList '/0', '/startup'
-Start-Sleep 7
-shot startup
-Start-Process ms-settings:startupapps
-Start-Sleep 7
-shot settings
+# Both apps start at login; Task Manager fills in names and publishers late
+if ($env:APP -eq 'classic') {
+  gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-tauri-v0.14.6-windows-x86_64.zip' -D z
+  7z x z/activitywatch-tauri-v0.14.6-windows-x86_64.zip -oC:\u -y | Out-Null
+  if ($env:STATE -eq 'after') { python aw/scripts/package/windows-version-info.py C:\u\activitywatch 0.14.6 }
+  New-Item HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -Force | Out-Null
+  Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -Name aw-tauri -Value '"C:\u\activitywatch\aw-tauri.exe"'
+}
+Start-Process ms-settings:startupapps; Start-Sleep 6; shot settings
+Start-Process taskmgr -ArgumentList '/0', '/startup'; Start-Sleep 25; shot startup
+Get-Process taskmgr | Stop-Process -Force; Start-Sleep 1
+Start-Process taskmgr -ArgumentList '/0', '/startup'; Start-Sleep 6; shot startup-again
+Get-Process taskmgr | Stop-Process -Force; Start-Sleep 1
+Start-Process taskmgr -ArgumentList '/7'; Start-Sleep 8; shot processes
 exit 0

@@ -18,9 +18,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, windows-11-arm]
-        app: [classic, tauri]
-        state: [after]
+        os: [windows-latest]
+        app: [classic]
+        state: [before, after]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}" }

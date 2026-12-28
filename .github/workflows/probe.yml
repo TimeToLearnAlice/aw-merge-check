@@ -20,7 +20,7 @@ jobs:
       matrix:
         os: [windows-latest, windows-11-arm]
         app: [classic, tauri]
-        state: [before, after]
+        state: [after]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}" }

@@ -19,7 +19,8 @@ jobs:
           Get-MpPreference | Select-Object -ExpandProperty ExclusionPath
           foreach ($p in (Get-MpPreference).ExclusionPath) { Remove-MpPreference -ExclusionPath $p }
           Set-MpPreference -DisableRealtimeMonitoring $false -DisableBehaviorMonitoring $false -DisableIOAVProtection $false -DisableScriptScanning $false -DisableBlockAtFirstSeen $false -DisableArchiveScanning $false -MAPSReporting Advanced -SubmitSamplesConsent SendSafeSamples -PUAProtection Enabled
-          Update-MpSignature
+          foreach ($i in 1..8) { try { Update-MpSignature -ErrorAction Stop; "signatures updated, try $i"; break } catch { "try ${i}: $_"; Start-Sleep 5 } }
+          Start-Service WinDefend -ErrorAction SilentlyContinue
           Get-MpComputerStatus | Format-List AMRunningMode,RealTimeProtectionEnabled,BehaviorMonitorEnabled,IoavProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated
           & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -ValidateMapsConnection
           exit 0
@@ -45,7 +46,9 @@ jobs:
             if (Test-Path "C:\aw\$f") { Set-Content "C:\aw\$f" -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" }
           }
           Get-FileHash C:\aw\* | Format-List Path,Hash
-          Expand-Archive "C:\aw\activitywatch-$env:TAG-windows-x86_64.zip" C:\aw\x
+          mkdir C:\aw\x | Out-Null
+          tar -xf "C:\aw\activitywatch-$env:TAG-windows-x86_64.zip" -C C:\aw\x
+          Remove-Item "C:\aw\activitywatch-$env:TAG-windows-x86_64.zip"
           & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -Scan -ScanType 3 -File C:\aw
           "exit $LASTEXITCODE"
           Get-ChildItem C:\aw\x -Recurse -Filter *.exe | Select-Object -ExpandProperty FullName
@@ -55,7 +58,7 @@ jobs:
         run: |
           $q = "C:\aw\x\activitywatch\aw-qt.exe"
           if (Test-Path $q) { try { Start-Process $q -WorkingDirectory (Split-Path $q) } catch { "start: $_" } } else { "aw-qt.exe is gone" }
-          Start-Sleep 60
+          Start-Sleep 40
           Get-Process aw-* | Format-Table Name,Id
           "aw-qt.exe still there: $(Test-Path $q)"
           Get-ChildItem C:\aw\x -Recurse -Filter *.exe | Select-Object -ExpandProperty FullName

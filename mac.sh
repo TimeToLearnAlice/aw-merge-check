@@ -8,7 +8,7 @@ for n in ["給与データ.txt","Gehälter.txt","plain.txt"] {
 S
 swiftc w.swift -o w && ./w ~/w &
 curl -sL -o aw.dmg https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.dmg &
-(git clone -q -b fix/unicode-forms https://github.com/TimeToLearnAlice/aw-watcher-window src && cd src && make test-swift && make build-swift && python3 -m venv ~/v && ~/v/bin/pip -q install . && cp aw_watcher_window/aw-watcher-window-macos $(~/v/bin/python -c 'import aw_watcher_window,os;print(os.path.dirname(aw_watcher_window.__file__))')/) > build.log 2>&1 &
+(git clone -q -b fix/unicode-forms https://github.com/TimeToLearnAlice/aw-watcher-window src && cd src && make test-swift && make build-swift && python3 -m venv ~/v && ~/v/bin/pip -q install . && cp aw_watcher_window/aw-watcher-window-macos $(cd / && ~/v/bin/python -c 'import aw_watcher_window,os;print(os.path.dirname(aw_watcher_window.__file__))')/) > build.log 2>&1 &
 wait; tail -15 build.log
 hdiutil attach -nobrowse -quiet aw.dmg; A=$(ls -d /Volumes/*/ActivityWatch.app | head -1)
 R=$(find "$A" -type f -name 'aw-server-rust' -perm +111 | head -1)
@@ -36,7 +36,7 @@ for f in os.listdir("."):
 printf '[aw-watcher-window]\nexclude_titles = ["データ", "gehälter"]\n' > "$C/aw-watcher-window.toml"
 one released "$M"
 one fixed-swift ~/v/bin/aw-watcher-window
-one released-jxa "$M" --strategy jxa
+
 one fixed-jxa ~/v/bin/aw-watcher-window --strategy jxa
 screencapture -x s.png
 true

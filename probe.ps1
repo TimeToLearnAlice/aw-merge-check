@@ -23,6 +23,8 @@ if ($env:STATE -eq 'released') {
   git -C aw-qt submodule update --init --depth 1 2>&1 | Out-Null
   $env:AW_VERSION = '0.14.6'
   $iss = if ($env:APP -eq 'classic') { 'activitywatch-setup.iss' } else { 'aw-tauri.iss' }
+  # quick to build, same content
+  (Get-Content "scripts\package\$iss") -replace '^Compression=.*','Compression=zip/1' -replace '^SolidCompression=.*','SolidCompression=no' | Set-Content "scripts\package\$iss"
   & $iscc "scripts\package\$iss" > "$out\iscc.txt" 2>&1
   Say "iscc exit $LASTEXITCODE"
   Pop-Location
@@ -49,6 +51,10 @@ function Uninst {
   $dirs | Where-Object { Test-Path "$_\unins000.exe" }
 }
 # Runs a command line as SYSTEM (session 0) or as me; 100 s, then look and kill.
+function Boxed($log) {
+  $last = Get-Content $log -Tail 3 -ErrorAction SilentlyContinue
+  ($last -join ' ') -match 'Message box' -and ((Get-Date) - (Get-Item $log).LastWriteTime).TotalSeconds -gt 8
+}
 function Run($name, $exe, $argline, $as) {
   $log = "$out\$name.log"
   $a = "$argline /LOG=`"$log`""
@@ -57,12 +63,12 @@ function Run($name, $exe, $argline, $as) {
     $act = New-ScheduledTaskAction -Execute $exe -Argument $a
     Register-ScheduledTask -TaskName "aw$name" -Action $act -User 'SYSTEM' -RunLevel Highest -Force | Out-Null
     Start-ScheduledTask -TaskName "aw$name"
-    do { Start-Sleep 1; $st = (Get-ScheduledTask "aw$name").State } while ($st -eq 'Running' -and ((Get-Date) - $t0).TotalSeconds -lt 100)
+    do { Start-Sleep 1; $st = (Get-ScheduledTask "aw$name").State } while ($st -eq 'Running' -and -not (Boxed $log) -and ((Get-Date) - $t0).TotalSeconds -lt 100)
     $code = (Get-ScheduledTaskInfo "aw$name").LastTaskResult
   } else {
     $p = Start-Process $exe -ArgumentList $a -PassThru
     $null = $p.Handle
-    $done = $p.WaitForExit(100000); $st = if ($done) { 'Ready' } else { 'Running' }; $code = $p.ExitCode
+    do { $done = $p.WaitForExit(1000) } while (-not $done -and -not (Boxed $log) -and ((Get-Date) - $t0).TotalSeconds -lt 100); $st = if ($done) { 'Ready' } else { 'Running' }; $code = $p.ExitCode
   }
   $sec = [int]((Get-Date) - $t0).TotalSeconds
   Say "== $name as ${as}: $(if ($st -eq 'Running') { 'STILL WAITING' } else { 'finished' }) after $sec s, result $code"
@@ -76,15 +82,19 @@ function Run($name, $exe, $argline, $as) {
   Shortcuts
 }
 function Clean($as) {
-  foreach ($d in Uninst) { Run "$script:n-uninstall" "$d\unins000.exe" '/VERYSILENT /NORESTART' $as }
+  foreach ($d in Uninst) { Run "$n-uninstall" "$d\unins000.exe" '/VERYSILENT /NORESTART' $as }
   Start-Sleep 2
   foreach ($k in $places.Keys) { Remove-Item "$($places[$k])\ActivityWatch*.lnk" -ErrorAction SilentlyContinue }
   foreach ($d in 'C:\Program Files\ActivityWatch','C:\Program Files (x86)\ActivityWatch','C:\Program Files\ActivityWatch-Tauri','C:\Program Files (x86)\ActivityWatch-Tauri') { Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue }
 }
 Say "-- before"; Shortcuts
 $S = '/VERYSILENT /ALLUSERS /NORESTART'
-$n = '1-reporter'; Run $n $setup $S 'system'; Clean 'system'
-$n = '2-bobs-way'; Run $n $setup "$S /MERGETASKS=`"!StartMenuEntry`"" 'system'; Clean 'system'
-$n = '3-suppress'; Run $n $setup "$S /SUPPRESSMSGBOXES" 'system'; Run '3b-again' $setup "$S /SUPPRESSMSGBOXES" 'system'; Clean 'system'
-$n = '4-admin-allusers'; Run $n $setup $S 'me'; Clean 'me'
-$n = '5-one-person'; Run $n $setup '/VERYSILENT /CURRENTUSER /NORESTART' 'me'; Clean 'me'
+$n = $env:CASE
+switch ($n) {
+  'reporter'  { Run $n $setup $S 'system'; Clean 'system' }
+  'bobsway'   { Run $n $setup "$S /MERGETASKS=`"!StartMenuEntry`"" 'system'; Clean 'system' }
+  'suppress'  { Run $n $setup "$S /SUPPRESSMSGBOXES" 'system'; Run "$n-again" $setup "$S /SUPPRESSMSGBOXES" 'system'; Clean 'system' }
+  'admin'     { Run $n $setup $S 'me'; Clean 'me' }
+  'oneperson' { Run $n $setup '/VERYSILENT /CURRENTUSER /NORESTART' 'me'; Clean 'me' }
+}
+Say '-- after uninstall'; Say "   installed: $((Uninst) -join '; ')"

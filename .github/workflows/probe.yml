@@ -8,9 +8,10 @@ jobs:
       matrix:
         app: [classic, tauri]
         state: [released, fixed]
+        case: [reporter, bobsway, suppress, admin, oneperson]
     runs-on: windows-latest
-    timeout-minutes: 25
-    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}" }
+    timeout-minutes: 10
+    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}", CASE: "${{ matrix.case }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -19,4 +20,4 @@ jobs:
         shell: pwsh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "${{ matrix.app }}-${{ matrix.state }}", path: "out/*" }
+        with: { name: "${{ matrix.app }}-${{ matrix.state }}-${{ matrix.case }}", path: "out/*" }

@@ -1,5 +1,5 @@
 {
- "when": "2026-12-28T11:48+00:00",
+ "when": "2026-12-29T11:17+00:00",
  "repos": [
   "activitywatch",
   "activitywatch.github.io",
@@ -48,8 +48,8 @@
    "opened": "2024-12-10",
    "draft": false,
    "head": "ac6fd0dc0ec9feda46e6cb419ef91ac2b1e42bda",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 288,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 289,
    "state": "conflict",
    "conflicts": [
     "aw-client",
@@ -62,7 +62,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -74,8 +74,8 @@
    "opened": "2026-06-17",
    "draft": false,
    "head": "9a7af8a819c2bb8abfca75186ed871bd5b6c070b",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 224,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 225,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/release.yml"
@@ -83,7 +83,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -95,8 +95,8 @@
    "opened": "2026-07-01",
    "draft": false,
    "head": "1d9f4b73dfd7bf24ab1a22175ab7423db8cd51c2",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 220,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 221,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -105,8 +105,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 746,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 754,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -117,8 +117,8 @@
    "opened": "2026-12-26",
    "draft": false,
    "head": "1c9ea390779c6d7407e0244276321376b6ca71d8",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 11,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 12,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -127,8 +127,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 746,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 754,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -139,8 +139,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "65b1e8c00bfb55d531725f113bbc8eb2498c22ce",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 2,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -148,8 +148,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 746,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 754,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -161,8 +161,8 @@
    "opened": "2026-12-27",
    "draft": true,
    "head": "8ef8a88f3ace618d6ec59a43937e86283ebad4ce",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 2,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -170,8 +170,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 746,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 754,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -183,40 +183,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "abc9aef30a41bbf6f0a6eda9db692bbe782ddbb5",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 1,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 2,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 10,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 813,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "activitywatch",
-   "n": 1688,
-   "title": "ci(release): don't build bundles for draft pull requests",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-27",
-   "draft": false,
-   "head": "0fe2c032605c86a58a03bf8544e1bb3b91b39553",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 1,
-   "state": "fits",
-   "conflicts": [],
-   "order": 4,
-   "tested_on": [
-    "ubuntu",
-    "windows"
-   ],
-   "breaks": {},
-   "passed": 754,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 821,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -227,18 +205,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "d5d8bf17351b8b9751c167feef64ee1a5c63fe21",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 1,
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 2,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 9,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 746,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 754,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -248,19 +226,19 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-27",
    "draft": false,
-   "head": "641fb6c749257e589295b376e363bbf021aea09e",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
-   "behind": 1,
+   "head": "c1725eac5b32a2a0aa16f7ac769161be81ed5ee5",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 11,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 754,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -271,7 +249,117 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "06da48ddcbc2d6f42c00df764706b89c637ae124",
-   "master": "ce5a34ba4fe859cec2ea827401bc1cca7f98208a",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 5,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 758,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch",
+   "n": 1696,
+   "title": "docs(windows): the Tauri installer's update box covers the web interface's check too",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": true,
+   "head": "8a3a039c116c85daa46557dabca82d7506d29d6d",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 754,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "activitywatch",
+   "n": 1697,
+   "title": "fix(e2e): include installer logs and stderr on timeout (#1614)",
+   "author": "kvnloo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "7e6cc1df522b1f555842316a2b4c03f1a52d67af",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 762,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch",
+   "n": 1698,
+   "title": "fix(windows): show ActivityWatch, not aw-qt, in Settings > Startup and Task Manager",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "752ab4185b7fdd8ba9e8a34528f4afb8e2121623",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 8,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 755,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch",
+   "n": 1699,
+   "title": "fix(windows): start ActivityWatch at login after an install as SYSTEM, and only once after an update from v0.12.0 or older",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "e545563cce11ed15e3549a87995be9f624aa7a0f",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 6,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 757,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch",
+   "n": 1700,
+   "title": "fix(linux): use the system's libstdc++ so graphics drivers can load",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "11452de143197fcce270f830d922f8b640199da4",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
    "behind": 0,
    "state": "fits",
    "conflicts": [],
@@ -281,8 +369,39 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 750,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 755,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch",
+   "n": 1701,
+   "title": "fix(release): a nightly no longer replaces itself with the last release",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "aaec5ad21cf3864609d994b1be23e4786a2ee2d9",
+   "master": "c29a0532df5b2aa0e6f393cbbc63d6d5defcaa8e",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {
+    "windows": [
+     "tests: scripts/tests/test_bundle_version.py::test_dev_version_counts_releases_made_on_a_side_branch[v0.14.5-v0.14.6-0.14.6]",
+     "tests: scripts/tests/test_bundle_version.py::test_dev_version_counts_releases_made_on_a_side_branch[v0.14.5-v0.14.6-research-0.14.5]",
+     "tests: scripts/tests/test_bundle_version.py::test_dev_version_counts_releases_made_on_a_side_branch[v0.14.5-v0.14.6b1-0.14.5]",
+     "tests: scripts/tests/test_bundle_version.py::test_dev_version_counts_releases_made_on_a_side_branch[v0.14.6b1-v0.14.6-0.14.6]",
+     "tests: scripts/tests/test_bundle_version.py::test_dev_version_counts_releases_made_on_a_side_branch[v0.14.9-v0.14.10-0.14.10]",
+     "tests: scripts/tests/test_bundle_version.py::test_dev_version_counts_releases_made_on_a_side_branch[v0.15.0b1-v0.14.6-0.15.0b1]"
+    ]
+   },
+   "passed": 761,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -293,15 +412,15 @@
    "opened": "2024-03-19",
    "draft": false,
    "head": "f7688996e9efe712ec6383fa88331b79246c2117",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 100,
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 101,
    "state": "fits",
    "conflicts": [],
    "order": 1,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -312,15 +431,15 @@
    "opened": "2024-07-29",
    "draft": false,
    "head": "c40a63a81c2393f711f9538c54dfa41a7a017165",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 98,
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 99,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 4,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -331,8 +450,8 @@
    "opened": "2026-06-17",
    "draft": false,
    "head": "f1a416f539428dd522071b26ecb1a0202a72fa9f",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 61,
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 62,
    "state": "conflict",
    "conflicts": [
     "_includes/header.pug",
@@ -342,7 +461,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -353,15 +472,15 @@
    "opened": "2026-12-11",
    "draft": false,
    "head": "ac01bd8a455941d1833243907fb135dbe9fcf5dd",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 6,
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 7,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -372,34 +491,15 @@
    "opened": "2026-12-24",
    "draft": false,
    "head": "ccad9b43f9b342f1b03fc53863a21fafc0884296",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 3,
-   "state": "fits",
-   "conflicts": [],
-   "order": 4,
-   "tested_on": [],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "activitywatch.github.io",
-   "n": 126,
-   "title": "docs(blog): align Research Edition article with the current docs",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-26",
-   "draft": false,
-   "head": "dea17b07a6d9db083829cb9028986bddb7d9f06a",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 0,
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
    "order": 5,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -410,15 +510,53 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "f0092336e2a293448a850e00aa125c70dade7071",
-   "master": "535d2187eaf206d5f507b35c93cd0cacf8da53ae",
-   "behind": 0,
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 6,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch.github.io",
+   "n": 128,
+   "title": "fix(downloads): say what to do when Smart App Control blocks ActivityWatch",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "2ae373ed8c7886428573e1abc66e3a83809304b8",
+   "master": "12a673a5f0457821dcf85fd32c7f5a8e96069ed0",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aur-activitywatch-bin",
+   "n": 19,
+   "title": "Nvchecker",
+   "author": "irismessage",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "d7285516647c85d0093c27048856fb6d10988518",
+   "master": "e200b4d79f112b8d5e28f341d17d85c3fff9c963",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -448,8 +586,8 @@
    "opened": "2026-02-24",
    "draft": false,
    "head": "0973508dfa819e9b9d17ef926931f162f80224d1",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 351,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 355,
    "state": "conflict",
    "conflicts": [
     "aw-server-rust",
@@ -461,7 +599,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -473,8 +611,8 @@
    "opened": "2026-11-04",
    "draft": false,
    "head": "bb2a6ce8cc5d751e8a8773cf3c9ecde9f1ba903a",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 7,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 11,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -490,7 +628,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -502,8 +640,8 @@
    "opened": "2026-11-14",
    "draft": false,
    "head": "68790671935be3ae93ac99ab4054da27acfd36ef",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 75,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 79,
    "state": "conflict",
    "conflicts": [
     "mobile/src/main/java/net/activitywatch/android/watcher/MediaWatcher.kt"
@@ -511,7 +649,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -523,82 +661,38 @@
    "opened": "2026-12-07",
    "draft": false,
    "head": "d28fd9a1434f64d50fd6702e288e4ecb98739ef8",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 41,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 45,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 12,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
    "repo": "aw-android",
    "n": 468,
-   "title": "perf(web-watcher): cut redundant accessibility Binder IPCs and log spam",
+   "title": "perf(web-watcher): cut redundant accessibility Binder IPCs",
    "author": "0xbrayo",
    "opened": "2026-12-07",
    "draft": false,
-   "head": "a43385f0d0ad6b8801d4fef6c02f44f852915729",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 41,
-   "state": "conflict",
-   "conflicts": [
-    "mobile/src/main/java/net/activitywatch/android/watcher/WebWatcher.kt",
-    "mobile/src/test/java/net/activitywatch/android/watcher/FirefoxTitleTest.kt",
-    "mobile/src/test/java/net/activitywatch/android/watcher/WebWatcherActiveWindowTest.kt"
-   ],
-   "tested_on": [],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {},
-   "order": null
-  },
-  {
-   "repo": "aw-android",
-   "n": 507,
-   "title": "build(server): advance aw-server-rust pin to ship recent aw-webui i18n fixes",
-   "author": "holoword",
-   "opened": "2026-12-23",
-   "draft": false,
-   "head": "ac4451fdc108fc2aaea40b28cfe0301cf64c735e",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 37,
+   "head": "6b2944695a3e57e6ab993fbaea15b36c38d52641",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 10,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-android",
-   "n": 510,
-   "title": "fix(onboarding): make every permission reachable with large text",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-26",
-   "draft": false,
-   "head": "99f9831777988ba0e76d9e27a67c5294a4de401c",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 31,
-   "state": "fits",
-   "conflicts": [],
-   "order": 5,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -609,18 +703,18 @@
    "opened": "2026-12-26",
    "draft": false,
    "head": "dc9a6903fd7bd70d1e4b1bfa149795a6eaa759c4",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 1,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 5,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-android",
@@ -629,18 +723,18 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-26",
    "draft": false,
-   "head": "e037c0f4d1add991e1c916e73b2dc255c138b0c9",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 4,
+   "head": "5c7043e9e76d4cac58a2c39d3156eab657eda0c2",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 7,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -651,17 +745,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "40f16860ee9eb828bb88d0b6bb94e8150a00dfff",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 0,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 3,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -672,17 +766,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "5eb0928fba734ded6d2d150f528027c447bc05d6",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 0,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 1,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -693,8 +787,71 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "6861f47f158a0d9a147d810d388486e2f7d34710",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 0,
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-android",
+   "n": 518,
+   "title": "perf(media-watcher): stop idle 15s polling, skip paused metadata IPCs, and cache app labels",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "bfc8a8803cba937e05283c93610945cc38c24b11",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 13,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 519,
+   "title": "perf(sync): cancel 15m wakeup alarm when sync is disabled and run SyncWorker on IO",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "0605028139af0aa843aa9a3e6bfc18903bf148c9",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 9,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 520,
+   "title": "perf(webui): destroy WebView on teardown, pause in background, and reuse SPA across drawer routes",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "c65a676f4f7b44d09b124dbb4f2c8abf6cd97d8c",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
    "order": 8,
@@ -703,29 +860,255 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
    "repo": "aw-android",
-   "n": 517,
-   "title": "fix(backup): keep the server's API key out of Android backups",
-   "author": "TimeToBuildBob",
+   "n": 521,
+   "title": "perf(widget): stop waking CPU during Doze/screen-off and use one-shot inexact fallback",
+   "author": "0xbrayo",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "635f9841235b951430deb9cdf4db90505f6c82f8",
-   "master": "9e86bbc081e8d51033c18f28f39aefbebdcb76e2",
-   "behind": 0,
+   "head": "fca4e08cf467819f6fa992896173e8787ce3c7c2",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 4,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {
+    "ubuntu": [
+     "tests: CategoryTimeWidgetAlarmTest > classMethod"
+    ]
+   },
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 522,
+   "title": "perf(theme): filter head MutationObserver to stylesheet links and deduplicate theme reports",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "f527e56f4a8e2ce020589acb4fc0b4291d45e5f9",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 5,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 523,
+   "title": "perf(watcher): bound AlarmReceiver goAsync() wait with broadcast timeout budget",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "26499394faf4f007913e561d45611b907ec94064",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 524,
+   "title": "perf(watcher): bound empty-unlock and screen-state UsageEvents cursors and share single queryEvents pass",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "13782978688f7077d4822d228924092753a0a759",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-android",
+   "n": 525,
+   "title": "perf(watcher): drop dead PackageManager IPC, cache legacy app labels, and avoid Activity context retention",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "6ec7624a60c47eaafd26f5748e981cbeab74e611",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {
+    "ubuntu": [
+     "tests: UsageStatsWatcherPerfTest > classMethod"
+    ]
+   },
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-android",
+   "n": 526,
+   "title": "perf(workers): reuse RustInterface across worker ingests and avoid redundant getBuckets() calls",
+   "author": "0xbrayo",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "ab0d7bedc5a8f394bf9b647c61912a9dec8744d1",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": null,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {
+    "ubuntu": [
+     "tests: CategoryTimeWidgetAlarmTest > classMethod"
+    ]
+   }
+  },
+  {
+   "repo": "aw-android",
+   "n": 527,
+   "title": "feat(i18n): add Simplified Chinese (zh-CN) strings and extract layout/menu text",
+   "author": "holoword",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "25dc931dba6913b200c7309a171efb13ed0f604e",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 15,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 529,
+   "title": "perf(sync): resolve SAF directory name off main thread and drop duplicate launch refresh",
+   "author": "0xbrayo",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "f3dcae0d0bf31ea300b80a74630d95b9266c07cf",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 2,
+   "state": "fits",
+   "conflicts": [],
+   "order": 6,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 530,
+   "title": "perf(sync): batch SAF child metadata queries and use 64 KiB copy buffer",
+   "author": "0xbrayo",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "eb6ba3678c87d79b218f16535bb6f461954931b7",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 2,
+   "state": "fits",
+   "conflicts": [],
+   "order": 14,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 531,
+   "title": "perf(native): initialize process env vars and JNI metadata once",
+   "author": "0xbrayo",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "3ec7334c9d617714d5360b90ba785f406c4eb8b7",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 2,
+   "state": "fits",
+   "conflicts": [],
+   "order": 11,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {
+    "ubuntu": [
+     "tests: NativeRuntimeInitTest > classMethod"
+    ]
+   },
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 532,
+   "title": "feat(i18n): extract dynamic Kotlin UI strings and add zh-CN translations",
+   "author": "holoword",
+   "opened": "2026-12-29",
+   "draft": true,
+   "head": "bcf71c425935d7e145f5183c3bed7efd3decbade",
+   "master": "befebbd6d4f030994ca21f37301894c57348eb68",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-client",
@@ -735,8 +1118,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "527f5bf67c04206acdb261bd2b8336f385b66eab",
-   "master": "8561a483631b82b6611d56b883616664b711494b",
-   "behind": 14,
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 15,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -745,8 +1128,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 592,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 597,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -757,18 +1140,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "87e7e1513157614b2b644226f4b282da37ceed16",
-   "master": "8561a483631b82b6611d56b883616664b711494b",
-   "behind": 0,
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 604,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 609,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -779,8 +1162,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "6d8fd11205dc89cbbc48e02406af6ca7d8ff4ecb",
-   "master": "8561a483631b82b6611d56b883616664b711494b",
-   "behind": 0,
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -789,8 +1172,96 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 590,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 595,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-client",
+   "n": 194,
+   "title": "fix(examples): load_dataframe uses your own categories and counts sound in a browser tab",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "765bbc597f09dbdde199300f7c1dbdc9d61949c1",
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 5,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 595,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-client",
+   "n": 195,
+   "title": "fix(examples): working_hours counts sound in a browser tab",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "51fb0613444a0e066b3ef5d395108b8996ea679d",
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 3,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 600,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-client",
+   "n": 196,
+   "title": "fix(examples): merge_buckets works while ActivityWatch is recording, and can be run again",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "70c5fc007312130b23d050ac43c3a7012946dcd8",
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 623,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-client",
+   "n": 197,
+   "title": "fix(config): find aw-server-rust's API key on Windows",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "cfcf585c1d23333ba4c1b6e367da595d5ecdab23",
+   "master": "eea717486aa407b55a5000b879ea92a8dd8290ea",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 599,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -810,7 +1281,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -831,7 +1302,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -852,7 +1323,7 @@
    ],
    "breaks": {},
    "passed": 732,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -868,14 +1339,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 731,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -890,14 +1361,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 7,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 738,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -912,14 +1383,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 2,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 727,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -934,14 +1405,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 729,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -956,14 +1427,58 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 724,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-core",
+   "n": 259,
+   "title": "fix(datastore): overwrite deleted events in the database file",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "337a2d1d8d877590e822090b9e356b7de126c7c4",
+   "master": "36491d46dbf3a488127497d2920e43ea56f0bb1f",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 726,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-core",
+   "n": 260,
+   "title": "fix: match a category rule however the accents are stored",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "1b6bbb7453766429c45f5847452d36f547b94d9b",
+   "master": "36491d46dbf3a488127497d2920e43ea56f0bb1f",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 824,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -982,7 +1497,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1001,7 +1516,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1020,7 +1535,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1038,7 +1553,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1056,7 +1571,26 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-import-screentime",
+   "n": 29,
+   "title": "fix: handle today/yesterday in --since and read uncheckpointed sync.db rows",
+   "author": "swifty5678",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "149e305be78c12171337384e8371e27a0db499b3",
+   "master": "b31c4276a05bb972429761b0380ef0fa9308085b",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1075,7 +1609,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1096,7 +1630,7 @@
    ],
    "breaks": {},
    "passed": 27,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1119,7 +1653,7 @@
    ],
    "breaks": {},
    "passed": 32,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1141,7 +1675,29 @@
    ],
    "breaks": {},
    "passed": 28,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-notify-rs",
+   "n": 57,
+   "title": "feat: remind of a break after a stretch of use without one",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "d85a0639706de5f692c4ca5ce00b4314bae8654a",
+   "master": "7d17647e785607f11d298f9b76d24ca7fe0b1d0a",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 3,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 37,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1161,7 +1717,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1177,15 +1733,19 @@
    "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 549,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {
+    "macos": [
+     "tests: tests/test_supporter_menu.py::test_notify_item_waits_for_a_server_that_starts_late"
+    ]
+   }
   },
   {
    "repo": "aw-qt",
@@ -1199,15 +1759,15 @@
    "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 563,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-qt",
@@ -1221,14 +1781,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 547,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1243,14 +1803,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 554,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1271,7 +1831,7 @@
    ],
    "breaks": {},
    "passed": 564,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1293,7 +1853,128 @@
    ],
    "breaks": {},
    "passed": 558,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-qt",
+   "n": 203,
+   "title": "fix(tray): open the API documentation when the server has no API browser",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "c4b67ba2a9237822a680fa11bb93a6853acd98fd",
+   "master": "ada95a76ad871bfea394efa35cf4ede724704e64",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 552,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-qt",
+   "n": 204,
+   "title": "fix(modules): try a watcher that kept crashing again every 10 minutes",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "dbb9ee71e7b2859dbcce7529d81411d625f31672",
+   "master": "ada95a76ad871bfea394efa35cf4ede724704e64",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 564,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-qt",
+   "n": 205,
+   "title": "ci: don't run macOS jobs for draft pull requests",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "0cda399535b2bdeffdb7af45706841405f6ead21",
+   "master": "ada95a76ad871bfea394efa35cf4ede724704e64",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 545,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-qt",
+   "n": 206,
+   "title": "fix(manager): don't record into another account's server on a first start",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "1e9b05129d901bf5fb2c1ec57652383597120923",
+   "master": "ada95a76ad871bfea394efa35cf4ede724704e64",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 550,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-qt",
+   "n": 207,
+   "title": "fix(config): read aw-server-rust's settings where it keeps them on Windows",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": true,
+   "head": "10b1023aa1effae0b447e6aaaa772f7e05eb5ee4",
+   "master": "ada95a76ad871bfea394efa35cf4ede724704e64",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {
+    "ubuntu": [
+     "tests: tests/test_rust_config_dir.py::test_open_config_folder_leads_to_the_servers_settings[aw-server-rust-linux-activitywatch/activitywatch]",
+     "tests: tests/test_rust_config_dir.py::test_open_config_folder_leads_to_the_servers_settings[aw-server-rust-win32-activitywatch]",
+     "tests: tests/test_rust_config_dir.py::test_open_config_folder_leads_to_the_servers_settings[aw-server-win32-activitywatch/activitywatch]"
+    ],
+    "windows": [
+     "tests: tests/test_rust_config_dir.py::test_open_config_folder_leads_to_the_servers_settings[aw-server-rust-linux-activitywatch/activitywatch]",
+     "tests: tests/test_rust_config_dir.py::test_open_config_folder_leads_to_the_servers_settings[aw-server-rust-win32-activitywatch]",
+     "tests: tests/test_rust_config_dir.py::test_open_config_folder_leads_to_the_servers_settings[aw-server-win32-activitywatch/activitywatch]"
+    ]
+   },
+   "passed": 549,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1314,7 +1995,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1325,18 +2006,18 @@
    "opened": "2026-12-24",
    "draft": false,
    "head": "01bcc28b35c85335afa09db30557cd6b9fad2627",
-   "master": "5467eb8733518f058a1d4c3cfe1cd48eb9a7ab45",
-   "behind": 56,
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 60,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 576,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1346,19 +2027,19 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-26",
    "draft": false,
-   "head": "e2dcb1ed7c4c9eb522dc40ef0ced93c5390f8ef7",
-   "master": "5467eb8733518f058a1d4c3cfe1cd48eb9a7ab45",
-   "behind": 18,
+   "head": "1c8747d769fec828887b27324aaf715fb5429709",
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 8,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 579,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1369,18 +2050,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "ecd90a0adf9234e8b9a9192c615abc06dcc011ca",
-   "master": "5467eb8733518f058a1d4c3cfe1cd48eb9a7ab45",
-   "behind": 0,
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 2,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 612,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1391,18 +2072,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "0af59f22a3a27db59664b1c23816b99676e12dfa",
-   "master": "5467eb8733518f058a1d4c3cfe1cd48eb9a7ab45",
-   "behind": 0,
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 578,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1413,18 +2094,84 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "fbfb641ac836170b3c9ae74fa8b9f98cdaa0e962",
-   "master": "5467eb8733518f058a1d4c3cfe1cd48eb9a7ab45",
-   "behind": 0,
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 576,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server",
+   "n": 297,
+   "title": "fix(import): add events to a bucket that already exists",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "cf294309e0dee4ad1676498bb623e58b50759de3",
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 584,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server",
+   "n": 298,
+   "title": "build(deps): bump importlib-metadata from 8.5.0 to 8.7.1",
+   "author": "dependabot[bot]",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "05db1f65e15612f9c1da20e0eef559136248f115",
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 574,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server",
+   "n": 303,
+   "title": "fix(privacy): match a rule however the accents are stored",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "4b939718a720e8e7f96090a14a5f3f4b74c6c6a3",
+   "master": "d2960547005d9716d75575542f1896f6b6a37713",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 593,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1448,7 +2195,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1471,7 +2218,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1492,7 +2239,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1514,7 +2261,7 @@
    ],
    "breaks": {},
    "passed": 1029,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1536,7 +2283,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1559,7 +2306,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1581,7 +2328,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1604,7 +2351,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1620,14 +2367,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 15,
+   "order": 18,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1027,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1642,14 +2389,14 @@
    "behind": 3,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 4,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1029,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1664,14 +2411,14 @@
    "behind": 61,
    "state": "fits",
    "conflicts": [],
-   "order": 12,
+   "order": 15,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1032,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1692,7 +2439,7 @@
    ],
    "breaks": {},
    "passed": 1029,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1708,14 +2455,14 @@
    "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 13,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1028,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1730,14 +2477,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1030,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1758,7 +2505,7 @@
    ],
    "breaks": {},
    "passed": 1039,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1774,14 +2521,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
+   "order": 12,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1037,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1796,14 +2543,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 14,
+   "order": 17,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1035,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1824,7 +2571,7 @@
    ],
    "breaks": {},
    "passed": 1063,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1840,14 +2587,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1028,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1862,14 +2609,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 13,
+   "order": 16,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1030,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1884,14 +2631,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
+   "order": 10,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1035,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1906,14 +2653,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 11,
+   "order": 14,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1032,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1928,14 +2675,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 7,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1027,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1950,14 +2697,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 8,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1028,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -1972,14 +2719,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1028,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2000,31 +2747,141 @@
    ],
    "breaks": {},
    "passed": 1027,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
   {
    "repo": "aw-server-rust",
    "n": 1033,
-   "title": "fix(server): start even if config.toml has an unusable cors entry",
+   "title": "fix(server): start even if config.toml has an unusable address or cors entry",
    "author": "TimeToBuildBob",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "30e95e94799f22c70574d38090ca06d747068d5e",
+   "head": "34640efa09f91ff3720d40b096c4298ad4e4fc7e",
    "master": "19b38dbe852ee08d88a50037138d394ecd299bc8",
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 9,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1032,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1034,
+   "title": "fix(datastore): overwrite deleted events in the database file",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "1dba7dc80d7d78379faf3b81eb652e6baac31df6",
+   "master": "19b38dbe852ee08d88a50037138d394ecd299bc8",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1029,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1035,
+   "title": "ci: don't run macOS jobs for draft pull requests",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "e835f56cb619a768230a48934c0722c9d524731a",
+   "master": "19b38dbe852ee08d88a50037138d394ecd299bc8",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1027,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1036,
+   "title": "fix: match a category rule however the accents are stored",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "36505ab95b83a55dd0a4b22388271ddffaf96bce",
+   "master": "19b38dbe852ee08d88a50037138d394ecd299bc8",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 11,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 1031,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1037,
+   "title": "fix(privacy): match a rule however the accents are stored",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": true,
+   "head": "7ae533cb33210c52aa139d9413efe06ccdc469fa",
+   "master": "19b38dbe852ee08d88a50037138d394ecd299bc8",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1036,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1038,
+   "title": "fix(datastore): save the readable events of a database that no longer opens",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "66718e7ef95bcee62aaa1827aa26c299264728b5",
+   "master": "19b38dbe852ee08d88a50037138d394ecd299bc8",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1051,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-tauri",
@@ -2043,7 +2900,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2064,7 +2921,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2080,14 +2937,14 @@
    "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 12,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 244,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2102,14 +2959,14 @@
    "behind": 44,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
+   "order": 10,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 218,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2129,7 +2986,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2151,7 +3008,7 @@
    ],
    "breaks": {},
    "passed": 218,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2167,14 +3024,14 @@
    "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 8,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 216,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2195,7 +3052,7 @@
    ],
    "breaks": {},
    "passed": 215,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2211,14 +3068,14 @@
    "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
+   "order": 11,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 220,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2233,14 +3090,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 216,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2262,7 +3119,7 @@
    ],
    "breaks": {},
    "passed": 215,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2283,7 +3140,7 @@
    ],
    "breaks": {},
    "passed": 217,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2299,14 +3156,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 216,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2327,7 +3184,7 @@
    ],
    "breaks": {},
    "passed": 218,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2343,14 +3200,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 9,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 217,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2365,14 +3222,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 4,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 216,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2387,14 +3244,14 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 215,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2415,7 +3272,7 @@
    ],
    "breaks": {},
    "passed": 224,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2437,9 +3294,97 @@
    ],
    "breaks": {},
    "passed": 215,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
+  },
+  {
+   "repo": "aw-tauri",
+   "n": 430,
+   "title": "feat(linux): say so when GNOME needs an extension to record windows",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "e83abaef6107e1ff18eed2cc204829ae7e94d961",
+   "master": "8e47a0d8a99c1a0e1707b75e2f43e90a2fc53923",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 218,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-tauri",
+   "n": 431,
+   "title": "fix(linux): start the user's own watchers and browser outside the AppImage",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "570749e704f24cd68333b3112af240fd85e61983",
+   "master": "8e47a0d8a99c1a0e1707b75e2f43e90a2fc53923",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 221,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-tauri",
+   "n": 432,
+   "title": "fix(updates): the installer's update box also stops the web UI's daily check",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "61f8cec721f02c17487b56bfd63b04e6565c4c2b",
+   "master": "8e47a0d8a99c1a0e1707b75e2f43e90a2fc53923",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 218,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-tauri",
+   "n": 433,
+   "title": "fix(profile): let watchers written in Python find their settings",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "448f066c957ae7cb89c572e81b39364b4ccb269c",
+   "master": "8e47a0d8a99c1a0e1707b75e2f43e90a2fc53923",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 216,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
   },
   {
    "repo": "aw-watcher-afk",
@@ -2461,7 +3406,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2484,7 +3429,7 @@
    ],
    "breaks": {},
    "passed": 152,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2506,7 +3451,7 @@
    ],
    "breaks": {},
    "passed": 160,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2526,7 +3471,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2548,7 +3493,7 @@
    ],
    "breaks": {},
    "passed": 178,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2605,7 +3550,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2624,7 +3569,45 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-vim",
+   "n": 37,
+   "title": "feat(http): send an API key to aw-server (g:aw_api_key)",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "8883f5a5f42c89d77ac3b2a20e774c685ad469e0",
+   "master": "1f973fa9217fe9e58303c0a59a2798ef4fcafd8d",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-vim",
+   "n": 38,
+   "title": "fix: count the time spent reading, and not the time in another window",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "71a390dd83b90328a883ec4bf357c097ad6351f1",
+   "master": "1f973fa9217fe9e58303c0a59a2798ef4fcafd8d",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 3,
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2644,8 +3627,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-vscode",
@@ -2659,13 +3643,55 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
+   "order": 3,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-vscode",
+   "n": 62,
+   "title": "fix: no unknown event between two tabs",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "8014ceabc80e8d23ea56c7ba526de6d7a8777ebd",
+   "master": "012b92564ca98232951df28cc764e8804f6e2ed5",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
    "order": 1,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-vscode",
+   "n": 63,
+   "title": "feat(auth): send an API key to the server (aw-watcher-vscode.apiKey)",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "caeb60886f4b44c8c6b9998e733181a57e4e1832",
+   "master": "012b92564ca98232951df28cc764e8804f6e2ed5",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2676,8 +3702,8 @@
    "opened": "2025-06-29",
    "draft": false,
    "head": "37b2911ebebfd1eabe326fef89f4dfc09b1af4a0",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 78,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 79,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/build.yml",
@@ -2692,7 +3718,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2704,8 +3730,8 @@
    "opened": "2026-10-12",
    "draft": true,
    "head": "96b92902e3f2ebf04d7369758919f553d96e0b69",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 58,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 59,
    "state": "conflict",
    "conflicts": [
     "src/background/heartbeat.ts",
@@ -2715,7 +3741,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2727,18 +3753,18 @@
    "opened": "2026-12-06",
    "draft": false,
    "head": "38f9e2993de79cc412813442eab37dfc3d823f7f",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 298,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
+   "passed": 299,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-web",
@@ -2748,8 +3774,8 @@
    "opened": "2026-12-18",
    "draft": false,
    "head": "46320ef9c58c22aefa8f0028ce8a2b5246d10b05",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 37,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 38,
    "state": "conflict",
    "conflicts": [
     "src/background/client.ts"
@@ -2757,7 +3783,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2769,8 +3795,8 @@
    "opened": "2026-12-24",
    "draft": true,
    "head": "3c4a1b81d76b23477f151fa14e30cd94b5297186",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 36,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 37,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2786,8 +3812,8 @@
      "tests: without a profile name the bucket id is unchanged"
     ]
    },
-   "passed": 279,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 280,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2799,17 +3825,17 @@
    "opened": "2026-12-26",
    "draft": false,
    "head": "3c2fc62c10d18babcbf319a775dcf28610f0439a",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 35,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 36,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 6,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 281,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 282,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2820,17 +3846,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "0712c40f0f9fca43f3966a34a6e131b846b48ae4",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 5,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 280,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 281,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2841,8 +3867,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "374cfd314bc8a130a44786d332198b0d9ccb438f",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -2850,8 +3876,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 279,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 280,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2862,16 +3888,16 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "6d8c4cf795e8fcd5e9be965b868a386dd398a903",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 288,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 289,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2883,17 +3909,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "a959ef08a63dd953ee4116031b856af8d588bf9d",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 9,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 282,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 283,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2904,17 +3930,17 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "d44d6d602e11c10bf0557fb58f67c894625424e7",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 4,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 279,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 280,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2925,18 +3951,18 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "832329fd4301e78edfb5826360360afdbfcbc252",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 304,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
+   "passed": 305,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-web",
@@ -2946,17 +3972,17 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "1171c43b7132b1a67b2492b9bfa50587dbfafa77",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
-   "behind": 0,
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 7,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 288,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 289,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -2966,19 +3992,145 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "080890f1a59334cd37f307c4f4b321409d2e49c6",
-   "master": "e624784513b832b0d51702339d9fd6608b151d83",
+   "head": "1567240ef5936a3b10547d0853b4558950c71769",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 8,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 289,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-web",
+   "n": 353,
+   "title": "feat: only record while the browser is focused, so two open profiles both count",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "563b00366b0b18fa7f6f64f65fd45022d530750a",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 290,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-watcher-web",
+   "n": 354,
+   "title": "build(deps-dev): bump node-forge from 1.4.4 to 1.5.0",
+   "author": "dependabot[bot]",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "a479d9226d611bb13e3cabcbeb786e8b452a7a44",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 280,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-web",
+   "n": 355,
+   "title": "ci: don't run macOS jobs for draft pull requests",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "6cc110ea28df4a75c6be6c9976a6c14f9dfb18e3",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 3,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 280,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-web",
+   "n": 356,
+   "title": "feat(settings): let Chrome users turn on tab groups",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": true,
+   "head": "b23d9fe95882486a507bec75bb85a8ab0858fac7",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 286,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-watcher-web",
+   "n": 357,
+   "title": "perf(heartbeat): count the open tabs without copying all of them",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "abb254deb011d957bcaf62be66af07df1b1bb362",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 10,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 288,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-web",
+   "n": 359,
+   "title": "feat(i18n): add WebExtension i18n and Simplified Chinese (zh_CN) translations",
+   "author": "holoword",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "5e69fcb8baaaa24b27fc23214eb5b7209d53ed45",
+   "master": "b3c84830262d03e7c09a70378988b40e0803dc13",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 288,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -2988,8 +4140,8 @@
    "opened": "2026-03-27",
    "draft": false,
    "head": "a0901d7a3678f412d12f7419afd7e3a8312b9f45",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 52,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 53,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_window/printAppStatus.jxa"
@@ -2997,7 +4149,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3009,8 +4161,8 @@
    "opened": "2026-09-27",
    "draft": false,
    "head": "37ffcbb58f68d567d1eb0e4e43891ca0be039f68",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 35,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 36,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/build.yml",
@@ -3020,7 +4172,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3032,8 +4184,8 @@
    "opened": "2026-10-04",
    "draft": false,
    "head": "2031333f660a090aba2bd0aca2f4f0c302333c07",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 34,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 35,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -3046,7 +4198,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3058,8 +4210,8 @@
    "opened": "2026-12-08",
    "draft": true,
    "head": "60f18d5a7663bec4529f3aa8f2d138030e74905f",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 13,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 14,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_window/main.py"
@@ -3067,7 +4219,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3079,8 +4231,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "82ffc36d3be84034a974e8bcb4a277f67836fb19",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 11,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 12,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -3089,8 +4241,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 254,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 272,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3101,8 +4253,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "39a8a043d58126b866197534095fb244a0e38226",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 11,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 12,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_window/macos_state.swift",
@@ -3112,7 +4264,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3124,8 +4276,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "864aa812c96c23321747ef16105ce13de6bac20f",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 11,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 12,
    "state": "conflict",
    "conflicts": [
     "tests/test_macos_heartbeat_wiring.py"
@@ -3133,7 +4285,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3145,8 +4297,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "e810e9a4edee3a9f186e4902a79ad5a54a85d40e",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 0,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -3155,8 +4307,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 257,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 275,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3167,8 +4319,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "60f2d94ce2c4d98789e71e4939afae89c2da0077",
-   "master": "b9a60edfbeb6dadb473cd7422bc1caf2391ac6db",
-   "behind": 0,
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 3,
@@ -3177,8 +4329,74 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 257,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 275,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-window",
+   "n": 198,
+   "title": "fix(privacy_filter): a rule for \"firefox\" also matches firefox.exe, and the examples work on Windows",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "c7057a0976c21b2a5239348fab8bee55f3ce62b0",
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 293,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {},
+   "order": null
+  },
+  {
+   "repo": "aw-watcher-window",
+   "n": 199,
+   "title": "fix: exclude a title however its accents are stored",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "f416f814af70bccd69180059b109c0df61fc021d",
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 5,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 295,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-window",
+   "n": 200,
+   "title": "fix(windows): record windows where WMI is disabled",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "c39b646000afbe3c7f32bba95a639e43dcdc7cea",
+   "master": "17ac371a98fa8ec6fddbd584647c024c05138369",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 272,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3203,7 +4421,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3223,7 +4441,48 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-window-wayland",
+   "n": 58,
+   "title": "feat: --pause-when-afk records no windows while you are away",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "1d7cbad24bfebf52f36945bffd2e707772a16d5d",
+   "master": "8f55d65397053d2450794efc205e35e49b75fa0d",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-window-wayland",
+   "n": 59,
+   "title": "fix: record time away from the last input, without a gap before it",
+   "author": "TimeToLearnAlice",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "af78a101d35dd01ea98db34a711f6bbf1c4fca95",
+   "master": "8f55d65397053d2450794efc205e35e49b75fa0d",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 9,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3234,8 +4493,8 @@
    "opened": "2026-04-04",
    "draft": false,
    "head": "419ffb6613cc62bd58bdc4edb6b9fe2ef7014d41",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 526,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 531,
    "state": "conflict",
    "conflicts": [
     "src/components/EventEditor.vue",
@@ -3245,7 +4504,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3255,24 +4514,18 @@
    "author": "yimjr",
    "opened": "2026-09-18",
    "draft": false,
-   "head": "e47f0509efee6be630e8424e8d25f1dc4aaef7d6",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 391,
-   "state": "conflict",
-   "conflicts": [
-    "src/i18n/index.ts",
-    "src/i18n/locales/de.ts",
-    "src/i18n/locales/en.ts",
-    "src/i18n/locales/ru.ts",
-    "src/i18n/locales/sv.ts",
-    "src/i18n/locales/uk.ts",
-    "src/i18n/locales/zh-CN.ts",
-    "src/views/Timeline.vue"
+   "head": "fe06a508f12cd8c7a6300080132c72f37525af5c",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 5,
+   "state": "fits",
+   "conflicts": [],
+   "order": 27,
+   "tested_on": [
+    "ubuntu"
    ],
-   "tested_on": [],
    "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3420,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3283,8 +4536,8 @@
    "opened": "2026-09-29",
    "draft": true,
    "head": "d032315541c1858f3f91f41b0c4d7ebc683ff324",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 338,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 343,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/nodejs.yml",
@@ -3293,7 +4546,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3304,8 +4557,8 @@
    "opened": "2026-09-29",
    "draft": true,
    "head": "e2219ec93474805ee6671fcce0496be07014539e",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 263,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 268,
    "state": "conflict",
    "conflicts": [
     "jest.config.cjs",
@@ -3364,7 +4617,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3375,8 +4628,8 @@
    "opened": "2026-10-19",
    "draft": true,
    "head": "920fc424bc5ff7665a13727de25074c7f1343709",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 272,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 277,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -3384,11 +4637,11 @@
    ],
    "breaks": {
     "ubuntu": [
-     "locales: sw      907/969   93.6% | uk      918/969   94.7% | ur      907/969   93.6% | zh-CN   952/969   98.2% | zh-TW   933/969   96.3% | Locale check FAILED."
+     "locales: sw      907/969   93.6% | uk      918/969   94.7% | ur      907/969   93.6% | zh-CN   969/969  100.0% | zh-TW   933/969   96.3% | Locale check FAILED."
     ]
    },
-   "passed": 3422,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3429,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3399,8 +4652,8 @@
    "opened": "2026-10-21",
    "draft": true,
    "head": "0b32b32cde75d0832a828ed17e4373f03cd49f1d",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 278,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 283,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -3414,7 +4667,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3425,17 +4678,17 @@
    "opened": "2026-11-16",
    "draft": false,
    "head": "b250256e69e124e763a9e8f8b85dcd5b2d82be84",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 4,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 9,
    "state": "fits",
    "conflicts": [],
-   "order": 23,
+   "order": 26,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3440,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3447,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3446,8 +4699,8 @@
    "opened": "2026-12-14",
    "draft": false,
    "head": "bbc13883bf74a29c33f8c5a6fac6dbebed1168c8",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 104,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 109,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -3458,7 +4711,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3469,8 +4722,8 @@
    "opened": "2026-12-22",
    "draft": true,
    "head": "bfe3d0882da0a3340af438d64f5c20465d68c8e1",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 80,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 85,
    "state": "conflict",
    "conflicts": [
     "src/components/Header.vue"
@@ -3478,7 +4731,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3489,16 +4742,16 @@
    "opened": "2026-12-24",
    "draft": false,
    "head": "67d746beb767b96ff294a397c2ad0b7fcb23dc6b",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 35,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 40,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3416,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3423,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3509,8 +4762,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "f657fe0b7150f171026e1f36f484b38a1b67ea30",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 78,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 83,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -3518,8 +4771,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3406,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3440,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3529,37 +4782,17 @@
    "author": "dependabot[bot]",
    "opened": "2026-12-26",
    "draft": true,
-   "head": "cd5cb46c9af892fd2597c9578ab3a01337bd2280",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 10,
+   "head": "74f2264735dbb6bc5be74bc5dd9bbff96efa2660",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3405,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-webui",
-   "n": 1555,
-   "title": "categories: keep inactive same-named set on \"Add on top of mine\"",
-   "author": "jay23606",
-   "opened": "2026-12-27",
-   "draft": true,
-   "head": "477beb2d7722e968e684021dee1b0be411c5798f",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
-   "state": "fits",
-   "conflicts": [],
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 3406,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3412,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3570,16 +4803,16 @@
    "opened": "2026-12-27",
    "draft": true,
    "head": "811f535720bfa8651c6faa96f3c038e2fe61e35a",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3407,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3441,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3590,17 +4823,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "f1bb898bf2b4d40350f5523fbf6abf52b69fbd8a",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 13,
+   "order": 15,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3410,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3417,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3611,17 +4844,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "828150bcf3ee9682d8ee917c7dc8115c1bf952b0",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 17,
+   "order": 19,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3415,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3422,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3632,17 +4865,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "65b303ee090c8bda5ec991b6f010ea6694621f7b",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 19,
+   "order": 21,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3416,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3423,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3653,17 +4886,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "f7a4701235ec738650408f13dcb8070bfbd8a3db",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 15,
+   "order": 17,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3413,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3420,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3674,16 +4907,14 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "3774f53ff849d22401724447f5b9f813f1599832",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "tested_on": [
-    "ubuntu"
-   ],
+   "tested_on": [],
    "breaks": {},
-   "passed": 3413,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3694,17 +4925,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "1208a2b98a69cb1215d97d8bb18a11a4ca8d8885",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 14,
+   "order": 16,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3411,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3418,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3715,17 +4946,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "25104968e4dbe4810a393de27d4193cc06875cf7",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 12,
+   "order": 14,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3414,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3439,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3735,18 +4966,18 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-27",
    "draft": false,
-   "head": "099c75e202b0f425c76b46e97265ddf907f54ee7",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "head": "4308dd36263428151a7c935e781ef8765c56ed9f",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 21,
+   "order": 24,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3431,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3438,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3757,17 +4988,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "ce8e1b9fdc5ccea67425fc6f5fa6c15bd0a3fc4d",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
+   "order": 11,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3411,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3418,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3778,17 +5009,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "b3708773b5479e799968b43037f56c7a714d7220",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 20,
+   "order": 22,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3420,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3427,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3799,17 +5030,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "179cc078193896d14c2d9631ec5b80f070eb09aa",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 11,
+   "order": 13,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3407,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3414,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3820,17 +5051,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "5fba74f9d3cb415df9d88b2797aa709eeaab6611",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 22,
+   "order": 25,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3426,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3460,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3841,17 +5072,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "a94edb4b372e7c53d7b0694fa9705427924335a4",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 20,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 7,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3411,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3418,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3862,17 +5093,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "1e2ad8d956a9a6ef3d947212e58935aada3c6f69",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 19,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 24,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 12,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3409,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3439,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3883,17 +5114,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "d98373141f657ec57bf036599f7c8862f346675b",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 17,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 22,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
+   "order": 10,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3411,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3418,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3904,38 +5135,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "26aee77e093193d07e0ba37cc9a2982874be9085",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 17,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 22,
    "state": "fits",
    "conflicts": [],
-   "order": 18,
+   "order": 20,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3422,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-webui",
-   "n": 1583,
-   "title": "fix(notices): the poll no longer pops up on every load when settings can't be saved",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-27",
-   "draft": false,
-   "head": "32bb428fa931e369763ee327c851e7a10f049f50",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 12,
-   "state": "fits",
-   "conflicts": [],
-   "order": 3,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 3408,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3429,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3946,16 +5156,16 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "a8e2c6e283656b8078eade5f36fc29a0a0c5c9b8",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 12,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 17,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3429,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3436,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3966,16 +5176,16 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "d390a5a7f1a49ba706740c84369f572ad6c9c2e5",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 33,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 38,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3413,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3420,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -3986,16 +5196,16 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "66d05be1ab147c9ea8b516a052bbf4c4931e8f81",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 22,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 27,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3414,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3448,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4006,8 +5216,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "6fdd9bae2855298edd7bb194f317cb5f6d1ccfa4",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 10,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 15,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -4017,12 +5227,12 @@
    "breaks": {
     "ubuntu": [
      "install: npm error For a full report see:",
-     "install: npm error /home/runner/.npm/_logs/2026-12-28T11_58_48_532Z-eresolve-report.txt",
-     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-28T11_58_48_532Z-debug-0.log"
+     "install: npm error /home/runner/.npm/_logs/2026-12-29T11_24_55_234Z-eresolve-report.txt",
+     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-29T11_24_55_234Z-debug-0.log"
     ]
    },
-   "passed": 3405,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3412,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4033,17 +5243,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "ba63de780375f1be2ebf75195bc3c32395ad6324",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 8,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 16,
+   "order": 18,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3415,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3449,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4054,17 +5264,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "97b885bdbde8f047c314287fdffc45d8bca309d5",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 8,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 9,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3410,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3417,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4075,16 +5285,16 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "d673855cdb13963c3a074d9ee715ba64aaee151b",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 4,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 9,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3425,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3432,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4093,30 +5303,10 @@
    "title": "fix(activity): list apps whose windows have no title",
    "author": "TimeToBuildBob",
    "opened": "2026-12-28",
-   "draft": true,
-   "head": "8cc026a3e2c8e1f8fd05a0243f99452351611161",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 3,
-   "state": "fits",
-   "conflicts": [],
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 3406,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-webui",
-   "n": 1605,
-   "title": "fix(queries): show Floorp's pages when they are in the firefox bucket",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-28",
    "draft": false,
-   "head": "c755480bb663cf130d93a32f41b2e63e54264806",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 2,
+   "head": "8cc026a3e2c8e1f8fd05a0243f99452351611161",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
    "order": 4,
@@ -4124,8 +5314,29 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3414,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3413,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1605,
+   "title": "fix(queries): show the pages of Floorp and Thorium in the Browser view",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "bbafce40284464f55a59e509bfc648232ca3a387",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 7,
+   "state": "fits",
+   "conflicts": [],
+   "order": 23,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3421,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4136,17 +5347,18 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "c835a2f773e5a0b3ac030902ee46f70b1f953386",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 1,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 8,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {
     "ubuntu": [
      "tests: Trends refresh ownership \u203a query construction uses the explicit host, not the current selection",
+     "tests: activity store force refresh clears aw-client queryCache \u203a force: true refetches ended periods instead of returning stale aw-client queryCache",
      "tests: category query for an exact interval \u203a requests clipped buckets that partition exactly the selected interval",
      "tests: chunked desktop queries keep long-tail entries \u203a desktop week view over-fetches with a cap and re-limits after merging",
      "tests: chunked desktop queries keep long-tail entries \u203a single-period queries keep the default limit",
@@ -4159,8 +5371,8 @@
      "tests: single-day category query coverage across DST \u203a spring-forward requests exactly the selected interval (2026-03-28T04:00:00)\u00b7"
     ]
    },
-   "passed": 3399,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3432,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4171,16 +5383,16 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "0e4953064a71dd1203cd5ec734433a0651a16e70",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 0,
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 5,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3433,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3440,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4190,46 +5402,84 @@
    "author": "winkcor",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "82070c74d7ab8fe89533b725e50a68c9c0ce9ab0",
-   "master": "1a22b537767144221f30d02028a4e0632cd9e7bc",
-   "behind": 2,
+   "head": "84462eb15a6badabb906249b2578522673a71bf0",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 7,
    "state": "fits",
    "conflicts": [],
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1614,
+   "title": "fix: match a category rule however the accents are stored",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "23a6e1acfeb3dd9311ab055f7e732f0edbd3481d",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 6,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3445,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1616,
+   "title": "build(deps-dev): bump webpack-merge from 5.10.0 to 6.0.1",
+   "author": "dependabot[bot]",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "67c375b10b77ea8960eab1dec482c29d60145055",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 3,
+   "state": "fits",
+   "conflicts": [],
+   "order": 3,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3412,
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1617,
+   "title": "build(deps): bump @pinia/testing from 0.0.16 to 2.0.3",
+   "author": "dependabot[bot]",
+   "opened": "2026-12-29",
+   "draft": false,
+   "head": "a63c9bcb311ea221ff1e71e7ccf8eaaf605b7d47",
+   "master": "34793773fa0b7d2fe0467973d325811dbd06af1f",
+   "behind": 3,
+   "state": "fits",
+   "conflicts": [],
+   "order": 5,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {
     "ubuntu": [
-     "tests: Query Explorer result-shape admission \u203a Run of an event array still uses EventList",
-     "tests: Query Explorer result-shape admission \u203a Run of non-event result 42 uses JSON fallback",
-     "tests: Query Explorer result-shape admission \u203a Run of non-event result [1, 2] uses JSON fallback",
-     "tests: Query Explorer result-shape admission \u203a Run of non-event result [[Object]] uses JSON fallback",
-     "tests: Query Explorer result-shape admission \u203a Run of non-event result null uses JSON fallback",
-     "tests: Query Explorer result-shape admission \u203a Run of non-event result {\"total\": 42} uses JSON fallback",
-     "tests: Query Explorer submission ownership \u203a Run and Ctrl-Enter share latest-submission ownership in the mounted view",
-     "tests: Query Explorer submission ownership \u203a hides previous query results after a failure and shows results after a successful rerun",
-     "tests: Query Explorer submission ownership \u203a ignores an obsolete failure around the latest success (new-first)",
-     "tests: Query Explorer submission ownership \u203a ignores an obsolete failure around the latest success (old-first)",
-     "tests: Query Explorer submission ownership \u203a only publishes the latest success (new-first)",
-     "tests: Query Explorer submission ownership \u203a only publishes the latest success (old-first)",
-     "tests: Query Explorer submission ownership \u203a preserves category expansion, quoted semicolons, dates and non-event results",
-     "tests: Search query failure isolation and request ownership \u203a keeps browser matches when the window query fails on a browser-only host",
-     "tests: Search query failure isolation and request ownership \u203a keeps window matches and strips the synthetic category when the browser query fails",
-     "tests: Search query failure isolation and request ownership \u203a late failures cannot erase a newer successful search",
-     "tests: SelectableEventView result admission \u203a eventlist shape admission \u203a preserves partial or malformed objects as JSON: [[Object], [Object]]",
-     "tests: SelectableEventView result admission \u203a eventlist shape admission \u203a preserves partial or malformed objects as JSON: [[Object]]",
-     "tests: SelectableEventView result admission \u203a falls back to JSON for non-event result 42",
-     "tests: SelectableEventView result admission \u203a falls back to JSON for non-event result [1, 2]",
-     "tests: SelectableEventView result admission \u203a falls back to JSON for non-event result [[Object], 1]",
-     "tests: SelectableEventView result admission \u203a falls back to JSON for non-event result {\"total\": 42}",
-     "tests: SelectableEventView result admission \u203a summary shape admission \u203a preserves partial or malformed objects as JSON: [[Object], [Object]]",
-     "tests: SelectableEventView result admission \u203a summary shape admission \u203a preserves partial or malformed objects as JSON: [[Object]]",
-     "tests: SelectableEventView result admission \u203a timeline shape admission \u203a preserves partial or malformed objects as JSON: [[Object], [Object]]",
-     "tests: SelectableEventView result admission \u203a timeline shape admission \u203a preserves partial or malformed objects as JSON: [[Object]]"
+     "install: npm error For a full report see:",
+     "install: npm error /home/runner/.npm/_logs/2026-12-29T11_25_42_096Z-eresolve-report.txt",
+     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-29T11_25_42_096Z-debug-0.log"
     ]
    },
-   "passed": 3369,
-   "when": "2026-12-28T11:48+00:00",
+   "passed": 3412,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4248,7 +5498,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4259,15 +5509,15 @@
    "opened": "2022-11-09",
    "draft": false,
    "head": "5e1e85220ff792fbcc97edeacdd6ff866d84803f",
-   "master": "10825ed7bfe7aac6445187397f412cbcca566ba7",
-   "behind": 646,
+   "master": "ce48be47cad78f1265d861f9c5aa31167e0db19f",
+   "behind": 648,
    "state": "fits",
    "conflicts": [],
    "order": 1,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4297,39 +5547,18 @@
    "opened": "2022-11-09",
    "draft": false,
    "head": "00c434d1fae4e290b23e83de36ef49756771a514",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 148,
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 154,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 1,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
-  },
-  {
-   "repo": "docs",
-   "n": 209,
-   "title": "build: add aw-qt so the CLI reference renders its section",
-   "author": "Gabriel-Dalton",
-   "opened": "2026-10-07",
-   "draft": false,
-   "head": "314e5d7022383a61cb727fbba5891ec2383dca09",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 49,
-   "state": "conflict",
-   "conflicts": [
-    "poetry.lock"
-   ],
-   "tested_on": [],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {},
-   "order": null
   },
   {
    "repo": "docs",
@@ -4339,38 +5568,17 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "2b650da027a38292996d2c2419adb3de03a46421",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 23,
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 29,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 2,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "docs",
-   "n": 251,
-   "title": "docs(faq): why ActivityWatch shows less time than you spent at work",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-25",
-   "draft": false,
-   "head": "a74af6e9ea2abe99f99e737bef9821e894088cc3",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 23,
-   "state": "fits",
-   "conflicts": [],
-   "order": 6,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4381,38 +5589,38 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "d905a2d5996953fffdc7572bdc0a9f29f792bbfe",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 2,
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 7,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
    "repo": "docs",
    "n": 256,
-   "title": "docs(security): say how a Python watcher sends an API key to a remote server",
+   "title": "docs(security): what to do so that watchers still record with an API key",
    "author": "TimeToBuildBob",
    "opened": "2026-12-27",
    "draft": false,
-   "head": "7e6d6e86856822c098f071d2cc36c27cc2883100",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 2,
+   "head": "77d70a573e5aea8cf19d1bb1a898caffdfd15369",
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 4,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4423,17 +5631,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "5445c1715b7c53a214562944f8330b42ff0e3afb",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 2,
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
+   "order": 6,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4444,50 +5652,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "14f0de2d5a6e7588087ac56a79566bc9ad6be7f9",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 0,
-   "state": "fits",
-   "conflicts": [],
-   "order": 7,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "docs",
-   "n": 259,
-   "title": "docs(watchers): fix the link to the Timewarrior exporter",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-27",
-   "draft": false,
-   "head": "c296239f0b1f8fd63b5a1b30d4eeffe0473e682c",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 0,
-   "state": "fits",
-   "conflicts": [],
-   "order": 1,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "docs",
-   "n": 260,
-   "title": "docs(getting-started): the Tauri .deb does run on Ubuntu 22.04 and Debian 12",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-27",
-   "draft": false,
-   "head": "5c63d33750dc7d919a084302c6558e40e6f66866",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 0,
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 6,
    "state": "fits",
    "conflicts": [],
    "order": 5,
@@ -4496,19 +5662,19 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
    "repo": "docs",
-   "n": 261,
-   "title": "docs(faq): say what to do when antivirus flags ActivityWatch",
-   "author": "TimeToBuildBob",
+   "n": 262,
+   "title": "docs(filtering): how to leave out an app without stopping the watcher",
+   "author": "TimeToLearnAlice",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "6b5bd3c5b15caa4fcd21b9015417e077aca8ea92",
-   "master": "6f5cba2e38316141c52f3d147a30016561ed5d9a",
-   "behind": 0,
+   "head": "e5d27a7527505d51b4f59d5804419ff2802e84d9",
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 6,
    "state": "fits",
    "conflicts": [],
    "order": 8,
@@ -4517,7 +5683,28 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "docs",
+   "n": 265,
+   "title": "docs(faq): what to do when a browser hides the time zone",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-28",
+   "draft": false,
+   "head": "dd46f151a839fc4d311288c7e725e29f2e06f802",
+   "master": "354f541ca75be3b209a64a340b50dc4ce1245179",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 3,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   },
   {
@@ -4535,7 +5722,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-28T11:48+00:00",
+   "when": "2026-12-29T11:17+00:00",
    "not_with_others": {}
   }
  ],
@@ -4545,6 +5732,9 @@
   ],
   "activitywatch on windows-latest": [
    "tests: scripts/tests/test_abi_gate.py::test_archive_without_elfs_fails, scripts/tests/test_abi_gate.py::test_broken_file_tool_fails, scripts/tests/test_abi_gate.py::test_broken_readelf_fails"
+  ],
+  "aw-android on ubuntu-24.04": [
+   "tests: AlarmReceiverBootTest > classMethod, AuthSettingsRegenerateTest > classMethod, BackupAuthTest > classMethod"
   ]
  }
 }

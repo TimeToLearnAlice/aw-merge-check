@@ -3,6 +3,7 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   elevated:
+    if: false
     strategy:
       fail-fast: false
       matrix:

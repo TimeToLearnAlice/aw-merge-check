@@ -6,15 +6,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        state: [v0.12.2, v0.14.6, fix]
+        part: [events, cpu, stop, nowmi]
+        os: [windows-latest]
         include:
-          - { state: v0.12.2, os: windows-latest }
-          - { state: v0.13.2, os: windows-latest }
-          - { state: v0.14.6, os: windows-latest }
-          - { state: v0.14.6, os: windows-2022 }
-    name: ${{ matrix.state }} ${{ matrix.os }}
+          - { state: v0.13.2, part: events, os: windows-latest }
+          - { state: v0.14.6, part: events, os: windows-2022 }
+          - { state: fix, part: events, os: windows-2022 }
+    name: ${{ matrix.state }} ${{ matrix.part }} ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
-    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}" }
+    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", PART: "${{ matrix.part }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,10 +24,11 @@ jobs:
       - shell: bash
         run: |
           mkdir -p out
-          for v in v0.14.6 $STATE; do [ -d /c/aw/$v ] || { gh release download $v -R ActivityWatch/activitywatch -p "activitywatch-$v-windows-x86_64.zip" -O $v.zip; 7z x $v.zip -o"C:\\aw\\$v" -y > /dev/null; }; done
+          for v in v0.14.6 $STATE; do [ $v = fix ] || [ -d /c/aw/$v ] || { gh release download $v -R ActivityWatch/activitywatch -p "activitywatch-$v-windows-x86_64.zip" -O $v.zip; 7z x $v.zip -o"C:\\aw\\$v" -y > /dev/null; }; done
           pip install -q pywin32 psutil wmi
+          [ $STATE != fix ] || pip install -q "git+https://github.com/TimeToLearnAlice/aw-watcher-window@fix/windows-elevated-without-wmi"
       - run: python probe.py
         timeout-minutes: 9
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.state }}-${{ matrix.os }}", path: "out/*" }
+        with: { name: "out-${{ matrix.state }}-${{ matrix.part }}-${{ matrix.os }}", path: "out/*" }

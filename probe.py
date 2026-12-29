@@ -39,10 +39,11 @@ def front(h):
     if u.GetForegroundWindow() != h: u.ShowWindow(H, 6); u.ShowWindow(H, 9); u.SetForegroundWindow(H); time.sleep(.3)
     return u.GetForegroundWindow() == h
 def cpu():
+    tree = {w} | {c.pid for c in psutil.Process(w).children(recursive=True)}
     n = {"wmi": 0, "watcher": 0}
     for p in psutil.process_iter(["name"]):
         try:
-            k = {"wmiprvse.exe": "wmi", "aw-watcher-window.exe": "watcher"}.get((p.info["name"] or "").lower())
+            k = "wmi" if (p.info["name"] or "").lower() == "wmiprvse.exe" else "watcher" if p.pid in tree else None
             if not k and p.info["name"] == "svchost.exe" and p.pid == winmgmt: k = "wmi"
             if k: t = p.cpu_times(); n[k] += t.user + t.system
         except psutil.Error: pass
@@ -67,21 +68,29 @@ srv = S.Popen([r"C:\aw\v0.14.6\activitywatch\aw-server-rust\aw-server-rust.exe"]
 adm = S.Popen(["charmap.exe"]); usr = medium("notepad.exe"); time.sleep(3)
 A, N = window(adm.pid), window(usr)
 print(STATE, "| integrity: charmap", integrity(adm.pid), "notepad", integrity(usr), flush=True)
-who = medium(f'"{sys.executable}" "{here}\\who.py" {adm.pid} "{here}\\out\\who.txt"'); time.sleep(8)
+medium(f'"{sys.executable}" "{here}\\who.py" {adm.pid}', here / "out/who.txt"); time.sleep(8)
 print("asking about the elevated charmap as an ordinary user:\n" + open("out/who.txt").read(), flush=True)
-exe = rf"C:\aw\{STATE}\activitywatch\aw-watcher-window\aw-watcher-window.exe"
-afk = rf"C:\aw\{STATE}\activitywatch\aw-watcher-afk\aw-watcher-afk.exe"
+import shutil
+PART = os.environ["PART"]; exe = shutil.which("aw-watcher-window") if STATE == "fix" else rf"C:\aw\{STATE}\activitywatch\aw-watcher-window\aw-watcher-window.exe"
+afk = rf"C:\aw\v0.14.6\activitywatch\aw-watcher-afk\aw-watcher-afk.exe"
 
-print("\n== notepad (user), charmap (administrator), notepad"); wipe()
-w = medium(exe, here / "out/plain.log"); medium(f"{afk} --timeout 6 --poll-time 1", here / "out/afk.log"); time.sleep(8); print("watcher integrity", integrity(w))
-ok = [front(N)]; time.sleep(6); ok.append(front(A))
-for _ in range(20): u.keybd_event(0x27, 0, 0, 0); u.keybd_event(0x27, 0, 2, 0); time.sleep(1)
-ok.append(front(N)); time.sleep(5); print("came to front", ok); show(); print(" afk:"); show("afk"); logtail("out/plain.log")
-for name, h in ("notepad", N), ("charmap as administrator", A):
-    front(h); time.sleep(3); a = cpu(); time.sleep(40); b = cpu(); print(f"CPU in 40 s with {name} in front:", {k: round(b[k] - a[k], 2) for k in a}, flush=True)
-if STATE != "v0.12.2":
-    S.run("sc config winmgmt start= disabled & net stop winmgmt /y", shell=True, capture_output=True)
-    print("\n== WMI stopped while the watcher runs:", psutil.win_service_get("winmgmt").status()); wipe(); front(N); time.sleep(4); front(A); time.sleep(8); front(N); time.sleep(4); print("alive", psutil.pid_exists(w)); show(); logtail("out/plain.log")
-    kill("aw-watcher-window.exe"); print("\n== watcher started without WMI"); wipe()
-    w = medium(exe, here / "out/nowmi.log"); time.sleep(8); front(N); time.sleep(5); front(A); time.sleep(8); print("alive", psutil.pid_exists(w)); show(); logtail("out/nowmi.log")
+def start(log):
+    global w
+    wipe(); w = medium(exe, here / f"out/{log}.log"); time.sleep(8); print("watcher alive", psutil.pid_exists(w), "integrity", integrity(w) if psutil.pid_exists(w) else None, flush=True)
+def nowmi():
+    S.run("sc config winmgmt start= disabled & net stop winmgmt /y", shell=True, capture_output=True); print("WMI service:", psutil.win_service_get("winmgmt").status(), flush=True)
+def walk():
+    ok = [front(N)]; time.sleep(5); ok.append(front(A)); time.sleep(12); ok.append(front(N)); time.sleep(5); print("came to front", ok, "| watcher alive", psutil.pid_exists(w)); show()
+if PART == "events":
+    medium(f"{afk} --timeout 6 --poll-time 1", here / "out/afk.log"); start("w"); front(N); time.sleep(5); front(A)
+    for _ in range(20): u.keybd_event(0x27, 0, 0, 0); u.keybd_event(0x27, 0, 2, 0); time.sleep(1)
+    walk(); print(" afk:"); show("afk"); logtail("out/w.log")
+elif PART == "cpu":
+    start("w")
+    for name, h in ("notepad", N), ("charmap as administrator", A), ("notepad", N):
+        front(h); time.sleep(3); a = cpu(); time.sleep(30); b = cpu(); print(f"CPU in 30 s with {name} in front:", {k: round(b[k] - a[k], 2) for k in a}, flush=True)
+elif PART == "stop":
+    start("w"); nowmi(); walk(); logtail("out/w.log")
+elif PART == "nowmi":
+    nowmi(); start("w"); walk(); logtail("out/w.log")
 srv.kill(); os._exit(0)

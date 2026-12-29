@@ -19,9 +19,9 @@ def windows():
 def find(end, secs=40):
     for _ in range(secs * 2):
         for h, t in windows():
-            if t.endswith(end): return h
+            if end in t: return h
         time.sleep(.5)
-    raise SystemExit(f"no window ending in {end!r}: {[t for _, t in windows()]}")
+    raise SystemExit(f"no window with {end!r}: {[t for _, t in windows()]}")
 def front(h):
     H = W.HWND(h)
     u.keybd_event(0x12, 0, 0, 0); u.SetForegroundWindow(H); u.keybd_event(0x12, 0, 2, 0); time.sleep(.3)

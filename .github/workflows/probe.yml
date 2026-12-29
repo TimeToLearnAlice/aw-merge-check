@@ -13,7 +13,7 @@ jobs:
           - { state: fix255, core: "refs/pull/255/head", watcher: "TimeToLearnAlice/aw-watcher-window@fix/title-rules-windows" }
     name: ${{ matrix.state }}
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", PYTHONUTF8: "0" }
     steps:
       - uses: actions/checkout@v4

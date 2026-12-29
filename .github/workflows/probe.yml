@@ -3,13 +3,14 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   menu:
-    strategy: { fail-fast: false, matrix: { include: [ { n: master, repo: ActivityWatch/aw-qt, ref: master }, { n: branch, repo: TimeToLearnAlice/aw-qt, ref: fix/startup-for-all-users } ] } }
-    name: ${{ matrix.n }}
+    strategy: { fail-fast: false, matrix: { case: [all, adminoff], n: [master, branch] } }
+    name: ${{ matrix.n }}-${{ matrix.case }}
     runs-on: windows-latest
     timeout-minutes: 8
+    env: { CASE: "${{ matrix.case }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: "${{ matrix.repo }}", ref: "${{ matrix.ref }}", path: src }
+        with: { repository: "${{ matrix.n == 'master' && 'ActivityWatch/aw-qt' || 'TimeToLearnAlice/aw-qt' }}", ref: "${{ matrix.n == 'master' && 'master' || 'fix/startup-for-all-users' }}", path: src }
       - run: ./menu.ps1
         shell: pwsh

@@ -9,6 +9,9 @@ jobs:
         state: [v0.14.6, fix]
         part: [other]
         os: [windows-latest]
+        include:
+          - { state: fix, part: events, os: windows-latest }
+          - { state: fix, part: nowmi, os: windows-latest }
     name: ${{ matrix.state }} ${{ matrix.part }} ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12

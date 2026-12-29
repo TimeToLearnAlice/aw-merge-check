@@ -72,7 +72,7 @@ srv = S.Popen([r"C:\aw\v0.14.6\activitywatch\aw-server-rust\aw-server-rust.exe"]
 OTHER = os.environ["PART"] == "other"
 if OTHER:  # "Run as different user": the program belongs to another administrator
     S.run('net user boss Xq7!probe /add & net localgroup Administrators boss /add', shell=True, stdin=S.DEVNULL, stdout=S.DEVNULL, stderr=S.DEVNULL, timeout=20)
-    S.Popen(["powershell", "-NoProfile", "-Command", "$c = New-Object PSCredential('boss', (ConvertTo-SecureString 'Xq7!probe' -AsPlainText -Force)); (Start-Process charmap.exe -Credential $c -WorkingDirectory C:\\Windows -PassThru).Id"], stdin=S.DEVNULL, stdout=open("out/ps.txt", "wb"), stderr=S.STDOUT)
+    S.Popen(["powershell", "-NoProfile", "-Command", "$c = New-Object PSCredential('boss', (New-Object Net.NetworkCredential('', 'Xq7!probe')).SecurePassword); (Start-Process charmap.exe -Credential $c -WorkingDirectory C:\\Windows -PassThru).Id"], env={k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}, stdin=S.DEVNULL, stdout=open("out/ps.txt", "wb"), stderr=S.STDOUT)
     time.sleep(12); print("powershell:", open("out/ps.txt").read(), flush=True); adm = [p for p in psutil.process_iter(["name"]) if p.info["name"] == "charmap.exe"][0]
 else: adm = S.Popen(["charmap.exe"])
 usr = medium("notepad.exe"); time.sleep(3)

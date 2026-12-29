@@ -1,0 +1,22 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [classic, tauri]
+        state: [released, fixed]
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: TimeToLearnAlice/activitywatch, ref: fix/windows-install-as-system, path: aw }
+      - run: ./probe.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.app }}-${{ matrix.state }}", path: "out/*" }

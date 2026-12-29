@@ -157,13 +157,15 @@ switch ($n) {
   }
   default {
     if ($n -ne 'fresh') { Run 'v0.12.0' (Get-Old 'v0.12.0') $P 'me' }
-    if ($n -notin 'fresh','direct') { Run 'v0.13.2' (Get-Old 'v0.13.2') $P 'me' }
+    if ($n -notin 'fresh' -and $n -notlike 'direct*') { Run 'v0.13.2' (Get-Old 'v0.13.2') $P 'me' }
     if ($n -in 'newoff','unticked') { SetFlag $newn $true; SetFlag $oldn $false }
-    if ($n -eq 'oldoff') { SetFlag $oldn $true }
+    if ($n -in 'oldoff','direct-off') { SetFlag $oldn $true }
+    if ($n -eq 'never') { SetFlag $oldn $true }
     if ($n -eq 'bothoff') { SetFlag $newn $true; SetFlag $oldn $true }
     Flags; WouldStart
-    $x = if ($n -eq 'unticked') { "$P /MERGETASKS=`"!StartMenuEntry`"" } else { $P }
-    Run 'new' $setup $x 'me'; Get-Content "$out\new.log" | Select-String 'old version' | ForEach-Object { Say "   log: $($_.Line.Substring(24).Trim())" }
-    Flags; WouldStart
+    $x = if ($n -in 'unticked','direct-unticked') { "$P /MERGETASKS=`"!StartMenuEntry`"" } else { $P }
+    Run 'new' $setup $x 'me'; Get-Content "$out\new.log" | Select-String 'old version|Defaulting to|exception' | ForEach-Object { Say "   log: $($_.Line.Substring(24).Trim())" }
+    Flags; WouldStart; Shortcuts
+    foreach ($d in Uninst) { Run "$n-uninstall" "$d\unins000.exe" '/VERYSILENT /NORESTART' 'me' }; Say "   RESULT $n : left after uninstall: $(@(Get-ChildItem $places.user -Filter '*.lnk').Count)"
   }
 }

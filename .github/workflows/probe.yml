@@ -7,10 +7,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { app: classic, state: fixed, case: login }
           - { app: classic, state: fixed, case: newoff }
+          - { app: classic, state: fixed, case: oldoff }
           - { app: classic, state: fixed, case: bothoff }
           - { app: classic, state: fixed, case: unticked }
-          - { app: classic, state: released, case: newoff }
+          - { app: classic, state: fixed, case: direct }
+          - { app: classic, state: fixed, case: direct-off }
+          - { app: classic, state: fixed, case: direct-unticked }
+          - { app: classic, state: fixed, case: fresh }
     runs-on: windows-latest
     timeout-minutes: 14
     env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}", CASE: "${{ matrix.case }}" }

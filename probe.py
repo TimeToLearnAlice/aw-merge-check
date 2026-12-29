@@ -69,7 +69,13 @@ def logtail(f):
     err = [l for l in L if "rror" in l]; print(f"   log: {len(L)} lines, {len(err)} with 'error';", *dict.fromkeys(l[:170] for l in err[-6:]), sep="\n     ", flush=True)
 
 srv = S.Popen([r"C:\aw\v0.14.6\activitywatch\aw-server-rust\aw-server-rust.exe"], stdout=S.DEVNULL, stderr=S.DEVNULL)
-adm = S.Popen(["charmap.exe"]); usr = medium("notepad.exe"); time.sleep(3)
+OTHER = os.environ["PART"] == "other"
+if OTHER:  # "Run as different user": the program belongs to another administrator
+    S.run('net user boss Xq7!probe-only /add & net localgroup Administrators boss /add', shell=True, capture_output=True)
+    print(S.run(["powershell", "-NoProfile", "-Command", "$c = New-Object PSCredential('boss', (ConvertTo-SecureString 'Xq7!probe-only' -AsPlainText -Force)); (Start-Process charmap.exe -Credential $c -WorkingDirectory C:\\Windows -PassThru).Id"], capture_output=True, text=True))
+    time.sleep(3); adm = [p for p in psutil.process_iter(["name"]) if p.info["name"] == "charmap.exe"][0]
+else: adm = S.Popen(["charmap.exe"])
+usr = medium("notepad.exe"); time.sleep(3)
 A, N = window(adm.pid), window(usr)
 print(STATE, "| integrity: charmap", integrity(adm.pid), "notepad", integrity(usr), flush=True)
 medium(f'"{sys.executable}" "{here}\\who.py" {adm.pid}', here / "out/who.txt"); time.sleep(8)
@@ -86,9 +92,10 @@ def nowmi():
 def walk():
     ok = [front(N)]; time.sleep(5); ok.append(front(A)); time.sleep(12); ok.append(front(N)); time.sleep(5); print("came to front", ok, "| watcher alive", psutil.pid_exists(w)); show()
 if PART == "events":
-    medium(f"{afk} --timeout 6 --poll-time 1", here / "out/afk.log"); start("w"); front(N); time.sleep(5); front(A)
+    start("w"); medium(f"{afk} --timeout 6 --poll-time 1", here / "out/afk.log"); front(N); time.sleep(5); front(A)
     for _ in range(20): u.keybd_event(0x27, 0, 0, 0); u.keybd_event(0x27, 0, 2, 0); time.sleep(1)
     walk(); print(" afk:"); show("afk"); logtail("out/w.log")
+elif PART == "other": start("w"); walk(); logtail("out/w.log")
 elif PART == "cpu":
     start("w")
     for name, h in ("notepad", N), ("charmap as administrator", A), ("notepad", N):

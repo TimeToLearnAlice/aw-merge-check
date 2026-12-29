@@ -112,7 +112,7 @@ function Get-Old($v) {
 }
 function Flags { foreach ($x in $oldn,$newn) { $v = (Get-ItemProperty $ap -ErrorAction SilentlyContinue).$x; Say "   flag $x = $(if ($v) { if ($v[0] % 2) { 'OFF' } else { 'on' } } else { '(none)' })" } }
 function SetFlag($x, $off) {
-  New-Item $ap -Force -ErrorAction SilentlyContinue | Out-Null
+  if (-not (Test-Path $ap)) { New-Item $ap -Force | Out-Null }
   $b = [byte[]](0,0,0,0,0,0,0,0,0,0,0,0); $b[0] = if ($off) { 3 } else { 2 }
   New-ItemProperty $ap -Name $x -PropertyType Binary -Value $b -Force | Out-Null
 }

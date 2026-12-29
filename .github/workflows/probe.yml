@@ -12,6 +12,7 @@ jobs:
           - { app: classic, state: fixed, case: reporter }
           - { app: classic, state: fixed, case: upgrade }
           - { app: classic, state: fixed, case: admin }
+          - { app: classic, state: fixed, case: noallusers }
           - { app: classic, state: fixed, case: oneperson }
           - { app: tauri, state: released, case: errorbox }
           - { app: tauri, state: master, case: errorbox }

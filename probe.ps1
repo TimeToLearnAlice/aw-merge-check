@@ -95,6 +95,7 @@ Say "-- before"; Shortcuts
 $S = '/VERYSILENT /ALLUSERS /NORESTART'
 $n = $env:CASE
 switch ($n) {
+  'noallusers' { Run $n $setup '/VERYSILENT /NORESTART' 'system'; Get-Content "$out\$n.log" | Select-String 'Dest filename.*(aw-qt.exe|lnk)' | ForEach-Object { Say "   log: $($_.Line.Substring(24).Trim())" } }
   'errorbox'  {
     # a SYSTEM account without a Startup folder, as on the reporter's machine
     foreach ($h in 'HKU:\.DEFAULT','HKU:\S-1-5-18') { foreach ($k in 'User Shell Folders','Shell Folders') {

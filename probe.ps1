@@ -45,6 +45,8 @@ if ($env:STATE -eq 'after') {
   # aw-qt, the client and a watcher from the fix branches; the server stays the released one
   python -m venv C:\v
   C:\v\Scripts\python.exe -m pip install -q "git+https://github.com/TimeToLearnAlice/aw-qt@fix/windows-rust-config-dir" "git+https://github.com/TimeToLearnAlice/aw-client@fix/windows-rust-config-dir" "git+https://github.com/ActivityWatch/aw-watcher-afk" PyQt6==6.5.3 PyQt6-Qt6==6.5.3 2>&1 | Select-Object -Last 5
+  $m = Get-ChildItem $app -Recurse -Directory -Filter media | Select-Object -First 1
+  Copy-Item $m.FullName C:\v\Lib\site-packages\media -Recurse; "icons from $($m.FullName): $((Get-ChildItem C:\v\Lib\site-packages\media\logo).Name -join ', ')"
 }
 if ($tauri) {
   if ($env:STATE -eq 'after') { Get-ChildItem $app -Recurse -Filter 'aw-watcher-*.exe' | Rename-Item -NewName { $_.Name + '.off' } }
@@ -67,6 +69,7 @@ Get-ChildItem "$L\activitywatch" -Recurse | Where-Object { $_.FullName -match 't
 shot started
 $wins = [W]::All(); $t = $wins | Where-Object { $_ -match 'TrayIconMessageWindow' }
 "== tray windows: $t"
+if (-not $t) { $ids = (Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'aw-qt|aw_qt' }).ProcessId; "aw-qt's windows: " + (($wins | Where-Object { $_.Split('|')[2] -in $ids }) -join ', ') }
 function urls { Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '127\.0\.0\.1:56|localhost:56' -and $_.Name -match 'edge|chrome|firefox|iexplore' } | ForEach-Object { [regex]::Match($_.CommandLine, 'http://\S+').Value } | Sort-Object -Unique }
 if ($t -and -not $tauri) {
   $h = [IntPtr][int64](@($t)[0].Split('|')[0])

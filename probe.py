@@ -11,6 +11,9 @@ def medium(cmd, log=None):
     t = sec.OpenProcessToken(win32api.GetCurrentProcess(), win32con.MAXIMUM_ALLOWED)
     r = sec.CreateRestrictedToken(t, 4, [(sec.CreateWellKnownSid(sec.WinBuiltinAdministratorsSid, None), 0)], [], [])
     sec.SetTokenInformation(r, sec.TokenIntegrityLevel, (sec.ConvertStringSidToSid("S-1-16-8192"), 0x20))
+    me = sec.GetTokenInformation(t, sec.TokenUser)[0]; acl = sec.ACL()
+    for who in (me, sec.ConvertStringSidToSid("S-1-5-18"), sec.CreateWellKnownSid(sec.WinBuiltinAdministratorsSid, None)): acl.AddAccessAllowedAce(sec.ACL_REVISION, 0x10000000, who)
+    sec.SetTokenInformation(r, sec.TokenOwner, me); sec.SetTokenInformation(r, sec.TokenDefaultDacl, acl)
     si = wp.STARTUPINFO()
     if log:
         sa = sec.SECURITY_ATTRIBUTES(); sa.bInheritHandle = True
@@ -18,6 +21,7 @@ def medium(cmd, log=None):
         f = win32file.CreateFile(str(log), win32con.GENERIC_WRITE, 3, sa, 2, 0x80, None)
         si.dwFlags = win32con.STARTF_USESTDHANDLES; si.hStdOutput = si.hStdError = f; si.hStdInput = win32api.GetStdHandle(-10)
     h, _, pid, _ = wp.CreateProcessAsUser(r, None, cmd, None, None, bool(log), win32con.CREATE_NEW_CONSOLE if False else 0x08000000, None, None, si)
+    if log and win32event.WaitForSingleObject(h, 1500) == 0: print("  ended at once, exit code", hex(wp.GetExitCodeProcess(h) & 0xffffffff), cmd[:90], flush=True)
     return pid
 def integrity(pid):
     t = sec.OpenProcessToken(win32api.OpenProcess(0x1000, False, pid), win32con.TOKEN_QUERY)

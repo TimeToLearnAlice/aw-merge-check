@@ -1,0 +1,19 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  p:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [faults-v0.13.1, faults-v0.14.6, twice-v0.13.1, twice-v0.14.6, up-v0.12.2-v0.13.1-close, up-v0.12.2-v0.13.1-keep, up-v0.13.2-v0.14.6-close, up-v0.13.2-v0.14.6-keep]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./probe.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.case }}", path: "out/*" }

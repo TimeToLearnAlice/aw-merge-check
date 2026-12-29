@@ -1,5 +1,5 @@
 diff --git a/src-tauri/src/manager.rs b/src-tauri/src/manager.rs
-index 5ee4620..26c63a4 100644
+index 5ee4620..1387e9a 100644
 --- a/src-tauri/src/manager.rs
 +++ b/src-tauri/src/manager.rs
 @@ -50,6 +50,10 @@ use tauri_plugin_notification::NotificationExt;
@@ -49,7 +49,25 @@ index 5ee4620..26c63a4 100644
                      args,
                  };
                  (name, module)
-@@ -266,7 +281,7 @@ impl ManagerState {
+@@ -215,11 +230,15 @@ impl ManagerState {
+         }
+     }
+ 
+-    /// A path-free `name -> run state` view for the tray and mini-mode event loop.
++    /// A path-free `name -> run state` view for the tray and mini-mode event loop. A given-up
++    /// module counts as running: it is still switched on, and a click must be able to end that.
+     pub(crate) fn modules_snapshot(&self) -> ModulesSnapshot {
+         self.modules
+             .iter()
+-            .map(|(name, module)| (name.clone(), module.run_state))
++            .map(|(name, module)| {
++                let on = module.given_up.then_some(true);
++                (name.clone(), on.or(module.run_state))
++            })
+             .collect()
+     }
+ 
+@@ -266,7 +285,7 @@ impl ManagerState {
                  .take()
                  .is_some_and(|t| t.elapsed() >= STABLE_UPTIME)
              {
@@ -58,7 +76,7 @@ index 5ee4620..26c63a4 100644
              }
          }
          true
-@@ -334,6 +349,31 @@ impl ManagerState {
+@@ -334,6 +353,27 @@ impl ManagerState {
          }
      }
  
@@ -73,18 +91,14 @@ index 5ee4620..26c63a4 100644
 +        Some(self.modules[name].generation)
 +    }
 +
-+    /// Whether the try `generation` of a given-up module is still running, which ends the giving
-+    /// up.
-+    fn given_up_recovered(&mut self, name: &str, generation: u64) -> bool {
-+        let Some(module) = self.modules.get_mut(name) else {
-+            return false;
-+        };
-+        let recovered =
-+            module.generation == generation && module.given_up && module.run_state == Some(true);
-+        if recovered {
-+            module.rearm();
++    /// How long the try `generation` of a given-up module has been running, zero while it starts.
++    /// `None` once it ended, or somebody started or stopped the module since.
++    fn given_up_uptime(&self, name: &str, generation: u64) -> Option<Duration> {
++        let module = self.modules.get(name)?;
++        if module.generation != generation || !module.given_up || module.pending_shutdown {
++            return None;
 +        }
-+        recovered
++        Some(module.started_at.map_or(Duration::ZERO, |t| t.elapsed()))
 +    }
 +
      pub fn start_module(&mut self, name: &str, args: Option<&Vec<String>>) {
@@ -98,7 +112,16 @@ index 5ee4620..26c63a4 100644
              if let Some(pid) = module.pid {
                  if let Err(e) = send_sigterm(pid) {
                      error!("Failed to send SIGTERM to module {name}: {e}");
-@@ -394,7 +435,7 @@ impl ManagerState {
+@@ -387,14 +428,15 @@ impl ManagerState {
+             warn!("Ignoring tray click for unknown module {name}");
+             return None;
+         }
+-        if self.is_module_running(name) {
++        // A given-up module is still switched on (see `modules_snapshot`), so a click ends the tries
++        if self.is_module_running(name) || self.modules[name].given_up {
+             self.stop_module(name);
+             Some(false)
+         } else {
              // A manual start is a fresh start: re-arm automatic restarts (even after the limit
              // was hit) and don't report it as a crash recovery.
              if let Some(module) = self.modules.get_mut(name) {
@@ -107,7 +130,7 @@ index 5ee4620..26c63a4 100644
              }
              self.start_module(name, None);
              Some(true)
-@@ -426,7 +467,7 @@ impl ManagerState {
+@@ -426,7 +468,7 @@ impl ManagerState {
          // Start or stop the module immediately
          if enabled {
              if let Some(module) = self.modules.get_mut("aw-notify") {
@@ -116,7 +139,7 @@ index 5ee4620..26c63a4 100644
                  module.pending_shutdown = false;
                  // Force into a stopped state so start_module does not treat a
                  // process that is still shutting down as "running" and skip the
-@@ -1012,7 +1053,7 @@ fn handle(
+@@ -1012,7 +1054,7 @@ fn handle(
                      let was_recovery = state_guard
                          .modules
                          .get(&name)
@@ -125,45 +148,59 @@ index 5ee4620..26c63a4 100644
                      state_guard.started_module(&name, pid, args);
                      if was_recovery {
                          recovered = Some(name);
-@@ -1089,27 +1130,40 @@ fn handle(
-                                 // Release the manager lock before showing the alert: building its
-                                 // window waits on the UI thread, which may itself be waiting for
-                                 // this lock (Quit, module toggles), freezing the tray (#372).
+@@ -1039,6 +1081,14 @@ fn handle(
+                             replaces,
+                         } => state_guard.plan_for_failed_start(&name, generation, replaces),
+                     };
++                    // Marked before the snapshot below, so that the tray shows it as switched on
++                    let mut first_give_up = false;
++                    if let RestartPlan::GiveUp { generation } = plan {
++                        if let Some(module) = state_guard.modules.get_mut(&name) {
++                            first_give_up = !module.given_up;
++                            module.stop_after_restart_limit(generation);
++                        }
++                    }
+                     if plan != RestartPlan::Skip {
+                         let exited_zero = output.status.success();
+                         thread::spawn(move || match plan {
+@@ -1085,31 +1135,29 @@ fn handle(
+                                 state_guard.start_module(&name_clone, None);
+                             }
+                             RestartPlan::GiveUp { generation } => {
+-                                // Restart limit reached — update UI; no 4th log line (cap is 3).
+-                                // Release the manager lock before showing the alert: building its
+-                                // window waits on the UI thread, which may itself be waiting for
+-                                // this lock (Quit, module toggles), freezing the tray (#372).
 -                                let stopped = {
-+                                let (stopped, first) = {
-                                     let mut state_guard = state_clone
-                                         .lock()
-                                         .expect("Failed to acquire manager_state lock");
+-                                    let mut state_guard = state_clone
+-                                        .lock()
+-                                        .expect("Failed to acquire manager_state lock");
 -                                    state_guard
 -                                        .modules
 -                                        .get_mut(&name_clone)
 -                                        .is_some_and(|m| m.stop_after_restart_limit(generation))
-+                                    state_guard.modules.get_mut(&name_clone).map_or(
-+                                        (false, false),
-+                                        |m| {
-+                                            let first = !m.given_up;
-+                                            (m.stop_after_restart_limit(generation), first)
-+                                        },
-+                                    )
-                                 };
-                                 if !stopped {
-                                     return;
-                                 }
--                                show_module_warning(
-+                                if first {
+-                                };
+-                                if !stopped {
+-                                    return;
++                                // Restart limit reached — no 4th log line (cap is 3). The alert is
++                                // shown without the manager lock: building its window waits on the
++                                // UI thread, which may itself be waiting for this lock (Quit,
++                                // module toggles), freezing the tray (#372).
++                                if first_give_up {
 +                                    show_module_warning(
 +                                        &event_tx_for_restart,
 +                                        &name_clone,
 +                                        &format!(
-+                                            "Couldn’t restart after several tries. It is off for now; \
-+                                             ActivityWatch tries it again every {} minutes.\n\n\
++                                            "Couldn’t restart after several tries. ActivityWatch goes on \
++                                             trying every {} minutes, until you switch it off in the tray menu.\n\n\
 +                                             Open the ActivityWatch tray menu and choose Open log folder, \
 +                                             then check the log for “{name_clone}” for the error details.",
 +                                            RETRY_GIVEN_UP.as_secs() / 60
 +                                        ),
 +                                        module_alert_ui::StatusKind::Warning,
 +                                    );
-+                                }
+                                 }
+-                                show_module_warning(
 +                                retry_given_up_later(
 +                                    &state_clone,
                                      &event_tx_for_restart,
@@ -178,7 +215,7 @@ index 5ee4620..26c63a4 100644
                                  );
                              }
                          });
-@@ -1155,6 +1209,29 @@ fn handle(
+@@ -1155,6 +1203,39 @@ fn handle(
      }
  }
  
@@ -196,19 +233,29 @@ index 5ee4620..26c63a4 100644
 +        return;
 +    };
 +    info!("Trying module {name} again");
-+    thread::sleep(STABLE_UPTIME);
-+    // The lock is released before the alert window is updated (#409)
-+    let recovered = lock().given_up_recovered(name, generation);
-+    if recovered {
-+        info!("Module {name} is running again");
-+        show_module_recovered(event_tx, name);
++    let mut uptime = Duration::ZERO;
++    while uptime < STABLE_UPTIME {
++        thread::sleep(STABLE_UPTIME - uptime);
++        let mut state_guard = lock();
++        let Some(now) = state_guard.given_up_uptime(name, generation) else {
++            return;
++        };
++        uptime = now;
++        if uptime >= STABLE_UPTIME {
++            if let Some(module) = state_guard.modules.get_mut(name) {
++                module.rearm();
++            }
++        }
 +    }
++    // The lock is released by now, before the alert window is updated (#409)
++    info!("Module {name} is running again");
++    show_module_recovered(event_tx, name);
 +}
 +
  fn start_module_thread(
      name: String,
      path: PathBuf,
-@@ -2054,6 +2131,7 @@ mod tests {
+@@ -2054,6 +2135,7 @@ mod tests {
              restart_count,
              generation: 1,
              pending_shutdown: false,
@@ -216,7 +263,7 @@ index 5ee4620..26c63a4 100644
              args: None,
          };
          ManagerState {
-@@ -2072,6 +2150,51 @@ mod tests {
+@@ -2072,6 +2154,65 @@ mod tests {
          assert_eq!(state.modules["aw-watcher"].restart_count, 0);
      }
  
@@ -242,15 +289,19 @@ index 5ee4620..26c63a4 100644
 +            state.plan_for_exit("aw-watcher", 2),
 +            RestartPlan::GiveUp { generation: second }
 +        );
-+        assert!(!state.given_up_recovered("aw-watcher", second));
 +        let module = state.modules.get_mut("aw-watcher").unwrap();
 +        assert!(module.given_up && module.stop_after_restart_limit(second));
++        assert_eq!(state.given_up_uptime("aw-watcher", second), None);
 +
 +        let third = state.retry_given_up("aw-watcher", second).unwrap();
++        assert_eq!(
++            state.given_up_uptime("aw-watcher", third),
++            Some(Duration::ZERO)
++        );
 +        state.started_module("aw-watcher", 3, None);
-+        assert!(state.given_up_recovered("aw-watcher", third));
-+        assert_eq!(state.modules["aw-watcher"].restart_count, 0);
-+        assert!(!state.modules["aw-watcher"].given_up);
++        let module = state.modules.get_mut("aw-watcher").unwrap();
++        module.started_at = Instant::now().checked_sub(STABLE_UPTIME);
++        assert!(state.given_up_uptime("aw-watcher", third) >= Some(STABLE_UPTIME));
 +    }
 +
 +    #[test]
@@ -259,10 +310,20 @@ index 5ee4620..26c63a4 100644
 +        state.stop_module("aw-watcher");
 +        assert_eq!(state.retry_given_up("aw-watcher", 1), None);
 +
++        // In the tray it is still switched on, so the first click switches it off
 +        let mut state = given_up_module();
-+        state.handle_system_click("aw-watcher");
++        assert_eq!(
++            state.modules_snapshot(),
++            [("aw-watcher".into(), Some(true))].into()
++        );
++        assert_eq!(state.handle_system_click("aw-watcher"), Some(false));
 +        assert_eq!(state.retry_given_up("aw-watcher", 1), None);
-+        assert!(!state.modules["aw-watcher"].given_up);
++        assert_eq!(
++            state.modules_snapshot(),
++            [("aw-watcher".into(), Some(false))].into()
++        );
++        assert_eq!(state.handle_system_click("aw-watcher"), Some(true));
++        assert_eq!(state.modules["aw-watcher"].restart_count, 0);
 +    }
 +
      #[test]

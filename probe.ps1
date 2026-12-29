@@ -82,11 +82,11 @@ switch ($c[0]) {
   }
   'fix' {
     # the Tauri app of v0.14.6 with aw-tauri.exe built from the branch; watchers' files held for 40 s
-    $wait = [int]$c[1]; $d = 'C:\p\t\activitywatch'
-    $f = @(Get-ChildItem $d -Recurse -Filter base_library.zip | ForEach-Object FullName); Say "held for 40 s: $($f.Count) files; next try after $wait s"
+    $wait = [int]$c[1]; $hold = [int]$c[2]; $d = 'C:\p\t\activitywatch'
+    $f = @(Get-ChildItem $d -Recurse -Filter base_library.zip | ForEach-Object FullName); Say "held for $hold s: $($f.Count) files; next try after $wait s"
     $l = $f | ForEach-Object { [IO.File]::Open($_, 'Open', 'Read', 'None') }
-    $t0 = Get-Date; Start-Process "$d\aw-tauri.exe"; Start-Sleep 40; $l | ForEach-Object { $_.Close() }
-    foreach ($at in 45, ($wait + 25), ($wait + 60), ($wait + 130)) { $w = $at - ((Get-Date) - $t0).TotalSeconds; if ($w -gt 0) { Start-Sleep $w }
+    $t0 = Get-Date; Start-Process "$d\aw-tauri.exe"; Start-Sleep 28; Shot "gaveup"; Start-Sleep ($hold - 28); $l | ForEach-Object { $_.Close() }
+    foreach ($at in ($hold + 5), ($hold + $wait + 10), ($hold + $wait + 85)) { $w = $at - ((Get-Date) - $t0).TotalSeconds; if ($w -gt 0) { Start-Sleep $w }
       $b = try { $r = Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 5; ($r.PSObject.Properties | ForEach-Object { "$($_.Name -replace '_.*','') last $($_.Value.metadata.end)" }) -join ', ' } catch { "no answer: $_" }
       Say "RESULT $at s after the start, now $((Get-Date).ToUniversalTime().ToString('HH:mm:ss')): $(Procs) | $b"; Shot "at$at" }
     Get-ChildItem "$env:LOCALAPPDATA\activitywatch" -Recurse -Filter *.log | ForEach-Object { Say "log $($_.Name)"; Get-Content $_.FullName | Select-String 'again|unexpectedly|Started module' | ForEach-Object { Say "   $($_.Line)" } }

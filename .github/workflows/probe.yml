@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [fix-40, fix-600]
+        case: [fix-40-40, fix-40-110, fix-600-40]
     runs-on: windows-latest
     timeout-minutes: 45
     env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}" }
@@ -18,7 +18,7 @@ jobs:
         run: |
           set -e
           git -C src apply --verbose ../again.patch
-          [ "$CASE" = fix-600 ] || sed -i '/^const RETRY_GIVEN_UP/s/600/40/' src/src-tauri/src/manager.rs
+          [[ "$CASE" == fix-600* ]] || sed -i '/^const RETRY_GIVEN_UP/s/600/40/' src/src-tauri/src/manager.rs
           grep -n '^const RETRY_GIVEN_UP' src/src-tauri/src/manager.rs
           cp -r icons src/src-tauri/icons
           mkdir -p /c/p; gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-tauri-v0.14.6-windows-x86_64.zip' -p 'activitywatch-v0.14.6-windows-x86_64.zip' -D /c/p

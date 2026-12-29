@@ -6,8 +6,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [port, key, folder, tauri-key]
-        state: [before, after]
+        case: [key-both, tauri-key-both]
+        state: [before]
     runs-on: windows-latest
     timeout-minutes: 8
     env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}", STATE: "${{ matrix.state }}" }

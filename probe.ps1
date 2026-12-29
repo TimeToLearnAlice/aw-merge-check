@@ -4,7 +4,7 @@
 #  folder: port = 5601 in the empty aw-server-rust folder that "Open config folder" shows
 $ErrorActionPreference = 'Continue'
 mkdir out, z -Force | Out-Null
-$tauri = $env:CASE -eq 'tauri-key'
+$tauri = $env:CASE -match 'tauri'
 $name = if ($tauri) { 'activitywatch-tauri-v0.14.6-windows-x86_64' } else { 'activitywatch-v0.14.6-windows-x86_64' }
 gh release download v0.14.6 -R ActivityWatch/activitywatch -p "$name.zip" -D z
 7z x "z/$name.zip" -oC:\t -y | Out-Null
@@ -16,6 +16,7 @@ function put($f, $t) { New-Item (Split-Path $f) -ItemType Directory -Force | Out
 put "$L\activitywatch\activitywatch\aw-qt\aw-qt.toml" "[aw-qt]`nautostart_modules = [`"aw-server-rust`", `"aw-watcher-afk`", `"aw-watcher-window`"]`n"
 if ($env:CASE -eq 'port') { put $server "port = 5601`n" }
 if ($env:CASE -match 'key') { put $server "[auth]`napi_key = `"probe-key-123`"`n" }
+if ($env:CASE -match 'both') { put $tray "[auth]`napi_key = `"probe-key-123`"`n" }
 if ($env:CASE -eq 'folder') { put $tray "port = 5601`n" }
 
 New-Item HKLM:\SOFTWARE\Policies\Microsoft\Edge -Force | Out-Null

@@ -4,7 +4,8 @@
 #  folder: port = 5601 in the empty aw-server-rust folder that "Open config folder" shows
 $ErrorActionPreference = 'Continue'
 mkdir out, z -Force | Out-Null
-$name = 'activitywatch-v0.14.6-windows-x86_64'
+$tauri = $env:CASE -eq 'tauri-key'
+$name = if ($tauri) { 'activitywatch-tauri-v0.14.6-windows-x86_64' } else { 'activitywatch-v0.14.6-windows-x86_64' }
 gh release download v0.14.6 -R ActivityWatch/activitywatch -p "$name.zip" -D z
 7z x "z/$name.zip" -oC:\t -y | Out-Null
 $app = 'C:\t\activitywatch'
@@ -12,9 +13,9 @@ $L = $env:LOCALAPPDATA
 $server = "$L\activitywatch\aw-server-rust\config.toml"
 $tray = "$L\activitywatch\activitywatch\aw-server-rust\config.toml"
 function put($f, $t) { New-Item (Split-Path $f) -ItemType Directory -Force | Out-Null; [IO.File]::WriteAllText($f, $t) }
-put "$L\activitywatch\activitywatch\aw-qt\aw-qt.toml" "[aw-qt]`nautostart_modules = [`"aw-server-rust`", `"aw-watcher-afk`"]`n"
+put "$L\activitywatch\activitywatch\aw-qt\aw-qt.toml" "[aw-qt]`nautostart_modules = [`"aw-server-rust`", `"aw-watcher-afk`", `"aw-watcher-window`"]`n"
 if ($env:CASE -eq 'port') { put $server "port = 5601`n" }
-if ($env:CASE -eq 'key') { put $server "[auth]`napi_key = `"probe-key-123`"`n" }
+if ($env:CASE -match 'key') { put $server "[auth]`napi_key = `"probe-key-123`"`n" }
 if ($env:CASE -eq 'folder') { put $tray "port = 5601`n" }
 
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
@@ -38,18 +39,23 @@ function shot($f) {
   $i.Save("$PWD\out\$f.png")
 }
 if ($env:STATE -eq 'after') { $env:PATH = "$app;$app\aw-server-rust;$app\aw-watcher-afk;$env:PATH"; Start-Process .\venv\Scripts\python.exe -ArgumentList '-m', 'aw_qt' -RedirectStandardError out\aw-qt.err }
+elseif ($tauri) { Start-Process "$app\aw-tauri.exe" }
 else { Start-Process "$app\aw-qt.exe" }
 Start-Sleep 25
 "== running"; Get-Process aw-* | Sort-Object Name | ForEach-Object { $_.Name }
 "== listening"
 Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in 5600, 5601 } | ForEach-Object { "{0}:{1} {2}" -f $_.LocalAddress, $_.LocalPort, (Get-Process -Id $_.OwningProcess).Name }
+"== what the server has, asked with the key"
+foreach ($p in 5600, 5601) { try { $j = Invoke-RestMethod "http://127.0.0.1:$p/api/0/buckets/" -Headers @{ Authorization = 'Bearer probe-key-123' } -TimeoutSec 5; "${p}: " + ($j.PSObject.Properties.Name -join ', '); foreach ($b in $j.PSObject.Properties.Name) { $e = Invoke-RestMethod "http://127.0.0.1:$p/api/0/buckets/$b/events?limit=1" -Headers @{ Authorization = 'Bearer probe-key-123' }; "  $b newest: " + ($e | ConvertTo-Json -Compress -Depth 5) } } catch { "${p}: $_" } }
+"== watcher logs"
+Get-ChildItem "$L\activitywatch" -Recurse -Filter '*watcher*.log' | ForEach-Object { "-- " + $_.FullName.Replace($L, '%LOCALAPPDATA%'); Get-Content $_.FullName | Select-Object -Last 8 }
 "== settings files"
 Get-ChildItem "$L\activitywatch" -Recurse | Where-Object { $_.FullName -match 'toml|aw-server-rust$' } | ForEach-Object { $_.FullName.Replace($L, '%LOCALAPPDATA%') }
 shot started
 $wins = [W]::All(); $t = $wins | Where-Object { $_ -match 'TrayIconMessageWindow' }
 "== tray windows: $t"
 function urls { Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '127\.0\.0\.1:56|localhost:56' -and $_.Name -match 'edge|chrome|firefox|iexplore' } | ForEach-Object { [regex]::Match($_.CommandLine, 'http://\S+').Value } | Sort-Object -Unique }
-if ($t) {
+if ($t -and -not $tauri) {
   $h = [IntPtr][int64](@($t)[0].Split('|')[0])
   # what a double click on the tray icon sends: "Open Dashboard"
   [W]::PostMessage($h, 0x8065, [IntPtr]::Zero, [IntPtr]0x0203) | Out-Null

@@ -69,12 +69,15 @@ def logtail(f):
     err = [l for l in L if "rror" in l]; print(f"   log: {len(L)} lines, {len(err)} with 'error';", *dict.fromkeys(l[:170] for l in err[-6:]), sep="\n     ", flush=True)
 
 srv = S.Popen([r"C:\aw\v0.14.6\activitywatch\aw-server-rust\aw-server-rust.exe"], stdout=S.DEVNULL, stderr=S.DEVNULL)
-OTHER = os.environ["PART"] == "other"
-if OTHER:  # "Run as different user": the program belongs to another administrator
-    S.run('net user boss Xq7!probe /add & net localgroup Administrators boss /add', shell=True, stdin=S.DEVNULL, stdout=S.DEVNULL, stderr=S.DEVNULL, timeout=20)
-    S.Popen(["powershell", "-NoProfile", "-Command", "$c = New-Object PSCredential('boss', (New-Object Net.NetworkCredential('', 'Xq7!probe')).SecurePassword); (Start-Process charmap.exe -Credential $c -WorkingDirectory C:\\Windows -PassThru).Id"], env={k: v for k, v in os.environ.items() if k.upper() != "PSMODULEPATH"}, stdin=S.DEVNULL, stdout=open("out/ps.txt", "wb"), stderr=S.STDOUT)
-    time.sleep(12); print("powershell:", open("out/ps.txt").read(), flush=True); adm = [p for p in psutil.process_iter(["name"]) if p.info["name"] == "charmap.exe"][0]
-else: adm = S.Popen(["charmap.exe"])
+if os.environ["PART"] == "other":
+    ps = {}
+    for p in psutil.process_iter(["name", "username"]):
+        n, who = p.info["name"], p.info["username"]
+        if n in ("winlogon.exe", "svchost.exe", "spoolsv.exe", "lsass.exe", "WmiPrvSE.exe", "csrss.exe") and who: ps.setdefault((n, who), p.pid)
+    print("other accounts:", {v: k for k, v in ps.items()}, flush=True)
+    medium(f'"{sys.executable}" "{here}\\other.py" ' + " ".join(map(str, ps.values())), here / "out/other.txt"); time.sleep(10)
+    print(open("out/other.txt").read(), flush=True); srv.kill(); os._exit(0)
+adm = S.Popen(["charmap.exe"])
 usr = medium("notepad.exe"); time.sleep(3)
 A, N = window(adm.pid), window(usr)
 print(STATE, "| integrity: charmap", integrity(adm.pid), "notepad", integrity(usr), flush=True)

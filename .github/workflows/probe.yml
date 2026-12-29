@@ -6,12 +6,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        state: [v0.14.6, fix]
+        state: [fix]
         part: [other]
-        os: [windows-latest]
-        include:
-          - { state: fix, part: events, os: windows-latest }
-          - { state: fix, part: nowmi, os: windows-latest }
+        os: [windows-latest, windows-2022]
     name: ${{ matrix.state }} ${{ matrix.part }} ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12

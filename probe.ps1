@@ -44,7 +44,7 @@ $places = @{
 function Shortcuts {
   $sh = New-Object -ComObject WScript.Shell
   foreach ($k in $places.Keys) {
-    $l = Get-ChildItem $places[$k] -Filter 'ActivityWatch*.lnk' -ErrorAction SilentlyContinue
+    $l = Get-ChildItem $places[$k] -Filter '*.lnk' -ErrorAction SilentlyContinue
     foreach ($f in $l) { Say "   startup[$k]: $($f.Name) -> $($sh.CreateShortcut($f.FullName).TargetPath)" }
     if (-not $l) { Say "   startup[$k]: none (folder exists: $(Test-Path $places[$k]))" }
   }
@@ -88,7 +88,7 @@ function Run($name, $exe, $argline, $as) {
 function Clean($as) {
   foreach ($d in Uninst) { Run "$n-uninstall" "$d\unins000.exe" '/VERYSILENT /NORESTART' $as }
   Start-Sleep 2
-  foreach ($k in $places.Keys) { Remove-Item "$($places[$k])\ActivityWatch*.lnk" -ErrorAction SilentlyContinue }
+  foreach ($k in $places.Keys) { Remove-Item "$($places[$k])\*.lnk" -ErrorAction SilentlyContinue }
   foreach ($d in 'C:\Program Files\ActivityWatch','C:\Program Files (x86)\ActivityWatch','C:\Program Files\ActivityWatch-Tauri','C:\Program Files (x86)\ActivityWatch-Tauri') { Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue }
 }
 function Workaround {
@@ -100,25 +100,70 @@ $s.Save()
 '@
   Run 'way-out-shortcut' 'powershell.exe' '-NoProfile -ExecutionPolicy Bypass -File C:\p\w.ps1' 'system'
 }
-Say "-- before"; Shortcuts
-$S = '/VERYSILENT /ALLUSERS /NORESTART'
+
 $n = $env:CASE
-switch ($n) {
-  'noallusers' { Run $n $setup '/VERYSILENT /NORESTART' 'system'; Get-Content "$out\$n.log" | Select-String 'Dest filename.*(aw-qt.exe|lnk)' | ForEach-Object { Say "   log: $($_.Line.Substring(24).Trim())" } }
-  'errorbox'  {
-    # a SYSTEM account without a Startup folder, as on the reporter's machine
-    foreach ($h in 'HKU:\.DEFAULT','HKU:\S-1-5-18') { foreach ($k in 'User Shell Folders','Shell Folders') {
-      if (-not (Get-PSDrive HKU -ErrorAction SilentlyContinue)) { New-PSDrive HKU Registry HKEY_USERS | Out-Null }
-      Remove-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\$k" Startup -ErrorAction SilentlyContinue }
-      New-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" Startup -PropertyType ExpandString -Value 'Q:\gone\Startup' -Force | Out-Null }
-    if ($env:APP -eq 'classic' -and $env:STATE -eq 'released') { Workaround } else { Run $n $setup $S 'system'; Clean 'system' } }
-  'upgrade'   {
-    gh release download $ver -R ActivityWatch/activitywatch -p "$pre-setup.exe" -D C:\p
-    Run 'upgrade-old' "C:\p\$pre-setup.exe" $S 'system'; Run $n $setup $S 'system'; Clean 'system' }
-  'reporter'  { Run $n $setup $S 'system'; Clean 'system' }
-  'bobsway'   { Run $n $setup "$S /MERGETASKS=`"!StartMenuEntry`"" 'system'; Clean 'system' }
-  'suppress'  { Run $n $setup "$S /SUPPRESSMSGBOXES" 'system'; Run "$n-again" $setup "$S /SUPPRESSMSGBOXES" 'system'; Clean 'system' }
-  'admin'     { Run $n $setup $S 'me'; Clean 'me' }
-  'oneperson' { Run $n $setup '/VERYSILENT /CURRENTUSER /NORESTART' 'me'; Clean 'me' }
+$ap = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder'
+$oldn = '(#MyAppName).lnk'; $newn = 'ActivityWatch.lnk'
+$P = '/VERYSILENT /CURRENTUSER /NORESTART'
+function Get-Old($v) {
+  $f = "C:\p\activitywatch-$v-windows-x86_64-setup.exe"
+  if (-not (Test-Path $f)) { gh release download $v -R ActivityWatch/activitywatch -p "activitywatch-$v-windows-x86_64-setup.exe" -D C:\p }
+  $f
 }
-Say '-- after uninstall'; Say "   installed: $((Uninst) -join '; ')"
+function Flags { foreach ($x in $oldn,$newn) { $v = (Get-ItemProperty $ap -ErrorAction SilentlyContinue).$x; Say "   flag $x = $(if ($v) { if ($v[0] % 2) { 'OFF' } else { 'on' } } else { '(none)' })" } }
+function SetFlag($x, $off) {
+  New-Item $ap -Force -ErrorAction SilentlyContinue | Out-Null
+  $b = [byte[]](0,0,0,0,0,0,0,0,0,0,0,0); $b[0] = if ($off) { 3 } else { 2 }
+  New-ItemProperty $ap -Name $x -PropertyType Binary -Value $b -Force | Out-Null
+}
+function WouldStart {
+  $c = 0
+  foreach ($x in $oldn,$newn) { $v = (Get-ItemProperty $ap -ErrorAction SilentlyContinue).$x
+    if ((Test-Path -LiteralPath "$($places.user)\$x") -and -not ($v -and $v[0] % 2)) { $c++ } }
+  Say "   RESULT $n : starts at login: $c time(s)"
+}
+function Login($name) {
+  # what Explorer does at login: open everything in the Startup folder
+  Get-Process aw-* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+  Get-ChildItem -LiteralPath $places.user -Filter '*.lnk' | ForEach-Object { Say "   opening $($_.Name)"; Start-Process explorer.exe "`"$($_.FullName)`""; Start-Sleep 4 }
+  Start-Sleep 40
+  $all = @(Get-CimInstance Win32_Process -Filter "Name='aw-qt.exe'"); $ids = $all.ProcessId
+  Say "   RESULT $name : aw-qt running: $(@($all | Where-Object { $ids -notcontains $_.ParentProcessId }).Count) (watchers: $(@(Get-Process aw-watcher-window -ErrorAction SilentlyContinue).Count) window, servers: $(@(Get-Process aw-server -ErrorAction SilentlyContinue).Count))"
+  Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+  $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $m = New-Object System.Drawing.Bitmap $b.Width,$b.Height
+  [System.Drawing.Graphics]::FromImage($m).CopyFromScreen(0,0,0,0,$m.Size); $m.Save("$out\$name.png")
+  Get-ChildItem "$env:LOCALAPPDATA\activitywatch\activitywatch\Logs\aw-qt" -ErrorAction SilentlyContinue | ForEach-Object { Say "   log file $($_.Name)"; Get-Content $_.FullName -Tail 4 | ForEach-Object { Say "      $_" } }
+  Get-Process aw-* -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2
+}
+switch ($n) {
+  'reporter' {
+    Run 'v0.12.0' (Get-Old 'v0.12.0') $P 'me'
+    Run 'v0.12.2' (Get-Old 'v0.12.2') $P 'me'; WouldStart; Login 'reporter-0.12.2'
+  }
+  'today' {
+    Run 'v0.12.0' (Get-Old 'v0.12.0') $P 'me'; Run 'v0.13.2' (Get-Old 'v0.13.2') $P 'me'; WouldStart; Login 'today-0.13.2'
+    Run 'v0.14.6' $setup $P 'me'; WouldStart; Login 'today-0.14.6'
+    git clone -q https://github.com/ActivityWatch/aw-qt C:\p\awqt; git -C C:\p\awqt checkout -q d8c3b7c71240a70fdef5b00162eb47317f99b99e
+    pip install -q aw-core 2>&1 | Select-Object -Last 1
+    Set-Content C:\p\off.py "import sys,types,importlib.util as u`np=types.ModuleType('aw_qt'); p.__path__=[r'C:\p\awqt\aw_qt']; sys.modules['aw_qt']=p`nimport aw_qt.autostart as a`nprint('enabled', a.is_enabled()); a.disable(); print('after turning Start at login off: enabled', a.is_enabled())"
+    python C:\p\off.py 2>&1 | ForEach-Object { Say "   $_" }; Shortcuts; WouldStart
+  }
+  'login' {
+    Run 'v0.12.0' (Get-Old 'v0.12.0') $P 'me'; Run 'v0.13.2' (Get-Old 'v0.13.2') $P 'me'; WouldStart
+    Run 'new' $setup $P 'me'; Flags; WouldStart; Login 'login-new'
+    Run 'again' $setup $P 'me'; Flags; WouldStart
+    Clean 'me'; Say '-- after uninstall'; Shortcuts
+  }
+  default {
+    if ($n -ne 'fresh') { Run 'v0.12.0' (Get-Old 'v0.12.0') $P 'me' }
+    if ($n -notin 'fresh','direct') { Run 'v0.13.2' (Get-Old 'v0.13.2') $P 'me' }
+    if ($n -in 'newoff','unticked') { SetFlag $newn $true; SetFlag $oldn $false }
+    if ($n -eq 'oldoff') { SetFlag $oldn $true }
+    if ($n -eq 'bothoff') { SetFlag $newn $true; SetFlag $oldn $true }
+    Flags; WouldStart
+    $x = if ($n -eq 'unticked') { "$P /MERGETASKS=`"!StartMenuEntry`"" } else { $P }
+    Run 'new' $setup $x 'me'; Get-Content "$out\new.log" | Select-String 'old version' | ForEach-Object { Say "   log: $($_.Line.Substring(24).Trim())" }
+    Flags; WouldStart
+  }
+}

@@ -6,15 +6,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        state: [v0.12.2, v0.14.6, fix]
-        part: [events, cpu, stop, nowmi]
+        state: [v0.14.6, fix]
+        part: [other]
         os: [windows-latest]
-        include:
-          - { state: v0.13.2, part: events, os: windows-latest }
-          - { state: v0.14.6, part: other, os: windows-latest }
-          - { state: fix, part: other, os: windows-latest }
-          - { state: v0.14.6, part: events, os: windows-2022 }
-          - { state: fix, part: events, os: windows-2022 }
     name: ${{ matrix.state }} ${{ matrix.part }} ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
@@ -30,7 +24,7 @@ jobs:
           pip install -q pywin32 psutil wmi
           [ $STATE != fix ] || pip install -q "git+https://github.com/TimeToLearnAlice/aw-watcher-window@fix/windows-elevated-without-wmi"
       - run: python probe.py
-        timeout-minutes: 9
+        timeout-minutes: 2
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.state }}-${{ matrix.part }}-${{ matrix.os }}", path: "out/*" }

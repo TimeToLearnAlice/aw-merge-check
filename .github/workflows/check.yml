@@ -1,9 +1,10 @@
 name: check
-on: {workflow_dispatch: {}}
+on: [push]
 permissions: {}
 jobs:
   mac:
-    runs-on: macos-15
+    runs-on: ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-latest, macos-15-intel]}}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

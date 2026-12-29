@@ -91,6 +91,15 @@ function Clean($as) {
   foreach ($k in $places.Keys) { Remove-Item "$($places[$k])\ActivityWatch*.lnk" -ErrorAction SilentlyContinue }
   foreach ($d in 'C:\Program Files\ActivityWatch','C:\Program Files (x86)\ActivityWatch','C:\Program Files\ActivityWatch-Tauri','C:\Program Files (x86)\ActivityWatch-Tauri') { Remove-Item -Recurse -Force $d -ErrorAction SilentlyContinue }
 }
+function Workaround {
+  Run 'way-out' $setup "$S /MERGETASKS=`"!StartMenuEntry`"" 'system'
+  Set-Content C:\p\w.ps1 @'
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\ActivityWatch.lnk")
+$s.TargetPath = "${env:ProgramFiles(x86)}\ActivityWatch\aw-qt.exe"
+$s.Save()
+'@
+  Run 'way-out-shortcut' 'powershell.exe' '-NoProfile -ExecutionPolicy Bypass -File C:\p\w.ps1' 'system'
+}
 Say "-- before"; Shortcuts
 $S = '/VERYSILENT /ALLUSERS /NORESTART'
 $n = $env:CASE
@@ -102,7 +111,7 @@ switch ($n) {
       if (-not (Get-PSDrive HKU -ErrorAction SilentlyContinue)) { New-PSDrive HKU Registry HKEY_USERS | Out-Null }
       Remove-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\$k" Startup -ErrorAction SilentlyContinue }
       New-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" Startup -PropertyType ExpandString -Value 'Q:\gone\Startup' -Force | Out-Null }
-    Run $n $setup $S 'system'; Clean 'system' }
+    if ($env:APP -eq 'classic' -and $env:STATE -eq 'released') { Workaround } else { Run $n $setup $S 'system'; Clean 'system' } }
   'upgrade'   {
     gh release download $ver -R ActivityWatch/activitywatch -p "$pre-setup.exe" -D C:\p
     Run 'upgrade-old' "C:\p\$pre-setup.exe" $S 'system'; Run $n $setup $S 'system'; Clean 'system' }

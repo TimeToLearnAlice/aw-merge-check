@@ -17,6 +17,11 @@ main = r"C:\t\activitywatch\aw-tauri.exe" if APP == "tauri" else r"C:\t\activity
 def start(): return S.Popen([main], stdin=S.DEVNULL, stdout=S.DEVNULL, stderr=S.DEVNULL, creationflags=S.DETACHED_PROCESS)
 def stop(): S.run("taskkill /F /T /IM aw-tauri.exe & taskkill /F /T /IM aw-qt.exe & taskkill /F /IM aw-watcher-spotify.exe & taskkill /F /IM aw-server.exe & taskkill /F /IM aw-watcher-window.exe & taskkill /F /IM aw-watcher-afk.exe", shell=True, capture_output=True)
 start(); time.sleep(15); stop(); time.sleep(2)
+local = pathlib.Path(os.environ["LOCALAPPDATA"])
+print("settings files after the first start of the app:"); [print("   ", f.relative_to(local)) for r in local.glob("activitywatch*") for f in sorted(r.rglob("*.toml"))]
+# The Tauri app looks in activitywatch-default: put the watcher's settings there too, to get as far as the songs
+if APP == "tauri" and os.environ["BOTH"] == "1":
+    d = local / "activitywatch-default" / "activitywatch-default" / "aw-watcher-spotify"; d.mkdir(parents=True, exist_ok=True); shutil.copy(cfg, d); print("settings copied to", d)
 name = "config.toml" if APP == "tauri" else "aw-qt.toml"
 for f in base.rglob(name):
     if APP in str(f) or "aw-qt" in str(f):
@@ -29,5 +34,5 @@ for k in b:
         for e in reversed(json.load(U.urlopen(f"http://127.0.0.1:5600/api/0/buckets/{k}/events?limit=50", timeout=5))): print("  RECORDED %5.1f s  %s" % (e["duration"], e["data"]["title"]))
 print("songs asked for:", sum('"song"' in l for l in open("out/spotify.jsonl")), "| watcher runs:", "aw-watcher-spotify.exe" in S.run("tasklist", capture_output=True, text=True).stdout)
 stop()
-for f in base.rglob("*.log"):
+for f in (f for r in local.glob("activitywatch*") for f in r.rglob("*.log")):
     if "spotify" in str(f).lower() or "tauri" in str(f).lower() or "aw-qt" in str(f).lower(): shutil.copy(f, "out")

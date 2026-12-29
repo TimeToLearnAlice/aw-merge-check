@@ -6,11 +6,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [tauri, classic]
+        app: [tauri]
         watcher: ["ActivityWatch/aw-watcher-spotify@master", "TimeToLearnAlice/aw-watcher-spotify@fix/start-with-activitywatch"]
     runs-on: windows-latest
     timeout-minutes: 8
-    env: { GH_TOKEN: "${{ github.token }}", APP: "${{ matrix.app }}", PYTHONUTF8: "0" }
+    env: { GH_TOKEN: "${{ github.token }}", APP: "${{ matrix.app }}", PYTHONUTF8: "0", BOTH: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

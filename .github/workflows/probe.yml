@@ -2,27 +2,22 @@ name: probe
 on: { push: { branches: ["probe/spotify-13"] } }
 permissions: { contents: read }
 jobs:
-  songs:
-    strategy:
-      fail-fast: false
-      matrix:
-        app: [tauri]
-        watcher: ["ActivityWatch/aw-watcher-spotify@master", "TimeToLearnAlice/aw-watcher-spotify@fix/start-with-activitywatch"]
+  settings:
+    strategy: { fail-fast: false, matrix: { state: [release, fix] } }
     runs-on: windows-latest
-    timeout-minutes: 8
-    env: { GH_TOKEN: "${{ github.token }}", APP: "${{ matrix.app }}", PYTHONUTF8: "0", BOTH: "1" }
+    timeout-minutes: 25
+    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", PYTHONUTF8: "0", CARGO_INCREMENTAL: "0", CARGO_PROFILE_DEV_DEBUG: "0" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - shell: bash
         run: |
-          mkdir -p out
-          N=activitywatch-v0.14.6-windows-x86_64.zip; [ $APP = tauri ] && N=activitywatch-tauri-v0.14.6-windows-x86_64.zip
-          gh release download v0.14.6 -R ActivityWatch/activitywatch -p $N -O aw.zip & pip install -q pipx & wait
+          gh release download v0.14.6 -R ActivityWatch/activitywatch -p activitywatch-tauri-v0.14.6-windows-x86_64.zip -O aw.zip
           7z x aw.zip -o'C:\t' -y > /dev/null
-          python -m pipx install "git+https://github.com/${{ matrix.watcher }}"
-      - run: python probe13.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "out-${{ strategy.job-index }}", path: "out/*" }
+          if [ $STATE = fix ]; then
+            git clone -q --depth 1 https://github.com/ActivityWatch/aw-tauri /c/s; cd /c/s; git log -1 --format=%h; git apply -v "$GITHUB_WORKSPACE/fix.patch"
+            mkdir -p aw-webui/dist; echo '<html></html>' > aw-webui/dist/index.html
+            cd src-tauri; cargo test --lib profile 2>&1 | tail -25; cargo build 2>&1 | tail -3; cp target/debug/aw-tauri.exe 'C:\t\activitywatch\aw-tauri.exe'
+          fi
+      - run: python probe_cfg.py

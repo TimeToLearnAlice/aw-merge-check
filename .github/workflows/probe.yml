@@ -31,3 +31,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.state }}-${{ matrix.part }}-${{ matrix.os }}", path: "out/*" }
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', architecture: x64 }
+      - shell: bash
+        run: |
+          git clone -q -b fix/windows-elevated-without-wmi https://github.com/TimeToLearnAlice/aw-watcher-window w && cd w
+          pip install -q . pytest && pip uninstall -q -y aw-watcher-window
+          echo "== with the fix"; python -m pytest -q tests/test_windows.py | tail -15
+          git checkout -q 17ac371 -- aw_watcher_window
+          echo "== without the fix"; python -m pytest -q tests/test_windows.py | tail -15 || true

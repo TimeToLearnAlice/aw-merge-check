@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [faults-v0.13.1, faults-v0.14.6, twice-v0.13.1, twice-v0.14.6, up-v0.12.2-v0.13.1-close, up-v0.12.2-v0.13.1-keep, up-v0.13.2-v0.14.6-close, up-v0.13.2-v0.14.6-keep]
+        case: [hold-classic-modules-10, hold-classic-modules-40, hold-classic-all-10, hold-tauri-modules-10, hold-tauri-modules-40, login2-v0.13.1, login2-v0.14.6]
     runs-on: windows-latest
     timeout-minutes: 15
     env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}" }

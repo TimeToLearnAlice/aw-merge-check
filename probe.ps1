@@ -69,6 +69,25 @@ switch ($c[0]) {
       if ($r -eq 1) { Shot 'twice' }; Kill-AW }
     Say "RESULT: $bad of $n starts showed the box"; $j | Stop-Process -Force
   }
+  'hold' {
+    # another program (a virus scanner, a backup) reads the files for some seconds at login
+    $app, $which, $secs = $c[1], $c[2], [int]$c[3]
+    if ($app -eq 'tauri') { gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-tauri-v0.14.6-windows-x86_64.zip' -D C:\p; 7z x C:\p\activitywatch-tauri-v0.14.6-windows-x86_64.zip -oC:\p\t -y | Out-Null; $d = (Get-ChildItem C:\p\t -Directory)[0].FullName; $exe = "$d\aw-tauri.exe" } else { $d = Unzip 'v0.14.6'; $exe = "$d\aw-qt.exe" }
+    $f = @(Get-ChildItem $d -Recurse -Filter base_library.zip | Where-Object { ($_.DirectoryName -ne $d) -or ($which -eq 'all') } | ForEach-Object FullName); Say "held for $secs s: $(($f | ForEach-Object { $_.Substring($d.Length) }) -join ', ')"
+    $l = $f | ForEach-Object { [IO.File]::Open($_, 'Open', 'Read', 'None') }
+    $t0 = Get-Date; Start-Process $exe; Start-Sleep $secs; $l | ForEach-Object { $_.Close() }
+    foreach ($at in 2, 30, 75) { $w = $secs + $at - ((Get-Date) - $t0).TotalSeconds; if ($w -gt 0) { Start-Sleep $w }
+      $b = try { $r = Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 5; ($r.PSObject.Properties | ForEach-Object { "$($_.Name -replace '_.*','') $([int]((Get-Date).ToUniversalTime() - ([datetime]$_.Value.last_updated).ToUniversalTime()).TotalSeconds)s ago" }) -join ', ' } catch { 'no server' }
+      Say "RESULT $at s after the files are free: $(Procs) | $b"; foreach ($x in Boxes) { Say "     window: $x" }; Shot "after$at" }
+  }
+  'login2' {
+    # v0.12.0 and then the new version leave two startup entries (activitywatch#886); the first start meets a held file
+    $v = $c[1]; Start-Process (Setup 'v0.12.0') -ArgumentList '/VERYSILENT /CURRENTUSER /NORESTART' -Wait; Start-Process (Setup $v) -ArgumentList '/VERYSILENT /CURRENTUSER /NORESTART' -Wait; Kill-AW
+    $s = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup"; $k = @(Get-ChildItem -LiteralPath $s -Filter *.lnk); Say "startup entries: $($k.Name -join ', ')"
+    $l = [IO.File]::Open("$env:LOCALAPPDATA\Programs\ActivityWatch\base_library.zip", 'Open', 'Read', 'None'); $i = 0
+    foreach ($e in $k) { Start-Process explorer.exe "`"$($e.FullName)`""; Start-Sleep 5; if ($i++ -eq 0) { $l.Close() } }
+    Start-Sleep 25; Say "RESULT: $(Procs)"; foreach ($x in Boxes) { Say "     window: $x" }; Shot 'login2'
+  }
   'up' {
     $old, $new, $how = $c[1..3]
     Start-Process (Setup $old) -ArgumentList '/VERYSILENT /CURRENTUSER /NORESTART' -Wait

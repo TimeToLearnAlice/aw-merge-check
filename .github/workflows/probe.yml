@@ -2,10 +2,14 @@ name: probe
 on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
-  startup:
+  menu:
+    strategy: { fail-fast: false, matrix: { include: [ { n: master, repo: ActivityWatch/aw-qt, ref: master }, { n: branch, repo: TimeToLearnAlice/aw-qt, ref: fix/startup-for-all-users } ] } }
+    name: ${{ matrix.n }}
     runs-on: windows-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: ./probe.ps1
+      - uses: actions/checkout@v4
+        with: { repository: "${{ matrix.repo }}", ref: "${{ matrix.ref }}", path: src }
+      - run: ./menu.ps1
         shell: pwsh

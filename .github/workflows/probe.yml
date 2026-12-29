@@ -6,12 +6,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [hold-classic-modules-10, hold-classic-modules-40, hold-classic-all-10, hold-tauri-modules-10, hold-tauri-modules-40, login2-v0.13.1, login2-v0.14.6]
+        case: [fix-40, fix-600]
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: ActivityWatch/aw-tauri, ref: 05da40fb9a0dd8f760dbc118eae533206d6a5dc4, path: src }
+      - shell: bash
+        run: |
+          set -e
+          git -C src apply --verbose ../again.patch
+          [ "$CASE" = fix-600 ] || sed -i '/^const RETRY_GIVEN_UP/s/600/40/' src/src-tauri/src/manager.rs
+          grep -n '^const RETRY_GIVEN_UP' src/src-tauri/src/manager.rs
+          cp -r icons src/src-tauri/icons
+          mkdir -p /c/p; gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-tauri-v0.14.6-windows-x86_64.zip' -p 'activitywatch-v0.14.6-windows-x86_64.zip' -D /c/p
+          7z x /c/p/activitywatch-tauri-v0.14.6-windows-x86_64.zip -o/c/p/t -y > /dev/null; 7z x /c/p/activitywatch-v0.14.6-windows-x86_64.zip -o/c/p/q -y > /dev/null
+          ls /c/p/t
+          export AW_WEBUI_DIR=$(cygpath -m "$(dirname "$(find /c/p/q -path '*static/index.html' | head -1)")"); echo "$AW_WEBUI_DIR"
+          cd src/src-tauri; cargo build --locked --features tauri/custom-protocol --bin aw-tauri
+          cp target/debug/aw-tauri.exe /c/p/t/activitywatch/aw-tauri.exe
       - run: ./probe.ps1
         shell: pwsh
       - uses: actions/upload-artifact@v4

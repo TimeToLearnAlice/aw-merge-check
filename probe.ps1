@@ -80,13 +80,16 @@ switch ($c[0]) {
       $b = try { $r = Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 5; ($r.PSObject.Properties | ForEach-Object { "$($_.Name -replace '_.*','') $([int]((Get-Date).ToUniversalTime() - ([datetime]$_.Value.last_updated).ToUniversalTime()).TotalSeconds)s ago" }) -join ', ' } catch { 'no server' }
       Say "RESULT $at s after the files are free: $(Procs) | $b"; foreach ($x in Boxes) { Say "     window: $x" }; Shot "after$at" }
   }
-  'login2' {
-    # v0.12.0 and then the new version leave two startup entries (activitywatch#886); the first start meets a held file
-    $v = $c[1]; Start-Process (Setup 'v0.12.0') -ArgumentList '/VERYSILENT /CURRENTUSER /NORESTART' -Wait; Start-Process (Setup $v) -ArgumentList '/VERYSILENT /CURRENTUSER /NORESTART' -Wait; Kill-AW
-    $s = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup"; $k = @(Get-ChildItem -LiteralPath $s -Filter *.lnk); Say "startup entries: $($k.Name -join ', ')"
-    $l = [IO.File]::Open("$env:LOCALAPPDATA\Programs\ActivityWatch\base_library.zip", 'Open', 'Read', 'None'); $i = 0
-    foreach ($e in $k) { Start-Process explorer.exe "`"$($e.FullName)`""; Start-Sleep 5; if ($i++ -eq 0) { $l.Close() } }
-    Start-Sleep 25; Say "RESULT: $(Procs)"; foreach ($x in Boxes) { Say "     window: $x" }; Shot 'login2'
+  'fix' {
+    # the Tauri app of v0.14.6 with aw-tauri.exe built from the branch; watchers' files held for 40 s
+    $wait = [int]$c[1]; $d = 'C:\p\t\activitywatch'
+    $f = @(Get-ChildItem $d -Recurse -Filter base_library.zip | ForEach-Object FullName); Say "held for 40 s: $($f.Count) files; next try after $wait s"
+    $l = $f | ForEach-Object { [IO.File]::Open($_, 'Open', 'Read', 'None') }
+    $t0 = Get-Date; Start-Process "$d\aw-tauri.exe"; Start-Sleep 40; $l | ForEach-Object { $_.Close() }
+    foreach ($at in 45, ($wait + 25), ($wait + 60), ($wait + 130)) { $w = $at - ((Get-Date) - $t0).TotalSeconds; if ($w -gt 0) { Start-Sleep $w }
+      $b = try { $r = Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 5; ($r.PSObject.Properties | ForEach-Object { "$($_.Name -replace '_.*','') last $($_.Value.metadata.end)" }) -join ', ' } catch { "no answer: $_" }
+      Say "RESULT $at s after the start, now $((Get-Date).ToUniversalTime().ToString('HH:mm:ss')): $(Procs) | $b"; Shot "at$at" }
+    Get-ChildItem "$env:LOCALAPPDATA\activitywatch" -Recurse -Filter *.log | ForEach-Object { Say "log $($_.Name)"; Get-Content $_.FullName | Select-String 'again|unexpectedly|Started module' | ForEach-Object { Say "   $($_.Line)" } }
   }
   'up' {
     $old, $new, $how = $c[1..3]

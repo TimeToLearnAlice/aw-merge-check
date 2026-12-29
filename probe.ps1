@@ -21,9 +21,9 @@ if ($env:STATE -eq 'released') {
   # the icons live in submodules
   git submodule update --init --depth 1 aw-qt 2>&1 | Out-Null
   New-Item -ItemType Directory -Force aw-tauri\src-tauri\icons | Out-Null
-  Copy-Item aw-qt\media\logo\logo.ico aw-tauri\src-tauri\icons\icon.ico
   if ($env:STATE -eq 'master') { foreach ($f in 'aw-tauri.iss','activitywatch-setup.iss') { Invoke-WebRequest "https://raw.githubusercontent.com/ActivityWatch/activitywatch/master/scripts/package/$f" -OutFile "scripts\package\$f" } }
   git -C aw-qt submodule update --init --depth 1 2>&1 | Out-Null
+  Copy-Item aw-qt\media\logo\logo.ico aw-tauri\src-tauri\icons\icon.ico
   $env:AW_VERSION = '0.14.6'
   $iss = if ($env:APP -eq 'classic') { 'activitywatch-setup.iss' } else { 'aw-tauri.iss' }
   # quick to build, same content

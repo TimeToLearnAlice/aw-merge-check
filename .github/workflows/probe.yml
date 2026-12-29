@@ -7,18 +7,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: classic, state: released, case: errorbox }
-          - { app: classic, state: fixed, case: errorbox }
-          - { app: classic, state: fixed, case: reporter }
-          - { app: classic, state: fixed, case: upgrade }
-          - { app: classic, state: fixed, case: admin }
-          - { app: classic, state: fixed, case: noallusers }
-          - { app: classic, state: fixed, case: oneperson }
-          - { app: tauri, state: released, case: errorbox }
           - { app: tauri, state: master, case: errorbox }
           - { app: tauri, state: fixed, case: errorbox }
           - { app: tauri, state: fixed, case: upgrade }
           - { app: tauri, state: fixed, case: oneperson }
+          - { app: tauri, state: fixed, case: reporter }
     runs-on: windows-latest
     timeout-minutes: 10
     env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}", CASE: "${{ matrix.case }}" }

@@ -1,74 +1,87 @@
-# A person with VS Code and Firefox on Windows sets title rules for aw-watcher-window as our README says, or types the characters.
-# Prints, per case, whether the watcher lives and what the server has. The programs, the server (v0.14.6) and the windows are real.
-import os, sys, time, json, subprocess as S, tempfile, pathlib, locale, urllib.request as U, ctypes, shutil, re
+# aw-watcher-window runs as an ordinary user, the program in front as administrator. What is recorded, and what does it cost?
+import os, sys, time, json, subprocess as S, pathlib, urllib.request as U, ctypes, psutil
 from ctypes import wintypes as W
+import win32security as sec, win32process as wp, win32con, win32api, win32event
 sys.stdout.reconfigure(encoding="utf-8")
-STATE = os.environ["STATE"]; u = ctypes.windll.user32; T = pathlib.Path(tempfile.mkdtemp())
-u.SetForegroundWindow.argtypes = u.ShowWindow.argtypes = None; u.GetForegroundWindow.restype = W.HWND
-print("system encoding", locale.getpreferredencoding(False), "| state", STATE, flush=True)
-api = "http://127.0.0.1:5600/api/0/"
-get = lambda p: json.load(U.urlopen(api + p, timeout=5))
-def title(h): b = ctypes.create_unicode_buffer(512); u.GetWindowTextW(W.HWND(h), b, 512); return b.value
-def windows():
-    out = []
-    @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
-    def cb(h, _):
-        if u.IsWindowVisible(W.HWND(h)) and title(h): out.append((h, title(h)))
-        return True
-    u.EnumWindows(cb, 0); return out
-def find(end, secs=40):
-    for _ in range(secs * 2):
-        for h, t in windows():
-            if end in t: return h
+STATE = os.environ["STATE"]; u = ctypes.windll.user32; u.GetForegroundWindow.restype = W.HWND; here = pathlib.Path.cwd()
+api = "http://127.0.0.1:5600/api/0/"; get = lambda p: json.load(U.urlopen(api + p, timeout=5))
+
+def medium(cmd, log=None):
+    """Start cmd like an ordinary user's program: Administrators off, medium integrity."""
+    t = sec.OpenProcessToken(win32api.GetCurrentProcess(), win32con.MAXIMUM_ALLOWED)
+    r = sec.CreateRestrictedToken(t, 4, [(sec.CreateWellKnownSid(sec.WinBuiltinAdministratorsSid, None), 0)], [], [])
+    sec.SetTokenInformation(r, sec.TokenIntegrityLevel, (sec.ConvertStringSidToSid("S-1-16-8192"), 0x20))
+    si = wp.STARTUPINFO()
+    if log:
+        sa = sec.SECURITY_ATTRIBUTES(); sa.bInheritHandle = True
+        import win32file
+        f = win32file.CreateFile(str(log), win32con.GENERIC_WRITE, 3, sa, 2, 0x80, None)
+        si.dwFlags = win32con.STARTF_USESTDHANDLES; si.hStdOutput = si.hStdError = f; si.hStdInput = win32api.GetStdHandle(-10)
+    h, _, pid, _ = wp.CreateProcessAsUser(r, None, cmd, None, None, bool(log), win32con.CREATE_NEW_CONSOLE if False else 0x08000000, None, None, si)
+    return pid
+def integrity(pid):
+    t = sec.OpenProcessToken(win32api.OpenProcess(0x1000, False, pid), win32con.TOKEN_QUERY)
+    return sec.ConvertSidToStringSid(sec.GetTokenInformation(t, sec.TokenIntegrityLevel)[0]).split("-")[-1]
+def window(pid):
+    for _ in range(40):
+        out = []
+        @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+        def cb(h, _):
+            p = W.DWORD(); u.GetWindowThreadProcessId(W.HWND(h), ctypes.byref(p))
+            if p.value == pid and u.IsWindowVisible(W.HWND(h)): out.append(h)
+            return True
+        u.EnumWindows(cb, 0)
+        if out: return out[0]
         time.sleep(.5)
-    raise SystemExit(f"no window with {end!r}: {[t for _, t in windows()]}")
+    raise SystemExit(f"no window of {pid}")
 def front(h):
-    H = W.HWND(h)
-    u.keybd_event(0x12, 0, 0, 0); u.SetForegroundWindow(H); u.keybd_event(0x12, 0, 2, 0); time.sleep(.3)
+    H = W.HWND(h); u.keybd_event(0x12, 0, 0, 0); u.SetForegroundWindow(H); u.keybd_event(0x12, 0, 2, 0); time.sleep(.3)
     if u.GetForegroundWindow() != h: u.ShowWindow(H, 6); u.ShowWindow(H, 9); u.SetForegroundWindow(H); time.sleep(.3)
     return u.GetForegroundWindow() == h
-srv = S.Popen([r"C:\t\activitywatch\aw-server-rust\aw-server-rust.exe"], stdout=S.DEVNULL, stderr=S.DEVNULL)
-page = T / "a.html"; page.write_text("<title>(3) Inbox</title><script>let n=3;setInterval(()=>document.title=`(${++n}) Inbox`,2000)</script>")
-(T / "ff").mkdir()
-S.Popen([os.environ["ProgramFiles"] + r"\Mozilla Firefox\firefox.exe", "-no-remote", "-profile", str(T / "ff"), page.as_uri()])
-ud = T / "vs"; (ud / "User").mkdir(parents=True)
-(ud / "User" / "settings.json").write_text(json.dumps({"workbench.startupEditor": "none", "security.workspace.trust.enabled": False, "telemetry.telemetryLevel": "off", "update.mode": "none", "files.autoSave": "off", "files.hotExit": "off"}))
-proj = T / "project"; proj.mkdir(); (proj / "main.py").write_text("a = 1\n")
-S.Popen([r"C:\code\Code.exe", "--user-data-dir", str(ud), "--extensions-dir", str(T / "ext"), "--skip-welcome", "--skip-release-notes", "--disable-workspace-trust", "--disable-gpu", str(proj), "-g", str(proj / "main.py")], stdout=S.DEVNULL, stderr=S.DEVNULL)
-ff, vs = find("Mozilla Firefox"), find("Visual Studio Code"); time.sleep(8)
-def key(vk, hold=None):
-    if hold: u.keybd_event(hold, 0, 0, 0)
-    u.keybd_event(vk, 0, 0, 0); u.keybd_event(vk, 0, 2, 0)
-    if hold: u.keybd_event(hold, 0, 2, 0)
-    time.sleep(1.2)
-print("front:", front(vs), repr(title(vs))); key(0x1B); key(0x31, 0x11); key(0x58)
-print("typed:", ascii(title(vs))); print("firefox:", ascii(title(ff)), flush=True)
-cfg = pathlib.Path(os.environ["LOCALAPPDATA"]) / "activitywatch" / "activitywatch" / "aw-watcher-window" / "aw-watcher-window.toml"
-exe = [r"C:\t\activitywatch\aw-watcher-window\aw-watcher-window.exe"] if STATE == "release" else [shutil.which("aw-watcher-window")]
-readme = pathlib.Path("watcher/README.md").read_text(encoding="utf-8").split("```toml\n", 1)[1].split("```", 1)[0]
-rule = lambda pat, app: f'\n[[aw-watcher-window.privacy_filter]]\npattern = "{pat}"\naction = "rewrite"\nreplacement = ""\napp = "{app}"\n'
-excl = lambda s: lambda t: re.sub(r"(?m)^#\s?exclude_titles = \[\]\r?$", lambda m: f'exclude_titles = ["{s}"]', t)
-CASES = {"nothing changed": lambda t: t}
-if STATE == "release":
-    CASES.update({"exclude_titles with the dot": excl("\u25cf"), "exclude_titles with a long dash": excl("\u2014 Mozilla Firefox")})
-else:
-    CASES.update({"README rules pasted": lambda t: t + "\n" + readme, "own rule with the dot typed, Code.exe": lambda t: t + rule("^\u25cf ", "Code.exe"), "own rule with the long dash typed, firefox.exe": lambda t: t + rule(" \u2014 Mozilla Firefox$", "firefox.exe")})
-def run(log): return S.Popen(exe, stdout=log, stderr=log)
-shutil.rmtree(cfg.parent, ignore_errors=True); p = run(S.DEVNULL)
-for _ in range(60):
-    if cfg.exists() and cfg.stat().st_size: break
-    time.sleep(.5)
-time.sleep(2); S.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True); base = cfg.read_text(encoding="utf-8")
-for name, edit in CASES.items():
-    new = edit(base); assert name == "nothing changed" or new != base, "edit changed nothing"
-    cfg.write_bytes(new.encode("utf-8"))
+def cpu():
+    n = {"wmi": 0, "watcher": 0}
+    for p in psutil.process_iter(["name"]):
+        try:
+            k = {"wmiprvse.exe": "wmi", "aw-watcher-window.exe": "watcher"}.get((p.info["name"] or "").lower())
+            if not k and p.info["name"] == "svchost.exe" and p.pid == winmgmt: k = "wmi"
+            if k: t = p.cpu_times(); n[k] += t.user + t.system
+        except psutil.Error: pass
+    return n
+def winmgmt_pid():
+    try: return psutil.win_service_get("winmgmt").pid()
+    except Exception: return None
+winmgmt = winmgmt_pid()
+def kill(name): S.run(["taskkill", "/F", "/T", "/IM", name], capture_output=True)
+def events(kind, start=None):
+    b = [b for b in get("buckets/") if kind in b]
+    return list(reversed(get(f"buckets/{b[0]}/events?limit=300"))) if b else []
+def wipe():
     for b in get("buckets/"): U.urlopen(U.Request(api + "buckets/" + b + "?force=1", method="DELETE"))
-    lf = pathlib.Path("out") / (re.sub(r"\W+", "-", name) + ".log"); log = open(lf, "wb"); p = run(log); time.sleep(4); ok = []
-    for h in (vs, ff, vs, ff): ok.append(front(h)); time.sleep(5)
-    alive = p.poll() is None; bs = [b for b in get("buckets/") if "window" in b]; ev = get(f"buckets/{bs[0]}/events") if bs else []
-    print(f"\n== {name}: watcher alive {alive}, exit {p.poll()}, windows came to front {ok}, {len(ev)} events")
-    for e in reversed(ev): print("  ", round(e["duration"], 1), e["data"].get("app"), "|", e["data"].get("title"))
-    S.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True); log.close()
-    print("\n".join("   log| " + l[:200] for l in lf.read_text(encoding="utf-8", errors="replace").splitlines() if re.search("rror|xception|skipped", l))[-900:], flush=True)
-srv.kill(); sys.stdout.flush()
-os._exit(0)
+def show(kind="window"):
+    for e in events(kind): print("  ", round(e["duration"], 1), e["data"])
+def logtail(f):
+    L = [l for l in open(f, encoding="utf-8", errors="replace").read().splitlines() if l.strip()]
+    err = [l for l in L if "rror" in l]; print(f"   log: {len(L)} lines, {len(err)} with 'error';", *dict.fromkeys(l[:170] for l in err[-6:]), sep="\n     ", flush=True)
+
+srv = S.Popen([r"C:\aw\v0.14.6\activitywatch\aw-server-rust\aw-server-rust.exe"], stdout=S.DEVNULL, stderr=S.DEVNULL)
+adm = S.Popen(["charmap.exe"]); usr = medium("notepad.exe"); time.sleep(3)
+A, N = window(adm.pid), window(usr)
+print(STATE, "| integrity: charmap", integrity(adm.pid), "notepad", integrity(usr), flush=True)
+who = medium(f'"{sys.executable}" "{here}\\who.py" {adm.pid} "{here}\\out\\who.txt"'); time.sleep(8)
+print("asking about the elevated charmap as an ordinary user:\n" + open("out/who.txt").read(), flush=True)
+exe = rf"C:\aw\{STATE}\activitywatch\aw-watcher-window\aw-watcher-window.exe"
+afk = rf"C:\aw\{STATE}\activitywatch\aw-watcher-afk\aw-watcher-afk.exe"
+
+print("\n== notepad (user), charmap (administrator), notepad"); wipe()
+w = medium(exe, here / "out/plain.log"); medium(f"{afk} --timeout 6 --poll-time 1", here / "out/afk.log"); time.sleep(8); print("watcher integrity", integrity(w))
+ok = [front(N)]; time.sleep(6); ok.append(front(A))
+for _ in range(20): u.keybd_event(0x27, 0, 0, 0); u.keybd_event(0x27, 0, 2, 0); time.sleep(1)
+ok.append(front(N)); time.sleep(5); print("came to front", ok); show(); print(" afk:"); show("afk"); logtail("out/plain.log")
+for name, h in ("notepad", N), ("charmap as administrator", A):
+    front(h); time.sleep(3); a = cpu(); time.sleep(40); b = cpu(); print(f"CPU in 40 s with {name} in front:", {k: round(b[k] - a[k], 2) for k in a}, flush=True)
+if STATE != "v0.12.2":
+    S.run("sc config winmgmt start= disabled & net stop winmgmt /y", shell=True, capture_output=True)
+    print("\n== WMI stopped while the watcher runs:", psutil.win_service_get("winmgmt").status()); wipe(); front(N); time.sleep(4); front(A); time.sleep(8); front(N); time.sleep(4); print("alive", psutil.pid_exists(w)); show(); logtail("out/plain.log")
+    kill("aw-watcher-window.exe"); print("\n== watcher started without WMI"); wipe()
+    w = medium(exe, here / "out/nowmi.log"); time.sleep(8); front(N); time.sleep(5); front(A); time.sleep(8); print("alive", psutil.pid_exists(w)); show(); logtail("out/nowmi.log")
+srv.kill(); os._exit(0)

@@ -2,19 +2,19 @@ name: probe
 on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
-  titles:
+  elevated:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { state: release, core: master, watcher: "ActivityWatch/aw-watcher-window@master" }
-          - { state: master, core: master, watcher: "ActivityWatch/aw-watcher-window@master" }
-          - { state: fix, core: master, watcher: "TimeToLearnAlice/aw-watcher-window@fix/title-rules-windows" }
-          - { state: fix255, core: "refs/pull/255/head", watcher: "TimeToLearnAlice/aw-watcher-window@fix/title-rules-windows" }
-    name: ${{ matrix.state }}
-    runs-on: windows-latest
-    timeout-minutes: 8
-    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", PYTHONUTF8: "0" }
+          - { state: v0.12.2, os: windows-latest }
+          - { state: v0.13.2, os: windows-latest }
+          - { state: v0.14.6, os: windows-latest }
+          - { state: v0.14.6, os: windows-2022 }
+    name: ${{ matrix.state }} ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,15 +22,10 @@ jobs:
       - shell: bash
         run: |
           mkdir -p out
-          curl -sSL -o code.zip "https://update.code.visualstudio.com/latest/win32-x64-archive/stable" &
-          gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -O aw.zip &
-          W='${{ matrix.watcher }}'
-          git clone -q -b "${W#*@}" "https://github.com/${W%@*}" watcher
-          pip install -q ./watcher "git+https://github.com/ActivityWatch/aw-core@${{ matrix.core }}" "git+https://github.com/ActivityWatch/aw-client"
-          wait
-          7z x code.zip -o'C:\code' -y > /dev/null & 7z x aw.zip -o'C:\t' -y > /dev/null & wait
+          for v in v0.14.6 $STATE; do [ -d /c/aw/$v ] || { gh release download $v -R ActivityWatch/activitywatch -p "activitywatch-$v-windows-x86_64.zip" -O $v.zip; 7z x $v.zip -o"C:\\aw\\$v" -y > /dev/null; }; done
+          pip install -q pywin32 psutil wmi
       - run: python probe.py
-        timeout-minutes: 7
+        timeout-minutes: 9
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.state }}", path: "out/*" }
+        with: { name: "out-${{ matrix.state }}-${{ matrix.os }}", path: "out/*" }

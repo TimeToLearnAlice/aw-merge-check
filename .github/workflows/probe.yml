@@ -1,0 +1,19 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  released:
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [port, key, folder]
+    runs-on: windows-latest
+    timeout-minutes: 8
+    env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}", STATE: before }
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./probe.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.case }}-before", path: "out/*" }

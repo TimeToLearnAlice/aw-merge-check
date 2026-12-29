@@ -19,7 +19,10 @@ if ($env:STATE -eq 'released') {
   if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
   Push-Location aw
   # the icons live in submodules
-  git submodule update --init --depth 1 aw-qt aw-tauri 2>&1 | Out-Null
+  git submodule update --init --depth 1 aw-qt 2>&1 | Out-Null
+  New-Item -ItemType Directory -Force aw-tauri\src-tauri\icons | Out-Null
+  Invoke-WebRequest https://raw.githubusercontent.com/ActivityWatch/aw-tauri/master/src-tauri/icons/icon.ico -OutFile aw-tauri\src-tauri\icons\icon.ico
+  if ($env:STATE -eq 'master') { foreach ($f in 'aw-tauri.iss','activitywatch-setup.iss') { Invoke-WebRequest "https://raw.githubusercontent.com/ActivityWatch/activitywatch/master/scripts/package/$f" -OutFile "scripts\package\$f" } }
   git -C aw-qt submodule update --init --depth 1 2>&1 | Out-Null
   $env:AW_VERSION = '0.14.6'
   $iss = if ($env:APP -eq 'classic') { 'activitywatch-setup.iss' } else { 'aw-tauri.iss' }
@@ -70,6 +73,7 @@ function Run($name, $exe, $argline, $as) {
     $null = $p.Handle
     do { $done = $p.WaitForExit(1000) } while (-not $done -and -not (Boxed $log) -and ((Get-Date) - $t0).TotalSeconds -lt 100); $st = if ($done) { 'Ready' } else { 'Running' }; $code = $p.ExitCode
   }
+  if ($name -like '*uninstall') { Start-Sleep 6 }
   $sec = [int]((Get-Date) - $t0).TotalSeconds
   Say "== $name as ${as}: $(if ($st -eq 'Running') { 'STILL WAITING' } else { 'finished' }) after $sec s, result $code"
   Get-Content $log -ErrorAction SilentlyContinue | Select-String 'Internal error|SHGetFolderPath|Message box|Installation process|exception|Setup exit|Rolling back|Got EAbort' | ForEach-Object { Say "   log: $($_.Line.Substring(24).Trim())" }
@@ -91,6 +95,15 @@ Say "-- before"; Shortcuts
 $S = '/VERYSILENT /ALLUSERS /NORESTART'
 $n = $env:CASE
 switch ($n) {
+  'errorbox'  {
+    # a SYSTEM account without a Startup folder, as on the reporter's machine
+    foreach ($h in 'HKU:\.DEFAULT','HKU:\S-1-5-18') { foreach ($k in 'User Shell Folders','Shell Folders') {
+      if (-not (Get-PSDrive HKU -ErrorAction SilentlyContinue)) { New-PSDrive HKU Registry HKEY_USERS | Out-Null }
+      Remove-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\$k" Startup -ErrorAction SilentlyContinue } }
+    Run $n $setup $S 'system'; Clean 'system' }
+  'upgrade'   {
+    gh release download $ver -R ActivityWatch/activitywatch -p "$pre-setup.exe" -D C:\p
+    Run 'upgrade-old' "C:\p\$pre-setup.exe" $S 'system'; Run $n $setup $S 'system'; Clean 'system' }
   'reporter'  { Run $n $setup $S 'system'; Clean 'system' }
   'bobsway'   { Run $n $setup "$S /MERGETASKS=`"!StartMenuEntry`"" 'system'; Clean 'system' }
   'suppress'  { Run $n $setup "$S /SUPPRESSMSGBOXES" 'system'; Run "$n-again" $setup "$S /SUPPRESSMSGBOXES" 'system'; Clean 'system' }

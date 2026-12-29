@@ -18,6 +18,8 @@ if ($env:CASE -eq 'port') { put $server "port = 5601`n" }
 if ($env:CASE -match 'key') { put $server "[auth]`napi_key = `"probe-key-123`"`n" }
 if ($env:CASE -eq 'folder') { put $tray "port = 5601`n" }
 
+New-Item HKLM:\SOFTWARE\Policies\Microsoft\Edge -Force | Out-Null
+Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Edge -Name HideFirstRunExperience -Value 1 -Type DWord
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, UIAutomationClient, UIAutomationTypes
 Add-Type @'
 using System; using System.Text; using System.Runtime.InteropServices; using System.Collections.Generic;
@@ -38,9 +40,19 @@ function shot($f) {
   $g = [Drawing.Graphics]::FromImage($i); $g.CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
   $i.Save("$PWD\out\$f.png")
 }
-if ($env:STATE -eq 'after') { $env:PATH = "$app;$app\aw-server-rust;$app\aw-watcher-afk;$env:PATH"; Start-Process .\venv\Scripts\python.exe -ArgumentList '-m', 'aw_qt' -RedirectStandardError out\aw-qt.err }
-elseif ($tauri) { Start-Process "$app\aw-tauri.exe" }
-else { Start-Process "$app\aw-qt.exe" }
+if ($env:STATE -eq 'after') {
+  # aw-qt, the client and a watcher from the fix branches; the server stays the released one
+  python -m venv C:\v
+  C:\v\Scripts\python.exe -m pip install -q "git+https://github.com/TimeToLearnAlice/aw-qt@fix/windows-rust-config-dir" "git+https://github.com/TimeToLearnAlice/aw-client@fix/windows-rust-config-dir" "git+https://github.com/ActivityWatch/aw-watcher-afk" PyQt6==6.5.3 PyQt6-Qt6==6.5.3 2>&1 | Select-Object -Last 5
+}
+if ($tauri) {
+  if ($env:STATE -eq 'after') { Get-ChildItem $app -Recurse -Filter 'aw-watcher-*.exe' | Rename-Item -NewName { $_.Name + '.off' } }
+  Start-Process "$app\aw-tauri.exe"
+  if ($env:STATE -eq 'after') { Start-Sleep 5; Start-Process C:\v\Scripts\aw-watcher-afk.exe }
+} elseif ($env:STATE -eq 'after') {
+  $env:PATH = "C:\v\Scripts;$app\aw-server-rust;$env:PATH"
+  Start-Process C:\v\Scripts\aw-qt.exe -RedirectStandardError out\aw-qt.err
+} else { Start-Process "$app\aw-qt.exe" }
 Start-Sleep 25
 "== running"; Get-Process aw-* | Sort-Object Name | ForEach-Object { $_.Name }
 "== listening"

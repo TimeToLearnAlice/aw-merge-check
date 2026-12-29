@@ -21,7 +21,7 @@ if ($env:STATE -eq 'released') {
   # the icons live in submodules
   git submodule update --init --depth 1 aw-qt 2>&1 | Out-Null
   New-Item -ItemType Directory -Force aw-tauri\src-tauri\icons | Out-Null
-  Invoke-WebRequest https://raw.githubusercontent.com/ActivityWatch/aw-tauri/master/src-tauri/icons/icon.ico -OutFile aw-tauri\src-tauri\icons\icon.ico
+  Copy-Item aw-qt\media\logo\logo.ico aw-tauri\src-tauri\icons\icon.ico
   if ($env:STATE -eq 'master') { foreach ($f in 'aw-tauri.iss','activitywatch-setup.iss') { Invoke-WebRequest "https://raw.githubusercontent.com/ActivityWatch/activitywatch/master/scripts/package/$f" -OutFile "scripts\package\$f" } }
   git -C aw-qt submodule update --init --depth 1 2>&1 | Out-Null
   $env:AW_VERSION = '0.14.6'
@@ -100,7 +100,8 @@ switch ($n) {
     # a SYSTEM account without a Startup folder, as on the reporter's machine
     foreach ($h in 'HKU:\.DEFAULT','HKU:\S-1-5-18') { foreach ($k in 'User Shell Folders','Shell Folders') {
       if (-not (Get-PSDrive HKU -ErrorAction SilentlyContinue)) { New-PSDrive HKU Registry HKEY_USERS | Out-Null }
-      Remove-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\$k" Startup -ErrorAction SilentlyContinue } }
+      Remove-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\$k" Startup -ErrorAction SilentlyContinue }
+      New-ItemProperty "$h\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" Startup -PropertyType ExpandString -Value 'Q:\gone\Startup' -Force | Out-Null }
     Run $n $setup $S 'system'; Clean 'system' }
   'upgrade'   {
     gh release download $ver -R ActivityWatch/activitywatch -p "$pre-setup.exe" -D C:\p

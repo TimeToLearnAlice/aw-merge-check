@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/activitywatch, ref: fix/windows-two-login-entries, path: aw }
+        with: { repository: TimeToLearnAlice/activitywatch, ref: fix/windows-install-as-system, path: aw }
       - run: ./probe.ps1
         shell: pwsh
       - uses: actions/upload-artifact@v4

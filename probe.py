@@ -2,7 +2,7 @@
 import faulthandler, glob, http.server, json, os, pathlib, shutil, sqlite3, subprocess as S, tempfile, threading, time
 T0 = time.time()
 def say(*a): print(f"[{time.time() - T0:5.1f}]", *a, flush=True)
-faulthandler.dump_traceback_later(210, exit=True)  # says where it hangs
+faulthandler.dump_traceback_later(480, exit=True)  # says where it hangs
 def sh(*a, **k):
     try: r = S.run(a, capture_output=True, text=True, timeout=k.get("timeout", 10)); return (r.stdout + r.stderr).strip()
     except S.TimeoutExpired: return "TIMEOUT"

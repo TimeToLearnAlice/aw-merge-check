@@ -3,17 +3,17 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   mac:
-    strategy: { fail-fast: false, matrix: { cases: [chrome-edge] } }
-    runs-on: macos-latest
-    timeout-minutes: 6
+    strategy: { fail-fast: false, matrix: { include: [{ os: macos-15-intel, arch: x86_64, cases: chrome-edge }, { os: macos-latest, arch: arm64, cases: chrome-edge }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
     env: { GH_TOKEN: "${{ github.token }}", CASES: "${{ matrix.cases }}" }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - run: |
-          gh release download v0.14.6 -R ActivityWatch/activitywatch -p activitywatch-v0.14.6-macos-arm64.zip
-          mkdir app && ditto -xk activitywatch-v0.14.6-macos-arm64.zip app
+          gh release download v0.14.6 -R ActivityWatch/activitywatch -p activitywatch-v0.14.6-macos-${{ matrix.arch }}.zip
+          mkdir app && ditto -xk activitywatch-v0.14.6-macos-${{ matrix.arch }}.zip app
           python3 -u probe.py || { tail -50 out/w.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "${{ matrix.cases }}", path: out }
+        with: { name: "${{ matrix.cases }}-${{ matrix.arch }}", path: out }

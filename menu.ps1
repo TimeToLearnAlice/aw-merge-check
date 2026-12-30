@@ -22,6 +22,11 @@ function Try-SignIn {
 Link "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup" control
 Write-Host "== nothing installed"; Menu state
 Write-Host "== shortcut for all users"; Link $common ActivityWatch
+if ($env:CASE -eq "upgrade") {
+  Write-Host "== an earlier version added an own entry"
+  Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' ActivityWatch 'cmd.exe /c C:\p\run.cmd'
+  SignIn; Write-Host "== aw-qt opens its menu"; Menu state; SignIn; exit 0
+}
 if ($env:CASE -eq "all") { Menu state; Menu on; SignIn; Menu off; SignIn; exit 0 }
 Write-Host "== an administrator turned it off"
 $k = "HKLM:\$sub\StartupApproved\StartupFolder"; if (-not (Test-Path $k)) { New-Item -Force $k | Out-Null }

@@ -2,17 +2,17 @@ name: probe
 on: [push]
 permissions: {}
 jobs:
-  start:
+  app:
     runs-on: ${{ matrix.os }}
     strategy: {fail-fast: false, matrix: {os: [macos-latest, macos-15]}}
-    timeout-minutes: 12
+    timeout-minutes: 9
     env: {OPENAI_BASE_URL: 'http://127.0.0.1:9291/v1', OPENAI_API_KEY: x, MODEL: local/m}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: bash start.sh
+      - run: bash mac.sh
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'out-${{ matrix.os }}', path: out}

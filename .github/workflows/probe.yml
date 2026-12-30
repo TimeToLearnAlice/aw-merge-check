@@ -3,9 +3,9 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   mac:
-    strategy: { fail-fast: false, matrix: { cases: [chrome, chrome-more, edge, firefox] } }
+    strategy: { fail-fast: false, matrix: { cases: [chrome-edge] } }
     runs-on: macos-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     env: { GH_TOKEN: "${{ github.token }}", CASES: "${{ matrix.cases }}" }
     steps:
       - uses: actions/checkout@v4

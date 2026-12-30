@@ -2,7 +2,7 @@
 import faulthandler, glob, http.server, json, os, pathlib, shutil, sqlite3, subprocess as S, tempfile, threading, time
 T0 = time.time()
 def say(*a): print(f"[{time.time() - T0:5.1f}]", *a, flush=True)
-faulthandler.dump_traceback_later(130, exit=True)  # says where it hangs
+faulthandler.dump_traceback_later(210, exit=True)  # says where it hangs
 def sh(*a, **k):
     try: r = S.run(a, capture_output=True, text=True, timeout=k.get("timeout", 10)); return (r.stdout + r.stderr).strip()
     except S.TimeoutExpired: return "TIMEOUT"
@@ -59,6 +59,7 @@ def go(app, label, *runs, keys=None):
     sh("pkill", "-f", f"/Applications/{app}.app"); time.sleep(3)
 C, E, N = "Google Chrome", "Microsoft Edge", "--window-name=Private window"
 CASES = {
+    "chrome-edge": [(C, "throwaway", [url]), (C, "private", ["--incognito", url]), (C, "normal", [url]), (C, "private, normal one open", [url], ["--incognito", url]), (E, "private", ["--inprivate", url]), (E, "normal", [url])],
     "chrome": [(C, "normal", [url]), (C, "private", ["--incognito", url])],
     "chrome-more": [(C, "private, normal one open", [url], ["--incognito", url]), (C, "private named", ["--incognito", N, url])],
     "edge": [(E, "normal", [url]), (E, "private", ["--inprivate", url])],

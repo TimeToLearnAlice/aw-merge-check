@@ -3,7 +3,8 @@ on: [push]
 permissions: {}
 jobs:
   signin:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {os: [macos-latest, macos-15, macos-14]}}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

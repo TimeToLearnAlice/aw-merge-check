@@ -37,6 +37,8 @@ def choose():
 step('5-chosen',choose)
 print('AFTER',[t for t in texts() if 'house' in t.lower() or 'folder' in t.lower()])
 def send():
-    print(click("^What's on your mind|^Message",['Edit','Document'])); keyboard.send_keys('What is in my notes?{ENTER}',with_spaces=True); time.sleep(12); return texts()[-45:]
+    eds=[c for c in win.descendants() if c.element_info.control_type in('Edit','Document')]
+    print('EDITS',[(c.element_info.control_type,c.window_text()[:60],str(c.rectangle())) for c in eds])
+    e=[c for c in eds if c.element_info.control_type=='Edit'][-1]; e.click_input(); keyboard.send_keys('What is in my notes?{ENTER}',with_spaces=True); time.sleep(12); return texts()[-45:]
 step('6-chat',send)
 for f in glob.glob(str(Path.home()/'**'/'gptme'/'logs'/'*'/'config.toml'),recursive=True): print('CONFIG',f,[l for l in open(f,encoding='utf-8') if 'workspace' in l])

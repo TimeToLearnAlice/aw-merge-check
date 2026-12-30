@@ -1,7 +1,7 @@
 # What the released macOS watcher (v0.14.6) stores for private windows. One line per case.
 import glob, http.server, json, os, pathlib, shutil, sqlite3, subprocess as S, tempfile, threading, time
 def sh(*a, **k):
-    try: r = S.run(a, capture_output=True, text=True, timeout=k.get("timeout", 25)); return (r.stdout + r.stderr).strip()
+    try: r = S.run(a, capture_output=True, text=True, timeout=k.get("timeout", 10)); return (r.stdout + r.stderr).strip()
     except S.TimeoutExpired: return "TIMEOUT"
 def osa(s): return sh("osascript", "-e", s)
 helper = glob.glob("app/**/aw-watcher-window-macos", recursive=True)[0]
@@ -56,9 +56,12 @@ def go(app, label, *runs, keys=None):
     sh("screencapture", "-x", f"out/{app}-{label}.png".replace(" ", "_").replace(",", ""))
     sh("pkill", "-f", f"/Applications/{app}.app"); time.sleep(3)
 os.makedirs("out", exist_ok=True)
-C, N = "Google Chrome", "--window-name=Private window"
-go(C, "normal", [url]); go(C, "private", ["--incognito", url]); go(C, "private, normal one open", [url], ["--incognito", url])
-go(C, "private named", ["--incognito", N, url])
-go("Microsoft Edge", "normal", [url]); go("Microsoft Edge", "private", ["--inprivate", url])
-go("Firefox", "normal", [url]); go("Firefox", "private", ["-private-window", url])
+C, E, N = "Google Chrome", "Microsoft Edge", "--window-name=Private window"
+CASES = {
+    "chrome": [(C, "normal", [url]), (C, "private", ["--incognito", url])],
+    "chrome-more": [(C, "private, normal one open", [url], ["--incognito", url]), (C, "private named", ["--incognito", N, url])],
+    "edge": [(E, "normal", [url]), (E, "private", ["--inprivate", url])],
+    "firefox": [("Firefox", "normal", [url]), ("Firefox", "private", ["-private-window", url])],
+}
+for case in CASES[os.environ["CASES"]]: go(*case)
 print("helper still runs:", w.poll() is None); w.terminate(); print(open("w.log").read()[-3000:])

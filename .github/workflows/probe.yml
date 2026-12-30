@@ -3,10 +3,10 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   mac:
-    strategy: { fail-fast: false, matrix: { os: [macos-14, macos-latest] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
-    env: { GH_TOKEN: "${{ github.token }}" }
+    strategy: { fail-fast: false, matrix: { cases: [chrome, chrome-more, edge, firefox] } }
+    runs-on: macos-latest
+    timeout-minutes: 5
+    env: { GH_TOKEN: "${{ github.token }}", CASES: "${{ matrix.cases }}" }
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -16,4 +16,4 @@ jobs:
           python3 probe.py
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "${{ matrix.os }}", path: out }
+        with: { name: "${{ matrix.cases }}", path: out }

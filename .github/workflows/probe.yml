@@ -1,0 +1,40 @@
+name: probe
+on:
+  push:
+    branches: [probe/mac-grep-filters]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grep:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: the operand as typed, with the grep of macOS alone
+        run: |
+          mkdir -p t/sub t/src/sub && cd t
+          echo zq7VALUE > sub/prod.env; echo zq7VALUE > src/sub/prod.env
+          sw_vers; /usr/bin/grep --version
+          t() { printf '%s => ' "$*"; if /usr/bin/grep "$@" >/dev/null 2>&1; then echo PRINTS; else echo nothing; fi; }
+          t -r zq7VALUE ./sub
+          t -r --exclude-dir=sub zq7VALUE ./sub
+          t -r --exclude-dir=sub zq7VALUE src/sub
+          t -r --exclude-dir=sub zq7VALUE "$PWD/sub"
+          t -r --exclude-dir=sub zq7VALUE sub/
+          t -r --exclude-dir=sub zq7VALUE ./sub/
+          t -r '--exclude-dir=s*' zq7VALUE sub/
+          t -r '--exclude-dir=s*' zq7VALUE ./sub/
+      - uses: actions/checkout@v4
+        with:
+          repository: gptme/gptme
+          ref: e338a267308bd977d8c641b4728d97f465c35e8b
+          path: gptme
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --python 3.12
+        working-directory: gptme
+      - run: uv run pytest -v -p no:cacheprovider tests/test_guards_grep_on_a_mac.py
+        working-directory: gptme

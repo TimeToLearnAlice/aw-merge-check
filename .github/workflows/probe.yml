@@ -17,7 +17,7 @@ jobs:
           mkdir out
           curl.exe -sSL -o setup.exe https://github.com/gptme/gptme/releases/download/v0.41.2/gptme_0.41.2_x64-setup.exe
           Start-Process .\setup.exe -ArgumentList '/S' -Wait
-          pip install -q playwright pywinauto pillow
+          pip install -q pywinauto pillow
           python win.py
       - if: runner.os == 'macOS'
         run: bash mac.sh

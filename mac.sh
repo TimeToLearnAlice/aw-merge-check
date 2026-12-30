@@ -18,9 +18,15 @@ function run(a){
 J
 brew install -q cliclick >/dev/null 2>&1; which cliclick
 hit() { p=$(osascript -l JavaScript ax.js "$1" 2>&1 | tail -1); echo "HIT $1 -> $p"; [[ "$p" =~ ^[0-9]+,[0-9]+$ ]] && cliclick c:$p; sleep 2; }
-sleep 25; s 1-start; time osascript -l JavaScript ax.js "" 2>&1 | head -70
+sleep 20; s 1-start
+for i in 1 2 3; do osascript -e 'tell application "System Events" to tell (first process whose name is "UserNotificationCenter")
+set t to value of every static text of window 1
+click (first button of window 1 whose name starts with "Don")
+return t
+end tell' 2>&1; sleep 2; s 1-prompt$i; done
+for i in $(seq 25); do curl -s -m 2 localhost:5700/api/v2 >/dev/null && break; sleep 2; done; echo "SERVER after loop $i"; sleep 5; time osascript -l JavaScript ax.js "" 2>&1 | head -70
 hit "Skip for now"; s 2-skipped
-hit "Folder for this chat"; s 3-menu
+osascript -l JavaScript ax.js "" 2>&1 | grep -iE "folder|options|attach"; hit "Folder for this chat"; s 3-menu
 hit "Choose a folder"; sleep 2; s 4-dialog
 osascript -e 'tell application "System Events" to get name of every window of (first process whose name contains "gptme")' 2>&1
 osascript -e 'tell application "System Events" to keystroke "g" using {command down, shift down}'; sleep 1.5

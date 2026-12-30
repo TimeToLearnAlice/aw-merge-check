@@ -5,7 +5,7 @@ jobs:
   mac:
     strategy: { fail-fast: false, matrix: { cases: [chrome, chrome-more, edge, firefox] } }
     runs-on: macos-latest
-    timeout-minutes: 5
+    timeout-minutes: 4
     env: { GH_TOKEN: "${{ github.token }}", CASES: "${{ matrix.cases }}" }
     steps:
       - uses: actions/checkout@v4
@@ -13,7 +13,7 @@ jobs:
       - run: |
           gh release download v0.14.6 -R ActivityWatch/activitywatch -p activitywatch-v0.14.6-macos-arm64.zip
           mkdir app && ditto -xk activitywatch-v0.14.6-macos-arm64.zip app
-          python3 probe.py
+          python3 -u probe.py || { tail -50 out/w.log; exit 1; }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.cases }}", path: out }

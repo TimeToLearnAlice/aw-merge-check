@@ -1,5 +1,8 @@
 # What the released macOS watcher (v0.14.6) stores for private windows. One line per case.
-import glob, http.server, json, os, pathlib, shutil, sqlite3, subprocess as S, tempfile, threading, time
+import faulthandler, glob, http.server, json, os, pathlib, shutil, sqlite3, subprocess as S, tempfile, threading, time
+T0 = time.time()
+def say(*a): print(f"[{time.time() - T0:5.1f}]", *a, flush=True)
+faulthandler.dump_traceback_later(130, exit=True)  # says where it hangs
 def sh(*a, **k):
     try: r = S.run(a, capture_output=True, text=True, timeout=k.get("timeout", 10)); return (r.stdout + r.stderr).strip()
     except S.TimeoutExpired: return "TIMEOUT"
@@ -22,8 +25,8 @@ def grant(db):
 if os.geteuid() == 0:
     grant("/Library/Application Support/com.apple.TCC/TCC.db"); raise SystemExit
 grant(os.path.expanduser("~/Library/Application Support/com.apple.TCC/TCC.db"))
-print(sh("sudo", "python3", "probe.py")); sh("sudo", "killall", "tccd"); time.sleep(2)
-got = []
+say(sh("sudo", "-E", "python3", "probe.py")); say("tccd", sh("sudo", "killall", "tccd")); time.sleep(2)
+got = []; os.makedirs("out", exist_ok=True)
 class H(http.server.BaseHTTPRequestHandler):
     def do_POST(s):
         b = s.rfile.read(int(s.headers.get("Content-Length") or 0))
@@ -32,7 +35,7 @@ class H(http.server.BaseHTTPRequestHandler):
     do_GET = do_POST
     def log_message(s, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 5999), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
-w = S.Popen([helper, "http://127.0.0.1:5999", "b", "h", "c"], stdout=open("w.log", "w"), stderr=S.STDOUT)
+say("server"); w = S.Popen([helper, "http://127.0.0.1:5999", "b", "h", "c"], stdout=open("out/w.log", "w"), stderr=S.STDOUT)
 page = pathlib.Path(tempfile.mkdtemp()) / "a.html"
 page.write_text("<title>secret one</title><script>setTimeout(()=>document.title='secret two',4000)</script>secret")
 url = page.as_uri()
@@ -45,17 +48,15 @@ def go(app, label, *runs, keys=None):
     else: base = ["--no-first-run", "--no-default-browser-check", "--user-data-dir=" + prof]
     for i, r in enumerate(runs):
         if i: time.sleep(5)
-        got.clear(); S.run(["open", "-na", app, "--args", *base, *r])
-    time.sleep(6)
+        got.clear(); exe = glob.glob(f"/Applications/{app}.app/Contents/MacOS/" + ("firefox" if app == "Firefox" else app))[0]; S.Popen([exe, *base, *r], stdout=S.DEVNULL, stderr=S.DEVNULL, start_new_session=True); say("started", app, label)
+    time.sleep(6); sh("screencapture", "-x", f"out/{app}-{label}.png".replace(" ", "_").replace(",", "")); say("stored so far", json.dumps(got[-3:]))
     ax = osa(f'tell application "System Events" to get name of windows of (first process whose frontmost is true)')
     mode = osa('tell application "Google Chrome" to get {name, mode, given name} of windows') if app == "Google Chrome" else ""
     time.sleep(4); seen = []
     for d in got:
         if d not in seen: seen.append(d)
     print(f"## {app} | {label}\n   stored: {json.dumps(seen)}\n   window title: {ax}\n   script: {mode}", flush=True)
-    sh("screencapture", "-x", f"out/{app}-{label}.png".replace(" ", "_").replace(",", ""))
     sh("pkill", "-f", f"/Applications/{app}.app"); time.sleep(3)
-os.makedirs("out", exist_ok=True)
 C, E, N = "Google Chrome", "Microsoft Edge", "--window-name=Private window"
 CASES = {
     "chrome": [(C, "normal", [url]), (C, "private", ["--incognito", url])],
@@ -64,4 +65,4 @@ CASES = {
     "firefox": [("Firefox", "normal", [url]), ("Firefox", "private", ["-private-window", url])],
 }
 for case in CASES[os.environ["CASES"]]: go(*case)
-print("helper still runs:", w.poll() is None); w.terminate(); print(open("w.log").read()[-3000:])
+print("helper still runs:", w.poll() is None); w.terminate(); print(open("out/w.log").read()[-3000:], flush=True); os._exit(0)

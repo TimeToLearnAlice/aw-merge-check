@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: gptme/gptme
-          ref: cf3751a59b016afda1a5995bfc6f4f91c1907973
+          ref: 5bfee875494385e2aef26440c1c4c54f6858f593
           path: gptme
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --python 3.12

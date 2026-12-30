@@ -4,15 +4,14 @@ permissions: {}
 jobs:
   app:
     runs-on: ${{ matrix.os }}
-    strategy: {fail-fast: false, matrix: {os: [macos-latest, macos-15]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-latest, macos-15], server: [released, branch]}}
     timeout-minutes: 9
-    env: {OPENAI_BASE_URL: 'http://127.0.0.1:9291/v1', OPENAI_API_KEY: x, MODEL: local/m}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: bash mac.sh
+      - run: bash prompts.sh ${{ matrix.server }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: 'out-${{ matrix.os }}', path: out}
+        with: {name: 'out-${{ matrix.os }}-${{ matrix.server }}', path: out}

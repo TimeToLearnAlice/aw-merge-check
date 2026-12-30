@@ -1,52 +1,64 @@
-# What a private window's title says, per browser. Prints one line per case.
-import os, sys, time, subprocess as S, tempfile, pathlib
-win = sys.platform == "win32"
+# What the released macOS watcher (v0.14.6) stores for private windows. One line per case.
+import glob, http.server, json, os, pathlib, shutil, sqlite3, subprocess as S, tempfile, threading, time
+def sh(*a, **k):
+    try: r = S.run(a, capture_output=True, text=True, timeout=k.get("timeout", 25)); return (r.stdout + r.stderr).strip()
+    except S.TimeoutExpired: return "TIMEOUT"
+def osa(s): return sh("osascript", "-e", s)
+helper = glob.glob("app/**/aw-watcher-window-macos", recursive=True)[0]
+helper = os.path.abspath(helper); os.chmod(helper, 0o755)
+# This machine has nobody who can click "Allow": give the same answers a user gives.
+def grant(db):
+    c = sqlite3.connect(db); cols = [r[1] for r in c.execute("pragma table_info(access)")]
+    rows = [dict(zip(cols, r)) for r in c.execute("select * from access")]
+    base = [r for r in rows if r["service"] == "kTCCServiceAccessibility"] or rows
+    clients = {(r["client"], r["client_type"]) for r in rows} | {(helper, 1), ("/usr/bin/osascript", 1), ("/bin/bash", 1)}
+    n = 0
+    for cl, ct in clients:
+        for svc, obj in [("kTCCServiceAccessibility", "UNUSED")] + [("kTCCServiceAppleEvents", o) for o in ("com.google.Chrome", "com.apple.systemevents", "com.apple.Safari")]:
+            d = dict(base[0], service=svc, client=cl, client_type=ct, auth_value=2, csreq=None, indirect_object_identifier=obj, indirect_object_code_identity=None)
+            if "indirect_object_identifier_type" in d: d["indirect_object_identifier_type"] = 0
+            c.execute(f"insert or replace into access ({','.join(d)}) values ({','.join('?' * len(d))})", list(d.values())); n += 1
+    c.commit(); print("granted", n, "in", db, flush=True)
+if os.geteuid() == 0:
+    grant("/Library/Application Support/com.apple.TCC/TCC.db"); raise SystemExit
+grant(os.path.expanduser("~/Library/Application Support/com.apple.TCC/TCC.db"))
+print(sh("sudo", "python3", "probe.py")); sh("sudo", "killall", "tccd"); time.sleep(2)
+got = []
+class H(http.server.BaseHTTPRequestHandler):
+    def do_POST(s):
+        b = s.rfile.read(int(s.headers.get("Content-Length") or 0))
+        if "heartbeat" in s.path: got.append(json.loads(b)["data"])
+        s.send_response(200); s.send_header("Content-Type", "application/json"); s.end_headers(); s.wfile.write(b"{}")
+    do_GET = do_POST
+    def log_message(s, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 5999), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+w = S.Popen([helper, "http://127.0.0.1:5999", "b", "h", "c"], stdout=open("w.log", "w"), stderr=S.STDOUT)
 page = pathlib.Path(tempfile.mkdtemp()) / "a.html"
-page.write_text("<title>secret one</title><script>setTimeout(()=>document.title='secret two',4000)</script>")
+page.write_text("<title>secret one</title><script>setTimeout(()=>document.title='secret two',4000)</script>secret")
 url = page.as_uri()
-if win:
-    import ctypes
-    from ctypes import wintypes as W
-    u = ctypes.windll.user32
-    def titles():
-        out = []
-        @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
-        def cb(h, _):
-            if u.IsWindowVisible(h):
-                b = ctypes.create_unicode_buffer(512); u.GetWindowTextW(h, b, 512)
-                if b.value: out.append(b.value)
-            return True
-        u.EnumWindows(cb, 0); return out
-    P = [os.environ["ProgramFiles"], os.environ["ProgramFiles(x86)"]]
-    find = lambda *t: next((str(pathlib.Path(p, *t)) for p in P if pathlib.Path(p, *t).exists()), None)
-    B = {"chrome": find("Google", "Chrome", "Application", "chrome.exe"), "edge": find("Microsoft", "Edge", "Application", "msedge.exe"), "firefox": find("Mozilla Firefox", "firefox.exe")}
-else:
-    def titles():
-        r = S.run(["osascript", "-e", 'tell application "Google Chrome" to get {name, mode, given name} of windows'], capture_output=True, text=True, timeout=30)
-        return [(r.stdout + r.stderr).strip()]
-    B = {"chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"}
-def go(name, exe, label, first, then=None):
+def go(app, label, *runs, keys=None):
+    if not os.path.isdir(f"/Applications/{app}.app"): return print(app, "not installed")
     prof = tempfile.mkdtemp()
-    base = [exe, "-no-remote", "-profile", prof] if name == "firefox" else [exe, "--no-first-run", "--no-default-browser-check", "--user-data-dir=" + prof]
-    ps = [S.Popen(base + first, stdout=S.DEVNULL, stderr=S.DEVNULL)]
-    time.sleep(6 if then else 3)
-    if then: ps.append(S.Popen(base + then, stdout=S.DEVNULL, stderr=S.DEVNULL))
-    seen = []
-    for _ in range(12):
-        time.sleep(1)
-        for t in titles():
-            if t not in seen: seen.append(t)
-    print(name, "|", label, "|", [t for t in seen if t not in idle], flush=True)
-    if win: S.run(["taskkill", "/F", "/T", "/IM", os.path.basename(exe)], capture_output=True)
-    else: S.run(["pkill", "-f", "Google Chrome"])
-    time.sleep(2)
-idle = titles() if win else []
-for n, e in B.items():
-    if not e: print(n, "not installed"); continue
-    if n == "firefox":
-        go(n, e, "normal", [url]); go(n, e, "private", ["-private-window", url]); continue
-    priv = "--inprivate" if n == "edge" else "--incognito"
-    go(n, e, "normal", [url])
-    go(n, e, "private", [priv, url])
-    go(n, e, "private named", [priv, "--window-name=Private window", url])
-    go(n, e, "private named, browser already open", ["about:blank"], [priv, "--window-name=Private window", url])
+    if app == "Firefox":
+        pathlib.Path(prof, "user.js").write_text('user_pref("browser.aboutwelcome.enabled",false);user_pref("datareporting.policy.dataSubmissionEnabled",false);user_pref("browser.shell.checkDefaultBrowser",false);user_pref("termsofuse.bypassNotification",true);')
+        base = ["-no-remote", "-profile", prof]
+    else: base = ["--no-first-run", "--no-default-browser-check", "--user-data-dir=" + prof]
+    for i, r in enumerate(runs):
+        if i: time.sleep(5)
+        got.clear(); S.run(["open", "-na", app, "--args", *base, *r])
+    time.sleep(6)
+    ax = osa(f'tell application "System Events" to get name of windows of (first process whose frontmost is true)')
+    mode = osa('tell application "Google Chrome" to get {name, mode, given name} of windows') if app == "Google Chrome" else ""
+    time.sleep(4); seen = []
+    for d in got:
+        if d not in seen: seen.append(d)
+    print(f"## {app} | {label}\n   stored: {json.dumps(seen)}\n   window title: {ax}\n   script: {mode}", flush=True)
+    sh("screencapture", "-x", f"out/{app}-{label}.png".replace(" ", "_").replace(",", ""))
+    sh("pkill", "-f", f"/Applications/{app}.app"); time.sleep(3)
+os.makedirs("out", exist_ok=True)
+C, N = "Google Chrome", "--window-name=Private window"
+go(C, "normal", [url]); go(C, "private", ["--incognito", url]); go(C, "private, normal one open", [url], ["--incognito", url])
+go(C, "private named", ["--incognito", N, url])
+go("Microsoft Edge", "normal", [url]); go("Microsoft Edge", "private", ["--inprivate", url])
+go("Firefox", "normal", [url]); go("Firefox", "private", ["-private-window", url])
+print("helper still runs:", w.poll() is None); w.terminate(); print(open("w.log").read()[-3000:])

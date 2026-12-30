@@ -2,11 +2,18 @@ name: probe
 on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
-  titles:
-    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
+  mac:
+    strategy: { fail-fast: false, matrix: { os: [macos-14, macos-latest] } }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 8
+    timeout-minutes: 12
+    env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: python3 probe.py || python probe.py
-        shell: bash
+        with: { persist-credentials: false }
+      - run: |
+          gh release download v0.14.6 -R ActivityWatch/activitywatch -p activitywatch-v0.14.6-macos-arm64.zip
+          mkdir app && ditto -xk activitywatch-v0.14.6-macos-arm64.zip app
+          python3 probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.os }}", path: out }

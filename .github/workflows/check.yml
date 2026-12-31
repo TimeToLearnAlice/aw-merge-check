@@ -4,7 +4,7 @@ permissions: {}
 jobs:
   mac:
     runs-on: macos-latest
-    strategy: {fail-fast: false, matrix: {v: [v0.14.6, master, fix/slow-app-start]}}
+    strategy: {fail-fast: false, matrix: {v: [master, fix/slow-app-start]}}
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4

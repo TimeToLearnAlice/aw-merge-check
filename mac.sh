@@ -13,11 +13,11 @@ M=$(find "$A" -type f -name aw-watcher-window -perm +111 | head -1); echo "$S | 
 case $V in v*) ;; *) M=~/v/bin/aw-watcher-window;; esac
 "$S" > server.log 2>&1 & 
 for i in $(seq 30); do curl -sf localhost:5600/api/0/info && break; sleep 1; done
-open -a TextEdit; ./truth > truth.tsv & sleep 1
+open -a TextEdit; ./truth > truth.tsv 2> /dev/null & sleep 1
 "$M" > w.log 2>&1 & sleep 6
 now() { python3 -c 'import time;print(time.time())'; }
-one() { a=$(now); if [ "$1" = BareGame ]; then ./BareGame & elif [ -d "$1.app" ]; then open "$1.app"; else open -a "$1"; fi; sleep 7; printf '%s\t%s\t%s\n' "$1" $a $(now) >> steps.tsv; pkill -x "$1"; sleep 1.3; }
-for x in Calculator Messages Notes Safari "Google Chrome" Firefox SlowStart LateWindow LateRegular BareGame Splash; do one "$x"; done
-open -a TextEdit; sleep 11
-screencapture -x s.png; set +x
+one() { a=$(now); if [ "$1" = BareGame ]; then ./BareGame > /dev/null 2>&1 & elif [ -d "$1.app" ]; then open "$1.app" & else open -a "$1" & fi; sleep 7; printf '%s\t%s\t%s\n' "$1" $a $(now) >> steps.tsv; pkill -9 -x "$1"; sleep 1.3; }
+for x in Calculator Messages Notes Firefox "System Settings" SlowStart LateWindow LateRegular BareGame Splash; do one "$x"; done
+open -a TextEdit; sleep 11; set +x
 echo "== watcher log"; tail -40 w.log; ls ~/Library/Logs/activitywatch/* ; python3 judge.py $V
+pkill truth; pkill -f aw-server; pkill -f aw-watcher; true

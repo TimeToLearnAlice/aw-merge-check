@@ -4,14 +4,21 @@ permissions: {}
 jobs:
   app:
     runs-on: ${{ matrix.os }}
-    strategy: {fail-fast: false, matrix: {os: [macos-latest], server: [released, master]}}
-    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {os: [macos-latest, macos-15], version: ['0.41.3', '0.41.2']}}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash released.sh ${{ matrix.version }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'out-${{ matrix.os }}-${{ matrix.version }}', path: out}
+  signin:
+    runs-on: macos-15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: bash packaged.sh ${{ matrix.server }}
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: {name: 'out-${{ matrix.os }}-${{ matrix.server }}', path: out}
+      - run: bash signin.sh

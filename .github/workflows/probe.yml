@@ -1,0 +1,45 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  leak:
+    strategy: { fail-fast: false, matrix: { os: [macos-15-intel, macos-latest, ubuntu-24.04] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: rustc -O leak.rs && ./leak
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-latest]
+        rev: [203f271, fix/test-port-taken]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: TimeToLearnAlice/aw-server-rust, ref: fix/test-port-taken, fetch-depth: 0, persist-credentials: false }
+      - run: git checkout -q "$REV"
+        env: { REV: "${{ matrix.rev }}" }
+      - run: mkdir -p aw-webui/dist && cargo test -p aw-server --test database_cannot_open --test process_restart
+      - name: repeat
+        shell: bash
+        run: |
+          db=$(cargo test -p aw-server --test database_cannot_open --no-run 2>&1 | sed -n 's/.*(\(.*\)).*/\1/p' | tail -1)
+          rs=$(cargo test -p aw-server --test process_restart --no-run 2>&1 | sed -n 's/.*(\(.*\)).*/\1/p' | tail -1)
+          cd aw-server
+          count() { # name, seconds, command
+            name=$1; end=$((SECONDS + $2)); shift 2; n=0; bad=0; port=0
+            while [ $SECONDS -lt $end ]; do
+              n=$((n+1))
+              if ! "$@" > /tmp/out 2>&1; then
+                bad=$((bad+1)); grep -q "already in use" /tmp/out && port=$((port+1))
+                [ $bad -le 2 ] && cat /tmp/out
+              fi
+            done
+            echo "RESULT $name: $n runs, $bad failed, $port of them because of the port"
+          }
+          count database_cannot_open 600 "../$db"
+          count process_restart 400 "../$rs" --skip expired

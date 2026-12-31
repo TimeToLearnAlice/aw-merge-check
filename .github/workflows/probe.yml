@@ -31,15 +31,18 @@ jobs:
           rs=$(cargo test -p aw-server --test process_restart --no-run 2>&1 | sed -n 's/.*(\(.*\)).*/\1/p' | tail -1)
           cd aw-server
           count() { # name, seconds, command
-            name=$1; end=$((SECONDS + $2)); shift 2; n=0; bad=0; port=0
+            name=$1; out=$(mktemp); end=$((SECONDS + $2)); shift 2; n=0; bad=0; port=0
             while [ $SECONDS -lt $end ]; do
               n=$((n+1))
-              if ! "$@" > /tmp/out 2>&1; then
-                bad=$((bad+1)); grep -q "already in use" /tmp/out && port=$((port+1))
-                [ $bad -le 2 ] && cat /tmp/out
+              if ! "$@" > "$out" 2>&1; then
+                bad=$((bad+1)); grep -q "already in use" "$out" && port=$((port+1))
+                [ $bad -le 2 ] && cat "$out"
               fi
             done
             echo "RESULT $name: $n runs, $bad failed, $port of them because of the port"
           }
-          count database_cannot_open 600 "../$db"
-          count process_restart 400 "../$rs" --skip expired
+          # Side by side: more tries per minute, and other programs taking ports as in a full test run.
+          for i in 1 2 3; do count "database_cannot_open/$i" 75 "../$db" > "/tmp/db$i.log" & done
+          for i in 1 2; do count "process_restart/$i" 75 "../$rs" --skip expired > "/tmp/rs$i.log" & done
+          wait
+          cat /tmp/db?.log /tmp/rs?.log

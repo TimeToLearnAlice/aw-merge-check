@@ -14,7 +14,7 @@ fn main() {
         }
         n
     })).collect();
-    let end = Instant::now() + Duration::from_secs(120);
+    let end = Instant::now() + Duration::from_secs(45);
     let (mut tries, mut taken) = (0u32, 0u32);
     while Instant::now() < end {
         let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();

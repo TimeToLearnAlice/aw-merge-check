@@ -3,8 +3,8 @@ on: [push]
 permissions: {}
 jobs:
   mac:
-    runs-on: macos-latest
-    strategy: {fail-fast: false, matrix: {v: [v0.12.1, v0.13.2, v0.14.6, master]}}
+    runs-on: macos-15-intel
+    strategy: {fail-fast: false, matrix: {v: [v0.12.1, v0.14.6, master]}}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

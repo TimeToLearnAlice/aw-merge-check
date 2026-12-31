@@ -3,7 +3,7 @@ set -x; H=$PWD; V=$1; mkdir -p ~/w; cd ~/w; cp $H/*.swift $H/judge.py .
  for m in SlowStart LateWindow LateRegular Splash; do mkdir -p $m.app/Contents/MacOS; cp odd $m.app/Contents/MacOS/$m
  printf '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>%s</string><key>CFBundleName</key><string>%s</string><key>CFBundleIdentifier</key><string>test.%s</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>' $m $m $m > $m.app/Contents/Info.plist; codesign -fs - $m.app; done; cp odd BareGame) > apps.log 2>&1 &
 R=$V; case $V in v*) ;; *) R=v0.14.6;; esac
-F=activitywatch-$R-macos-arm64.dmg; case $R in v0.12*|v0.13*) F=activitywatch-$R-macos-x86_64.dmg;; esac
+F=activitywatch-$R-macos-$(uname -m).dmg; case $R in v0.12*|v0.13*) F=activitywatch-$R-macos-x86_64.dmg;; esac
 curl -sfL -o aw.dmg https://github.com/ActivityWatch/activitywatch/releases/download/$R/$F &
 case $V in v*) ;; *) (git clone -q https://github.com/${REPO:-ActivityWatch}/aw-watcher-window src && cd src && git checkout -q $V && make build-swift && python3 -m venv ~/v && ~/v/bin/pip -q install . && cp aw_watcher_window/aw-watcher-window-macos $(cd / && ~/v/bin/python -c 'import aw_watcher_window,os;print(os.path.dirname(aw_watcher_window.__file__))')/) > build.log 2>&1 & esac
 wait; tail -5 apps.log build.log; sw_vers

@@ -1,0 +1,29 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  takeover:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [without, with]
+        include:
+          - { n: without, sha: 61bcf7b }
+          - { n: with, sha: 6070c16 }
+    name: ${{ matrix.n }}
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: TimeToLearnAlice/aw-qt, ref: fix/one-login-entry-owner, path: src, fetch-depth: 0 }
+      - run: git -C src checkout -q ${{ matrix.sha }}
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.9" }
+      - run: pip install -q "aw-core>=0.5.18,<0.7" click setuptools PyQt6==6.5.3 PyQt6-Qt6==6.5.3 "pytest>=8.3.5,<9"
+      - run: python takeover.py
+        env: { PYTHONPATH: src }
+      - run: python -m pytest tests/test_autostart.py tests/test_autostart_menu.py -q
+        if: always()
+        working-directory: src
+        env: { QT_QPA_PLATFORM: offscreen, PYTHONPATH: "." }

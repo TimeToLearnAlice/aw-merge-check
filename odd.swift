@@ -8,7 +8,7 @@ final class D: NSObject, NSApplicationDelegate {
     if w != nil { w.close() }
     w = NSWindow(contentRect: NSRect(x: 200, y: 200, width: 500, height: 300), styleMask: [.titled, .closable], backing: .buffered, defer: false)
     w.isReleasedWhenClosed = false
-    w.title = t; w.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+    w.title = t; w.makeKeyAndOrderFront(nil); if mode != "Hang" { NSApp.activate(ignoringOtherApps: true) }
   }
   func applicationWillFinishLaunching(_ n: Notification) { if mode == "SlowStart" { Thread.sleep(forTimeInterval: 4) } }
   // Busy at the moment it comes to the front, every time.
@@ -24,6 +24,10 @@ final class D: NSObject, NSApplicationDelegate {
     case "Loading", "LoadLong":
       show(mode + " main")
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { Thread.sleep(forTimeInterval: mode == "Loading" ? 4 : 9) }
+    // Runs in the background, then freezes for 5 s; somebody switches to it meanwhile.
+    case "Hang":
+      show(mode + " main")
+      DispatchQueue.main.asyncAfter(deadline: .now() + 2) { Thread.sleep(forTimeInterval: 5) }
     default: show(mode + " main")
     }
   }

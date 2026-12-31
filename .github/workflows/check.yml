@@ -4,9 +4,9 @@ permissions: {}
 jobs:
   mac:
     runs-on: macos-latest
-    strategy: {fail-fast: false, matrix: {v: [master, fix/slow-app-start]}}
+    strategy: {fail-fast: false, matrix: {include: [{v: v0.14.6}, {v: master}, {v: master, t: '1.0'}, {v: master, t: '0.5'}]}}
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - run: bash mac.sh ${{ matrix.v }}
+      - run: bash mac.sh ${{ matrix.v }} ${{ matrix.t }}

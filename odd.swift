@@ -10,7 +10,7 @@ final class D: NSObject, NSApplicationDelegate {
     w.isReleasedWhenClosed = false
     w.title = t; w.makeKeyAndOrderFront(nil); if mode != "Hang" { NSApp.activate(ignoringOtherApps: true) }
   }
-  func applicationWillFinishLaunching(_ n: Notification) { if mode == "SlowStart" { Thread.sleep(forTimeInterval: 4) } }
+  func applicationWillFinishLaunching(_ n: Notification) { if mode == "SlowStart" { Thread.sleep(forTimeInterval: 4) }; if mode == "StartLong" { Thread.sleep(forTimeInterval: 12) } }
   // Busy at the moment it comes to the front, every time.
   func applicationDidBecomeActive(_ n: Notification) {
     if !woke && mode.hasPrefix("Busy") { woke = true; Thread.sleep(forTimeInterval: mode == "BusyLong" ? 9 : 4) }
@@ -23,7 +23,7 @@ final class D: NSObject, NSApplicationDelegate {
     // Shows its window and is then busy, as a game or a big program is while it loads.
     case "Loading", "LoadLong":
       show(mode + " main")
-      DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { Thread.sleep(forTimeInterval: mode == "Loading" ? 4 : 9) }
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { Thread.sleep(forTimeInterval: mode == "Loading" ? 4 : 12) }
     // Runs in the background, then freezes for 5 s; somebody switches to it meanwhile.
     case "Hang":
       show(mode + " main")

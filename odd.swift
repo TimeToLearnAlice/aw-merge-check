@@ -15,6 +15,10 @@ final class D: NSObject, NSApplicationDelegate {
     case "LateWindow": DispatchQueue.main.asyncAfter(deadline: .now() + 4) { self.show("LateWindow main") }
     case "LateRegular": DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { NSApp.setActivationPolicy(.regular); self.show("LateRegular main") }
     case "Splash": show("Splash loading"); DispatchQueue.main.asyncAfter(deadline: .now() + 4) { self.show("Splash main") }
+    // Shows its window and is then busy, as a game or a big program is while it loads.
+    case "Loading", "LoadLong":
+      show(mode + " main")
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { Thread.sleep(forTimeInterval: mode == "Loading" ? 4 : 9) }
     default: show(mode + " main")
     }
   }

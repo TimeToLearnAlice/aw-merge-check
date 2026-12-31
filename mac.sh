@@ -1,11 +1,11 @@
 set -x; H=$PWD; V=$1; mkdir -p ~/w; cd ~/w; cp $H/*.swift $H/judge.py .
 (swiftc truth.swift -o truth; swiftc odd.swift -o odd
- for m in SlowStart LateWindow LateRegular Splash; do mkdir -p $m.app/Contents/MacOS; cp odd $m.app/Contents/MacOS/$m
+ for m in SlowStart LateWindow LateRegular Splash Loading LoadLong; do mkdir -p $m.app/Contents/MacOS; cp odd $m.app/Contents/MacOS/$m
  printf '<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>%s</string><key>CFBundleName</key><string>%s</string><key>CFBundleIdentifier</key><string>test.%s</string><key>CFBundlePackageType</key><string>APPL</string></dict></plist>' $m $m $m > $m.app/Contents/Info.plist; codesign -fs - $m.app; done; cp odd BareGame) > apps.log 2>&1 &
 R=$V; case $V in v*) ;; *) R=v0.14.6;; esac
 F=activitywatch-$R-macos-$(uname -m).dmg; case $R in v0.12*|v0.13*) F=activitywatch-$R-macos-x86_64.dmg;; esac
 curl -sfL -o aw.dmg https://github.com/ActivityWatch/activitywatch/releases/download/$R/$F &
-case $V in v*) ;; *) (git clone -q https://github.com/${REPO:-ActivityWatch}/aw-watcher-window src && cd src && git checkout -q $V && make build-swift && python3 -m venv ~/v && ~/v/bin/pip -q install . && cp aw_watcher_window/aw-watcher-window-macos $(cd / && ~/v/bin/python -c 'import aw_watcher_window,os;print(os.path.dirname(aw_watcher_window.__file__))')/) > build.log 2>&1 & esac
+case $V in v*) ;; *) (git clone -q https://github.com/${REPO:-ActivityWatch}/aw-watcher-window src && cd src && { git checkout -q $V || { git fetch -q https://github.com/TimeToLearnAlice/aw-watcher-window $V && git checkout -q FETCH_HEAD; }; } && make build-swift && python3 -m venv ~/v && ~/v/bin/pip -q install . && cp aw_watcher_window/aw-watcher-window-macos $(cd / && ~/v/bin/python -c 'import aw_watcher_window,os;print(os.path.dirname(aw_watcher_window.__file__))')/) > build.log 2>&1 & esac
 wait; tail -5 apps.log build.log; sw_vers
 yes | hdiutil attach -nobrowse -quiet aw.dmg; A=$(ls -d /Volumes/*/ActivityWatch.app | head -1)
 S=$(find "$A" -type f -name aw-server-rust -perm +111 | head -1); [ -n "$S" ] || S=$(find "$A" -type f -name aw-server -perm +111 | head -1)
@@ -16,8 +16,8 @@ for i in $(seq 30); do curl -sf localhost:5600/api/0/info && break; sleep 1; don
 open -a TextEdit; ./truth > truth.tsv 2> /dev/null & sleep 1
 "$M" > w.log 2>&1 & sleep 6
 now() { python3 -c 'import time;print(time.time())'; }
-one() { a=$(now); if [ "$1" = BareGame ]; then ./BareGame > /dev/null 2>&1 & elif [ -d "$1.app" ]; then open "$1.app" & else open -a "$1" & fi; sleep 7; printf '%s\t%s\t%s\n' "$1" $a $(now) >> steps.tsv; pkill -9 -x "$1"; sleep 1.3; }
-for x in Calculator Messages Notes Firefox "System Settings" SlowStart LateWindow LateRegular BareGame Splash; do one "$x"; done
+one() { a=$(now); if [ "$1" = BareGame ]; then ./BareGame > /dev/null 2>&1 & elif [ -d "$1.app" ]; then open "$1.app" & else open -a "$1" & fi; case $1 in LoadLong) sleep 12;; *) sleep 7;; esac; printf '%s\t%s\t%s\n' "$1" $a $(now) >> steps.tsv; pkill -9 -x "$1"; sleep 1.3; }
+for x in Loading SlowStart LoadLong Loading SlowStart Calculator Loading LoadLong; do one "$x"; done
 open -a TextEdit; sleep 11; set +x
 echo "== watcher log"; tail -40 w.log; ls ~/Library/Logs/activitywatch/* ; python3 judge.py $V
 pkill truth; pkill -f aw-server; pkill -f aw-watcher; true

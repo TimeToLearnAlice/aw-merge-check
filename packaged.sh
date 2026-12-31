@@ -1,5 +1,5 @@
 # Titles with accents, special spaces and invisible characters against exclude_titles and privacy rules, on a real Mac:
-# the released v0.14.6 as control, then aw-watcher-window and aw-server-rust at the commits below.
+# only the server at the commit below, with the watcher of v0.14.6 (the rest was in the run before).
 WW=194b9ee1b9e66c145d7dea66ac0131175f7709bc
 RS=964ab2407975cb6e277335cf231993af28d84042
 mkdir -p ~/w; cd ~/w
@@ -11,10 +11,8 @@ for n in ["給与データ.txt","Gehälter.txt","105\u{a0}x\u{a0}148 mm.txt","Ge
 S
 swiftc w.swift -o w && ./w ~/w &
 curl -sL -o aw.dmg https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.dmg &
-(set -e; git clone -q https://github.com/ActivityWatch/aw-watcher-window src; cd src; git checkout -q $WW; make test-swift; make build-swift; python3 -m venv ~/v; ~/v/bin/pip -q install .
- cp aw_watcher_window/aw-watcher-window-macos "$(cd /; ~/v/bin/python -c 'import aw_watcher_window,os;print(os.path.dirname(aw_watcher_window.__file__))')/"; echo WATCHER BUILT) > build.log 2>&1 &
 (set -e; git clone -q https://github.com/ActivityWatch/aw-server-rust rs; cd rs; git checkout -q $RS; cargo build -q --bin aw-server; echo SERVER BUILT) > cargo.log 2>&1 &
-wait; tail -8 build.log; tail -5 cargo.log
+wait; tail -5 cargo.log
 hdiutil attach -nobrowse -quiet aw.dmg; A=$(ls -d /Volumes/*/ActivityWatch.app | head -1)
 R=$(find "$A" -type f -name 'aw-server-rust' -perm +111 | head -1)
 M=$(find "$A" -type f -name 'aw-watcher-window' -perm +111 | head -1); echo "$R | $M"
@@ -23,7 +21,7 @@ C="$HOME/Library/Application Support/activitywatch/aw-watcher-window"; mkdir -p 
 python3 -c 'import os,unicodedata as U
 for f in sorted(os.listdir(".")):
     if f.endswith(".txt"): print("FILE",ascii(f),"NFC" if U.is_normalized("NFC",f) else "NFD")'
-server() { pkill -f aw-server; sleep 2; "$1" > server.log 2>&1 & sleep 6; curl -s localhost:5600/api/0/info; echo; }
+server() { pkill -f aw-server; sleep 2; "$@" > server.log 2>&1 & sleep 6; curl -s localhost:5600/api/0/info; echo; }
 rules() { echo "server rules: $(curl -s -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d "$1" localhost:5600/api/0/settings/privacy_filters)"; }
 conf() { cat > "$C/aw-watcher-window.toml"; }
 one() { # NAME COMMAND...
@@ -46,31 +44,9 @@ kept=[w for w in("Müller offen","plain") if any(w in flat(t) for t in seen)]
 print("SUMMARY",n,"events",len(seen),"LEAKED",len(leak),"of 4",ascii(leak),"unrelated recorded",len(kept),"of 2")
 P
 }
-server "$R"
-X='[aw-watcher-window]
-exclude_titles = ["データ", "gehälter", "105 x 148", "geheimnis"]'
-conf <<<"$X"
-one released "$M"
-one master-swift $W
-one master-jxa $W --strategy jxa
-conf <<'T'
-[aw-watcher-window]
-[[aw-watcher-window.privacy_filter]]
-pattern = "データ"
-action = "drop"
-[[aw-watcher-window.privacy_filter]]
-pattern = "Gehälter|Geheimnis"
-[[aw-watcher-window.privacy_filter]]
-pattern = "105 x 148"
-action = "rewrite"
-replacement = "Size"
-T
-one master-jxa-filter $W --strategy jxa
 conf <<<'[aw-watcher-window]'
 Q='[{"enabled":true,"field":"title","pattern":"データ","action":"drop"},{"enabled":true,"field":"title","pattern":"Gehälter|Geheimnis","action":"redact","replacement":"REDACTED"},{"enabled":true,"field":"title","pattern":"105 x 148","action":"redact","replacement":"Size"}]'
-rules "$Q"
-one server-released "$M"
-server "$N"
+server "$N" --port 5600  # a debug build listens on 5666 otherwise
 rules "$Q"
 one server-master "$M"
 mkdir -p "$GITHUB_WORKSPACE/out"; screencapture -x "$GITHUB_WORKSPACE/out/s.png"; cp *.log "$GITHUB_WORKSPACE/out/"

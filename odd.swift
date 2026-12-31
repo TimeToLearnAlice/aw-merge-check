@@ -3,6 +3,7 @@ import AppKit
 let mode = ProcessInfo.processInfo.processName
 final class D: NSObject, NSApplicationDelegate {
   var w: NSWindow!
+  var woke = false
   func show(_ t: String) {
     if w != nil { w.close() }
     w = NSWindow(contentRect: NSRect(x: 200, y: 200, width: 500, height: 300), styleMask: [.titled, .closable], backing: .buffered, defer: false)
@@ -10,6 +11,10 @@ final class D: NSObject, NSApplicationDelegate {
     w.title = t; w.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
   }
   func applicationWillFinishLaunching(_ n: Notification) { if mode == "SlowStart" { Thread.sleep(forTimeInterval: 4) } }
+  // Busy at the moment it comes to the front, every time.
+  func applicationDidBecomeActive(_ n: Notification) {
+    if !woke && mode.hasPrefix("Busy") { woke = true; Thread.sleep(forTimeInterval: mode == "BusyLong" ? 9 : 4) }
+  }
   func applicationDidFinishLaunching(_ n: Notification) {
     switch mode {
     case "LateWindow": DispatchQueue.main.asyncAfter(deadline: .now() + 4) { self.show("LateWindow main") }

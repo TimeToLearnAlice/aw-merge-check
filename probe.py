@@ -5,7 +5,7 @@ log = open("out/log.txt", "w")
 def say(*a): print(*a, flush=True); print(*a, file=log, flush=True)
 def adb(*a, t=60):
     try:
-        r = subprocess.run(["adb", *a], capture_output=True, text=True, timeout=t); return (r.stdout + r.stderr).strip()
+        r = subprocess.run(["adb", *a], capture_output=True, text=True, errors="replace", timeout=t); return (r.stdout + r.stderr).strip()
     except subprocess.TimeoutExpired: return "TIMEOUT"
 def sh(c, t=60): return adb("shell", c, t=t)
 def now(): return int(sh("date +%s%3N")) / 1000
@@ -72,7 +72,7 @@ for i in range(12):
     elif not tap("^(continue|finish|next)$"): break
 time.sleep(15); see("1-denied"); crash()
 if not sh("pidof " + P): launch(); time.sleep(12); see("1b-again"); crash()
-say("  log:", [l[-200:] for l in sh("logcat -d").splitlines() if re.search("Cannot open a socket|Socket probe|WebView received error", l)][:4])
+say("  log:", [l[-200:] for l in sh("logcat -d -s RustInterface WebUI").splitlines() if re.search("Cannot open a socket|Socket probe|WebView received error", l)][:4])
 say("## used for 25 s while denied, then back"); T = now(); sh("am start -a android.settings.SETTINGS"); time.sleep(25); launch(); time.sleep(8); see("2-back")
 if V == "fix":
     say("## the button"); tap("^open app settings$", wait=4); see("3-settings"); perm("allow"); sh("input keyevent KEYCODE_BACK"); t = time.time()

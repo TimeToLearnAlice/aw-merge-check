@@ -152,5 +152,9 @@ def auth():
     T = now(); go("after-restart"); time.sleep(12); sh("input keyevent KEYCODE_HOME"); time.sleep(5)
     for e in events("aw-watcher-android-web", T): say("   web after the restart", e[0], "-", e[1], e[2].get("url"))
 
-for f in (dialog, setup, browser, private, media, auth): part(f)
+W = os.environ["PARTS"].split()
+if "dialog" in W: part(dialog)
+part(setup)
+for f in (browser, private, media, auth):
+    if f.__name__ in W: part(f)
 say("crashes:", adb("logcat", "-d", "-b", "crash")[:3000] or "none"); open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

@@ -1,50 +1,54 @@
 name: probe
-on: { push: { branches: ["probe/**"] } }
+on: { push: { branches: ["probe/android-b4"] } }
 permissions: { contents: read }
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { include: [ { n: master, ref: 6d6507ef9165ea95c86c857472a6d6439fe62ea2, repo: ActivityWatch/aw-android }, { n: all, ref: try/b4, repo: TimeToLearnAlice/aw-android } ] } }
+    name: build-${{ matrix.n }}
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/aw-android, ref: fix/keep-counting-after-recents, submodules: recursive, fetch-depth: 6 }
+        with: { repository: "${{ matrix.repo }}", ref: "${{ matrix.ref }}", submodules: recursive }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: gradle }
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
       - run: |
           gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O /tmp/b.apk
           mkdir -p /tmp/l dist; unzip -q /tmp/b.apk 'lib/*' -d /tmp/l; mkdir -p mobile/src/main/jniLibs; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
-          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/fix.apk
-          P=mobile/src/main/java/net/activitywatch/android; git checkout -q ffd97ef -- $P
-          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/master.apk
-          git checkout -q HEAD -- $P; ls -l dist
+          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/${{ matrix.n }}.apk; ls -l dist
       - uses: actions/upload-artifact@v4
-        with: { name: apks, path: dist/*.apk }
-      - run: ./gradlew testStandardDebugUnitTest --tests '*.parser.*' --tests '*Session*' 2>&1 | tail -15
+        with: { name: "apk-${{ matrix.n }}", path: dist/*.apk }
+      - if: matrix.n == 'all'
+        run: |
+          ./gradlew testStandardDebugUnitTest > /tmp/t.txt 2>&1 || true; tail -40 /tmp/t.txt
+          python3 - <<'X'
+          import glob,re
+          t=f=0
+          for p in glob.glob('mobile/build/test-results/testStandardDebugUnitTest/*.xml'):
+              m=re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"',open(p).read()); t+=int(m[1]); f+=int(m[2])+int(m[3])
+          print('UNIT TESTS',t,'failed',f)
+          X
   p:
     needs: build
+    if: always()
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: a34-gest, api: 34, gest: "1", live: "" }
-          - { name: a34-btn, api: 34, gest: "0", live: "" }
-          - { name: a34-live-fix, api: 34, gest: "1", live: "fix" }
+          - { name: a34-master, api: 34, v: master }
+          - { name: a34-all, api: 34, v: all }
+          - { name: a30-all, api: 30, v: all }
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    timeout-minutes: 16
-    env: { GEST: "${{ matrix.gest }}", LIVE: "${{ matrix.live }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
+    timeout-minutes: 18
+    env: { V: "${{ matrix.v }}", PYTHONUNBUFFERED: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: apks, path: apk }
-      - run: |
-          sudo chmod 0666 /dev/kvm
-          mkdir -p out
-          for v in v0.12.1 v0.14.3; do gh release download $v -R ActivityWatch/aw-android -p aw-android.apk -O apk/$v.apk & done
-          gh release download v1.101.68 -R brave/brave-browser -p BraveMonox64.apk -O apk/brave.apk &
-          wait; ls -l apk
+        with: { name: "apk-${{ matrix.v }}", path: apk }
+      - run: sudo chmod 0666 /dev/kvm; mkdir -p out
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -52,8 +56,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
-          disable-animations: false
-          script: timeout 620 python3 probe.py
+          script: timeout 780 python3 probe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.name }}", path: "out/*" }

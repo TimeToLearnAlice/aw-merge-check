@@ -17,7 +17,7 @@ jobs:
     env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh run download $( [ $V = fix ] && echo 53214786944 || echo 53213933230 ) -R TimeToLearnAlice/aw-merge-check -n apk -D apk; mv apk/fix.apk apk/$V.apk 2>/dev/null; cp apk/$V.apk apk/new.apk; ls -l apk
+      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh run download $( [ $V = fix ] && echo 53214786944 || echo 53213933230 ) -R TimeToLearnAlice/aw-merge-check -n apk -D apk; [ $V = fix ] || mv apk/fix.apk apk/$V.apk; cp apk/$V.apk apk/new.apk; ls -l apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.on.api }}

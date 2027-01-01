@@ -92,9 +92,21 @@ def st(t):
     say(f"\n## {t} | version {re.findall(r'versionName=(\S+)', sh('dumpsys package ' + P))[:1]} | process {sh('pidof ' + P) or 'GONE'} | port {port()} | service {'running' if 'BackgroundService' in sh('dumpsys activity services ' + P) else 'GONE'} | alarm lines {al} | jobs {jobs} | stopped {re.findall(r'stopped=(true|false)', sh('dumpsys package ' + P))[:1]}")
     say("   alarms:", [l.strip()[:150] for l in sh("dumpsys alarm | grep -i activitywatch").splitlines()][:6])
 def port(): return "open" if ":5600 " in sh("netstat -ltn") or ":15E0 " in sh("cat /proc/net/tcp /proc/net/tcp6") else "closed"
-st("before the update")
-say(adb("install", "-r", "-g", "apk/new.apk", t=180)[-60:]); time.sleep(5); st("5 s after the update, not opened")
-use(); time.sleep(40); use(); st("a minute later, phone used")
-sh("am broadcast -n net.activitywatch.android/.watcher.AlarmReceiver -a net.activitywatch.android.watcher.LOG_DATA"); time.sleep(12); st("after the hourly alarm's broadcast")
-say("  log:", [l[-160:] for l in sh("logcat -d | grep -E 'AlarmReceiver|SessionEventWatcher|BackgroundService'").splitlines()][-12:])
-launch(); time.sleep(12); st("opened"); open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))
+
+st("start"); K[0] = key(); adb("forward", "tcp:15600", "tcp:5600")
+def stored():
+    ev = api("buckets/aw-watcher-android_" + HOST + "/events?limit=-1") if HOST else []
+    return len(ev), max((e["timestamp"][11:19] for e in ev), default="-")
+HOST = ([b.split("aw-watcher-android_")[1] for b in api("buckets/") if b.startswith("aw-watcher-android_")] or [""])[0]
+if not HOST: stored = lambda: (lambda ev: (len(ev), max((e["timestamp"][11:19] for e in ev), default="-")))(api("buckets/aw-watcher-android/events?limit=-1"))
+if MODE == "hour-killed": sh(f"kill -9 $(pidof {P})"); time.sleep(5); st("process killed, as Android does when memory is short")
+t0 = time.time(); last = None
+while time.time() - t0 < 150 * 60:
+    use(8); n = len(re.findall("running sendHeartbeats", sh("logcat -d -s AlarmReceiver"))); cur = (n, sh("pidof " + P) or "GONE")
+    if cur != last: say(f"  {(time.time()-t0)/60:5.1f} min, now {sh('date +%H:%M:%S')}: alarm has run {n} times, process {cur[1]}"); last = cur
+    if n >= 2: break
+    time.sleep(50)
+launch() if not sh("pidof " + P) else None; time.sleep(15)
+try: say("  stored events, newest start:", stored())
+except Exception as e: say("  ", repr(e)[:150])
+say("  log:", [l[-130:] for l in sh("logcat -d | grep -E 'AlarmReceiver|SessionEventWatcher|EventParsing'").splitlines()][-14:]); open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

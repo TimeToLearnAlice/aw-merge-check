@@ -1,5 +1,5 @@
 name: probe
-on: { push: { branches: ["probe/android-update"] } }
+on: { push: { branches: ["probe/android-hour"] } }
 permissions: { contents: read }
 jobs:
   p:
@@ -7,12 +7,12 @@ jobs:
       fail-fast: false
       matrix:
         on:
-          - { api: 34, v: v0.14.3, m: update }
-          - { api: 36, v: v0.14.3, m: update }
-          - { api: 30, v: v0.14.3, m: update }
+          - { api: 34, v: v0.14.3, m: hour }
+          - { api: 34, v: v0.14.3, m: hour-killed }
+          - { api: 36, v: v0.14.3, m: hour }
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 175
     env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
-          script: timeout 1400 python3 probe.py
+          script: timeout 9900 python3 probe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}", path: "out/*" }

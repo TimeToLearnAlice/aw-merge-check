@@ -7,13 +7,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { case: fixed-make381-py39-norust, make: '3.81', python: '3.9', rust: 'no', qt: fix/stop-modules-started-by-cmd }
-          - { case: fixed-make44-py312-norust, make: '4.4', python: '3.12', rust: 'no', qt: fix/stop-modules-started-by-cmd }
-          - { case: master-make44-py311-norust, make: '4.4', python: '3.11', rust: 'no', qt: '' }
+          - { case: fixed-py39, make: '3.81', python: '3.9', rust: 'no', web: 'no', qt: fix/stop-modules-started-by-cmd }
+          - { case: master-py39, make: '3.81', python: '3.9', rust: 'no', web: 'no', qt: '' }
+          - { case: fixed-py312-everything, make: '3.81', python: '3.12', rust: 'yes', web: 'yes', qt: fix/stop-modules-started-by-cmd }
     name: ${{ matrix.case }}
     runs-on: windows-latest
     timeout-minutes: 45
-    env: { CASE: "${{ matrix.case }}", MAKEV: "${{ matrix.make }}", RUST: "${{ matrix.rust }}", QT: "${{ matrix.qt }}" }
+    env: { CASE: "${{ matrix.case }}", MAKEV: "${{ matrix.make }}", RUST: "${{ matrix.rust }}", QT: "${{ matrix.qt }}", WEB: "${{ matrix.web }}", PYTHONUNBUFFERED: "1" }
     steps:
       - uses: actions/checkout@v4
         with: { path: probe }
@@ -23,6 +23,14 @@ jobs:
         with: { node-version: '20' }
       - run: bash probe/build.sh
         shell: bash
+      - if: matrix.case == 'master-py39'
+        shell: pwsh
+        run: |
+          "@@ PATH set by make's installer: " + [bool](([Environment]::GetEnvironmentVariable('Path','Machine') + [Environment]::GetEnvironmentVariable('Path','User')) -match 'GnuWin32')
+          $env:PATH = "C:\Program Files (x86)\GnuWin32\bin;C:\Program Files\Git\cmd;$env:pythonLocation;$env:pythonLocation\Scripts;C:\Windows\system32;C:\Windows"
+          cd activitywatch
+          make build 2>&1 | Select-Object -Last 6 | ForEach-Object { "@@ PowerShell: $_" }
+          exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.case }}", path: "out/*" }

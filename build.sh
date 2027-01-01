@@ -12,8 +12,10 @@ git clone -q --recursive https://github.com/ActivityWatch/activitywatch.git > "$
 python3 -m pip install -q poetry; poetry --version
 python3 -m venv venv; source ./venv/Scripts/activate
 X=; [ "$RUST" = no ] && X='SKIP_SERVER_RUST=true'
+[ "$WEB" = no ] && X="$X SKIP_WEBUI=true"
 make build $X > "$O/build.log" 2>&1; echo "@@ make build: exit $? after $((SECONDS-T)) s"
 tail -25 "$O/build.log"
 ls venv/Scripts | grep -i '^aw-' | sed 's/^/@@ in Scripts: /'
-python "$P/run.py" "$O" 2>&1 | tee "$O/run.log"
+timeout 240 python "$P/run.py" "$O" > "$O/run.log" 2>&1 < /dev/null; echo "@@ run.py: exit $?"; cat "$O/run.log"
+for n in python cmd aw-server aw-qt; do taskkill //F //IM $n.exe > /dev/null 2>&1; done
 exit 0

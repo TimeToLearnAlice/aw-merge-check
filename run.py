@@ -21,7 +21,10 @@ print("@@ info:", get("info")); b = get("buckets/"); print("@@ buckets:", list(b
 try: print("@@ dashboard:", len(urllib.request.urlopen("http://127.0.0.1:5666/", timeout=5).read()), "bytes")
 except Exception as e: print("@@ dashboard:", e)
 print("".join("@@ qt: " + l for l in (out / "qt.log").read_text(errors="replace").splitlines(True)[:45]))
-subprocess.run("taskkill /F /IM aw-qt.exe & taskkill /F /IM python.exe /FI \"PID ne %d\"" % __import__("os").getpid(), shell=True, capture_output=True)
+import os
+me = {os.getpid(), os.getppid()}  # in a venv, python.exe is a small program that starts the real one
+for l in procs():
+    if int(l.split()[0]) not in me: subprocess.run(["taskkill", "/F", "/PID", l.split()[0]], capture_output=True)
 time.sleep(3); show("everything ended")
 # the tray's own start and stop
 code = '''

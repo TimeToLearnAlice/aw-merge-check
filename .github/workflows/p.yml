@@ -1,0 +1,39 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  p:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: a34-gest, api: 34, gest: "1", live: "" }
+          - { name: a34-btn, api: 34, gest: "0", live: "" }
+          - { name: a30-gest, api: 30, gest: "1", live: "" }
+          - { name: a34-live-old, api: 34, gest: "1", live: "v0.12.1" }
+          - { name: a34-live-new, api: 34, gest: "1", live: "v0.14.3" }
+          - { name: a34-live-beta, api: 34, gest: "1", live: "v0.14.4b3" }
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env: { GEST: "${{ matrix.gest }}", LIVE: "${{ matrix.live }}", API: "${{ matrix.api }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo chmod 0666 /dev/kvm
+          mkdir -p apk out
+          for v in v0.12.1 v0.14.3 v0.14.4b3; do gh release download $v -R ActivityWatch/aw-android -p aw-android.apk -O apk/$v.apk & done
+          gh release download v1.101.68 -R brave/brave-browser -p BraveMonox64.apk -O apk/brave.apk &
+          wait; ls -l apk
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
+          disable-animations: false
+          script: timeout 600 python3 probe.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.name }}", path: "out/*" }

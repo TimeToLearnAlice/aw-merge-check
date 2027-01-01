@@ -57,7 +57,7 @@ def port(): return "open" if ":5600 " in sh("netstat -ltn") or ":15E0 " in sh("c
 def crash(): say("  crashes:", [l[-170:] for l in sh("logcat -d -b crash").splitlines() if re.search("Process:|signal|Exception|abort", l)][:6])
 def launch(): sh(f"monkey -p {P} -c android.intent.category.LAUNCHER 1")
 adb("root"); time.sleep(3); adb("wait-for-device"); API = sh("getprop ro.build.version.sdk"); say("api", API, V)
-sh("settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 0; cmd overlay enable com.android.internal.systemui.navbar.threebutton; settings put global heads_up_notifications_enabled 0; pm disable-user --user 0 com.google.android.gms")
+sh("settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 1; cmd overlay enable com.android.internal.systemui.navbar.threebutton; settings put global heads_up_notifications_enabled 0; pm disable-user --user 0 com.google.android.gms")
 adb("push", "perm", "/data/local/tmp/perm"); sh("chmod 755 /data/local/tmp/perm"); MAP = sh("find /sys/fs/bpf -name '*uid_permission_map*'").split(); say("map", MAP); MAP = MAP[0]
 time.sleep(5); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-100:]); time.sleep(20)  # the system writes the map itself after an install
 UID = re.findall(r"(?:appId|userId)=(\d+)", sh(f"dumpsys package {P}"))[0]

@@ -55,8 +55,8 @@ shot("03-end"); time.sleep(5); S.Popen([main]); time.sleep(6); shot("04-main"); 
 from pywinauto import mouse, keyboard
 w = [w for w in mt() if w.rectangle().width() > 600][0]; r = w.rectangle(); X, Y = r.left, r.top; say("window", X, Y)
 at = lambda x, y: mouse.click(coords=(X + x - 41, Y + y - 17))
-at(560, 89); time.sleep(1); keyboard.send_keys("Client A, Design", with_spaces=True); time.sleep(1); shot("05-typed"); keyboard.send_keys("{ENTER}"); time.sleep(1); shot("06-enter")
-at(667, 89); time.sleep(12); shot("07-running"); at(667, 89); time.sleep(4); shot("08-stopped")
+at(667, 89); time.sleep(3); keyboard.send_keys("Client A, Design", with_spaces=True); time.sleep(1); shot("05-typed"); mouse.click(coords=(200, 350)); keyboard.send_keys("first draft", with_spaces=True); mouse.click(coords=(868, 651)); time.sleep(12); shot("06-running")
+at(667, 89); time.sleep(3); shot("07-stopped"); dump("stopped"); time.sleep(3)
 for who in ("published", "fixed"):
     for f in (r"C:\mt\Data\ManicTimeCore.db", r"C:\mt\Data\ManicTimeReports.db"):
         r = S.run([rf"{who}\Scripts\aw-import-manictime.exe", "preview", f], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "COLUMNS": "150"})

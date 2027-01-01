@@ -2,36 +2,29 @@ name: probe
 on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
-  tests:
-    runs-on: windows-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/activitywatch, ref: fix/windows-names-activitywatch }
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.9' }
-      - run: |
-          python -m venv venv
-          .\venv\Scripts\python.exe -m pip install -q pytest pyinstaller
-          .\venv\Scripts\python.exe -m pytest scripts/tests/test_windows_version_info.py -v
-  names:
+  p:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest]
-        app: [classic]
-        state: [before, after]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 8
-    env: { GH_TOKEN: "${{ github.token }}", STATE: "${{ matrix.state }}", APP: "${{ matrix.app }}" }
+        include:
+          - { case: release-apps, dir: 'C:\apps' }
+          - { case: release-brackets, dir: 'C:\[dhy]' }
+          - { case: fixed-brackets, dir: 'C:\[dhy]' }
+          - { case: fixed-apps, dir: 'C:\apps' }
+    name: ${{ matrix.case }}
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env: { GH_TOKEN: "${{ github.token }}", CASE: "${{ matrix.case }}", DIR: "${{ matrix.dir }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/activitywatch, ref: fix/windows-names-activitywatch, path: aw }
+        if: startsWith(matrix.case, 'fixed')
+        with: { repository: TimeToLearnAlice/aw-qt, ref: fix/folder-name-with-brackets, path: qt }
       - uses: actions/setup-python@v5
-        with: { python-version: '3.12', architecture: x64 }
+        if: startsWith(matrix.case, 'fixed')
+        with: { python-version: '3.9' }
       - run: ./probe.ps1
         shell: pwsh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "${{ matrix.os }}-${{ matrix.app }}-${{ matrix.state }}", path: "out/*" }
+        with: { name: "${{ matrix.case }}", path: "out/*" }

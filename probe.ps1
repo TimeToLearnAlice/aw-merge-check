@@ -1,51 +1,28 @@
-# What Windows calls ActivityWatch's programs: released files as they are (before),
-# or stamped with the script from the fix branch (after).
+# The released app, or aw-qt built from the branch with the released servers and watchers, unpacked into $env:DIR.
 $ErrorActionPreference = 'Continue'
 mkdir out, z | Out-Null
-$name = if ($env:APP -eq 'tauri') { 'activitywatch-tauri-v0.14.6-windows-x86_64' } else { 'activitywatch-v0.14.6-windows-x86_64' }
-gh release download v0.14.6 -R ActivityWatch/activitywatch -p "$name.zip" -D z
-7z x "z/$name.zip" -oC:\t -y | Out-Null
-if ($env:STATE -eq 'after') {
-  python -m pip install -q pyinstaller
-  python aw/scripts/package/windows-version-info.py C:\t\activitywatch 0.14.6
-  "stamp exit $LASTEXITCODE"
+gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -D z
+7z x z/activitywatch-v0.14.6-windows-x86_64.zip -oC:\t -y | Out-Null
+if ($env:CASE -like 'fixed*') {
+  Push-Location qt
+  python -m pip install -q poetry; python -m poetry config virtualenvs.create false; python -m poetry install -q
+  python -m PyInstaller --clean --noconfirm aw-qt.spec 2>&1 | Select-Object -Last 2
+  Pop-Location
+  Get-ChildItem C:\t\activitywatch -Directory -Filter aw-* | Where-Object Name -ne 'aw-qt' | ForEach-Object { Copy-Item -Recurse $_.FullName "qt\dist\aw-qt\$($_.Name)" -Force }
+  Remove-Item -Recurse -Force C:\t\activitywatch; Move-Item qt\dist\aw-qt C:\t\activitywatch
 }
-"== what Windows reads from each file"
-Get-ChildItem C:\t -Recurse -Filter aw-*.exe | ForEach-Object { $v = $_.VersionInfo; "{0,-24} | {1,-32} | {2} | {3}" -f $_.Name, $v.FileDescription, $v.ProductName, $v.FileVersion }
-$main = if ($env:APP -eq 'tauri') { 'C:\t\activitywatch\aw-tauri.exe' } else { 'C:\t\activitywatch\aw-qt.exe' }
-# The login item, as the installer (classic) or the app itself (Tauri) makes it
-if ($env:APP -eq 'tauri') {
-  Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -Name aw-tauri -Value "`"$main`""
-} else {
-  $l = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\ActivityWatch.lnk")
-  $l.TargetPath = $main; $l.Save()
-}
-Start-Process $main
-Start-Sleep 15
-"== running programs"
-Get-Process aw-* | Sort-Object Name | ForEach-Object { "{0,-22} | {1}" -f $_.Name, $_.Description }
-try { "server: " + (Invoke-RestMethod http://127.0.0.1:5600/api/0/info -TimeoutSec 5 | ConvertTo-Json -Compress) } catch { "server: $_" }
-try { "buckets: " + ((Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 5).PSObject.Properties.Name -join ', ') } catch { "buckets: $_" }
+[IO.Directory]::CreateDirectory($env:DIR) | Out-Null
+[IO.Directory]::Move('C:\t\activitywatch', "$env:DIR\activitywatch")
+$exe = "$env:DIR\activitywatch\aw-qt.exe"
+"@@ $env:CASE  $exe  exists: $([IO.File]::Exists($exe))"
+$i = New-Object Diagnostics.ProcessStartInfo $exe; $i.UseShellExecute = $false; $i.WorkingDirectory = 'C:\'
+[Diagnostics.Process]::Start($i) | Out-Null
+Start-Sleep 25
+"@@ running: " + ((Get-Process aw-* | Sort-Object Name | ForEach-Object Name) -join ', ')
+try { "@@ dashboard: " + (Invoke-WebRequest http://127.0.0.1:5600/ -TimeoutSec 5).StatusCode } catch { "@@ dashboard: $($_.Exception.Message)" }
+try { "@@ buckets: " + ((Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 5).PSObject.Properties.Name -join ', ') } catch { "@@ buckets: none" }
+Get-ChildItem "$env:LOCALAPPDATA\activitywatch\activitywatch\Logs\aw-qt" -Filter *.log | Get-Content | Select-String 'Found|not found|nonexistent|Starting|rror' | Select-Object -First 15 | ForEach-Object { "@@ log: $_" }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-function shot($f) {
-  $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
-  $i = New-Object Drawing.Bitmap $b.Width, $b.Height
-  $g = [Drawing.Graphics]::FromImage($i)
-  $g.CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
-  $i.Save("$PWD\out\$f.png")
-}
-# Both apps start at login; Task Manager fills in names and publishers late
-if ($env:APP -eq 'classic') {
-  gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-tauri-v0.14.6-windows-x86_64.zip' -D z
-  7z x z/activitywatch-tauri-v0.14.6-windows-x86_64.zip -oC:\u -y | Out-Null
-  if ($env:STATE -eq 'after') { python aw/scripts/package/windows-version-info.py C:\u\activitywatch 0.14.6 }
-  New-Item HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -Force | Out-Null
-  Set-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run -Name aw-tauri -Value '"C:\u\activitywatch\aw-tauri.exe"'
-}
-Start-Process ms-settings:startupapps; Start-Sleep 6; shot settings
-Start-Process taskmgr -ArgumentList '/0', '/startup'; Start-Sleep 25; shot startup
-Get-Process taskmgr | Stop-Process -Force; Start-Sleep 1
-Start-Process taskmgr -ArgumentList '/0', '/startup'; Start-Sleep 6; shot startup-again
-Get-Process taskmgr | Stop-Process -Force; Start-Sleep 1
-Start-Process taskmgr -ArgumentList '/7'; Start-Sleep 8; shot processes
+$b = [System.Windows.Forms.SystemInformation]::VirtualScreen; $m = New-Object Drawing.Bitmap $b.Width, $b.Height
+[Drawing.Graphics]::FromImage($m).CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size); $m.Save("$PWD\out\screen.png")
 exit 0

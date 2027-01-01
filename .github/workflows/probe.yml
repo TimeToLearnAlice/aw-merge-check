@@ -3,24 +3,33 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   b:
-    strategy: { fail-fast: false, matrix: { os: [macos-latest, macos-15-intel], python: ['3.13'] } }
-    name: ${{ matrix.os }}-${{ matrix.python }}
+    strategy: { fail-fast: false, matrix: { os: [macos-latest, macos-15-intel] } }
+    name: ${{ matrix.os }}-3.13
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
+    defaults: { run: { shell: bash, working-directory: activitywatch } }
     steps:
       - uses: actions/setup-python@v5
-        with: { python-version: "${{ matrix.python }}" }
-      - shell: bash
+        with: { python-version: '3.13' }
+      - name: clone
+        working-directory: .
         run: |
           git clone -q --recursive -j8 https://github.com/ActivityWatch/activitywatch.git 2>/dev/null; cd activitywatch
-          git -C aw-watcher-window fetch -q https://github.com/TimeToLearnAlice/aw-watcher-window build/pywin32-311; git -C aw-watcher-window checkout -q FETCH_HEAD
-          git -C aw-qt fetch -q https://github.com/TimeToLearnAlice/aw-qt build/pyobjc-python-313; git -C aw-qt checkout -q FETCH_HEAD; git -C aw-qt log --oneline -1
-          python3 -m pip install -q poetry; python3 -m venv venv; source ./venv/bin/activate
-          S=$SECONDS; rc=0; make build SKIP_WEBUI=true SKIP_SERVER_RUST=true > ../b.log 2>&1 || rc=$?
-          echo "@@ $(python --version) make build: exit $rc after $((SECONDS-S)) s"; [ $rc = 0 ] || { tail -40 ../b.log; exit 1; }
-          pip list 2>/dev/null | grep -i 'pyobjc\|pyqt6 ' | sed 's/^/@@ /'
-          for m in aw-server aw-watcher-afk aw-watcher-window; do $m --help > h.log 2>&1 && echo "@@ $m --help works" || { echo "@@ $m --help fails"; tail -5 h.log; }; done
-          [ $RUNNER_OS = Linux ] && export QT_QPA_PLATFORM=offscreen && sudo apt-get install -qq -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 > /dev/null 2>&1
-          aw-qt --help > h.log 2>&1 && echo "@@ aw-qt --help works" || { echo "@@ aw-qt --help fails"; tail -5 h.log; }
-          (aw-server --testing > s.log 2>&1 &) ; for i in $(seq 20); do sleep 1; curl -sf http://127.0.0.1:5666/api/0/info && break; done | sed 's/^/@@ server: /'
-          (cd aw-qt; python -m pip install -q pytest; QT_QPA_PLATFORM=offscreen python -m pytest -q tests --ignore=tests/integration_tests.py 2>&1 | tail -2 | sed 's/^/@@ aw-qt tests: /')
+          for p in "aw-watcher-window build/pywin32-311" "aw-qt build/pyobjc-python-313"; do set -- $p; git -C $1 fetch -q https://github.com/TimeToLearnAlice/$1 $2; git -C $1 checkout -q FETCH_HEAD; echo "@@ $(git -C $1 log --oneline -1)"; done
+      - name: build
+        timeout-minutes: 6
+        run: |
+          python3 -m pip install -q poetry; python3 -m venv venv; source ./venv/bin/activate; S=$SECONDS
+          make build SKIP_WEBUI=true SKIP_SERVER_RUST=true; echo "@@ make build: exit 0 after $((SECONDS-S)) s"; pip list 2>/dev/null | grep -i 'pyobjc\|pyqt6 ' | sed 's/^/@@ /'
+      - name: help
+        timeout-minutes: 1
+        run: |
+          source ./venv/bin/activate; for m in aw-server aw-watcher-afk aw-watcher-window aw-qt; do $m --help > h.log 2>&1 && echo "@@ $m --help works" || { echo "@@ $m --help fails"; tail -5 h.log; }; done
+      - name: run
+        timeout-minutes: 2
+        run: |
+          source ./venv/bin/activate; aw-qt --testing -v > qt.log 2>&1 & sleep 35; echo "@@ buckets: $(curl -s -m 5 http://127.0.0.1:5666/api/0/buckets/ | head -c 700)"; grep -i 'started\|starting\|error\|trace' activitywatch/qt.log qt.log 2>/dev/null | head -12 | sed 's/^/@@ qt: /'; pkill -f aw- ; exit 0
+      - name: tests
+        timeout-minutes: 4
+        run: |
+          source ./venv/bin/activate; cd aw-qt; python -m pip install -q pytest; QT_QPA_PLATFORM=offscreen python -m pytest -q tests --ignore=tests/integration_tests.py 2>&1 | tail -3 | sed 's/^/@@ aw-qt tests: /'

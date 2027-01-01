@@ -4,9 +4,9 @@ permissions: {}
 jobs:
   mac:
     runs-on: ${{ matrix.os }}
-    strategy: {fail-fast: false, matrix: {os: [macos-26, macos-15-intel]}}
+    strategy: {fail-fast: false, matrix: {include: [{os: macos-15-intel, part: watchers}, {os: macos-15-intel, part: join}, {os: macos-26, part: watchers}]}}
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
-      - run: bash mac.sh
+      - run: bash mac.sh ${{ matrix.part }}

@@ -6,10 +6,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env: { GH_TOKEN: "${{ github.token }}" }
-    strategy: { fail-fast: false, matrix: { what: [ onboarding, all, apk ] } }
+    strategy: { fail-fast: false, matrix: { what: [ one, all, apk ] } }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/aw-android, ref: 521a0ee914cc2f682f8d44cc8ffa2afc30dde7bc, submodules: recursive }
+        with: { repository: TimeToLearnAlice/aw-android, ref: 36b32249e830b50c325d433e08bedd48a10e7fb6, submodules: recursive }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: gradle }
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
@@ -17,8 +17,8 @@ jobs:
           mkdir -p dist /tmp/l mobile/src/main/jniLibs
           gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O dist/b3.apk
           unzip -q dist/b3.apk 'lib/*' -d /tmp/l; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
-      - if: matrix.what == 'onboarding'
-        run: ./gradlew testStandardDebugUnitTest --tests '*OnboardingPagesTest*' 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
+      - if: matrix.what == 'one'
+        run: ./gradlew testStandardDebugUnitTest --tests '*AlarmReceiverBootTest*' 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
       - if: matrix.what == 'all'
         run: ./gradlew testStandardDebugUnitTest 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
       - if: matrix.what == 'apk'

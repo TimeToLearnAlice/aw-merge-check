@@ -1,5 +1,5 @@
 name: probe
-on: { push: { branches: ["probe/android-update-fix"] } }
+on: { push: { branches: ["probe/update-old-to-fix"] } }
 permissions: { contents: read, actions: read }
 jobs:
   p:
@@ -7,9 +7,8 @@ jobs:
       fail-fast: false
       matrix:
         on:
-          - { api: 30, v: fix, m: update }
-          - { api: 34, v: fix, m: update }
-          - { api: 36, v: fix, m: update }
+          - { api: 30, v: control, m: update }
+          - { api: 34, v: control, m: update }
           - { api: 36, v: control, m: update }
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}
     runs-on: ubuntu-latest
@@ -17,7 +16,16 @@ jobs:
     env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh run download $( [ $V = fix ] && echo 53214786944 || echo 53213933230 ) -R TimeToLearnAlice/aw-merge-check -n apk -D apk; [ $V = fix ] || mv apk/fix.apk apk/$V.apk; cp apk/$V.apk apk/new.apk; ls -l apk
+      - run: |
+          set -eo pipefail
+          sudo chmod 0666 /dev/kvm; mkdir -p out apk a b
+          gh run download 53213933230 -R TimeToLearnAlice/aw-merge-check -n apk -D a
+          gh run download 53214786944 -R TimeToLearnAlice/aw-merge-check -n apk -D b
+          keytool -genkeypair -keystore k.jks -storepass probe123 -keypass probe123 -alias k -keyalg RSA -validity 99 -dname CN=probe
+          S=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)
+          $S/apksigner sign --ks k.jks --ks-pass pass:probe123 --out apk/control.apk a/*.apk
+          $S/apksigner sign --ks k.jks --ks-pass pass:probe123 --out apk/new.apk b/*.apk
+          for x in control new; do echo "$x: $($S/aapt2 dump xmltree --file AndroidManifest.xml apk/$x.apk | grep -c MY_PACKAGE_REPLACED || true)"; sha256sum apk/$x.apk; done
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.on.api }}

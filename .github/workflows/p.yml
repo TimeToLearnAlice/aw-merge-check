@@ -1,5 +1,5 @@
 name: probe
-on: { push: { branches: ["probe/network-denied"] } }
+on: { push: { branches: ["probe/network-denied-2"] } }
 permissions: { contents: read }
 jobs:
   build:
@@ -8,7 +8,7 @@ jobs:
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/aw-android, ref: d9ecd10db9bd860b9dfdc4a822b47afdc56755b0, submodules: recursive }
+        with: { repository: TimeToLearnAlice/aw-android, ref: efd2ee8d85e645f892e6d7bae2a90ae43d0553f6, submodules: recursive }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: gradle }
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [ { api: 34, v: v0.12.1 }, { api: 34, v: v0.14.3 }, { api: 34, v: v0.14.4b3 }, { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix }, { api: 34, v: test } ]
+        on: [ { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix }, { api: 34, v: test } ]
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}
     runs-on: ubuntu-latest
     timeout-minutes: 13

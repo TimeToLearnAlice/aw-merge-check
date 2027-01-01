@@ -88,4 +88,9 @@ if V == "fix":
     sh("settings put system font_scale 2.0; settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(8); see("6-landscape-large"); sh("input swipe 1000 800 1000 200 300"); time.sleep(1); see("6b-scrolled")
     sh("settings put system font_scale 1.0; settings put system user_rotation 0"); time.sleep(5)
     say("## allowed while the app stays in front"); perm("allow"); time.sleep(15); see("7-in-front")
+if V == "fix":
+    say("## dark: notice, Home in the menu, allowed there, Activity in the menu"); sh(f"am force-stop {P}"); perm("deny"); launch(); time.sleep(12)
+    def drawer(): sh("input swipe 2 1200 800 1200 250"); time.sleep(2)
+    drawer(); see("9-drawer"); tap("^home$", wait=3); see("9-home"); drawer(); tap("^activity$", wait=8); see("9-notice-after-home")
+    drawer(); tap("^home$", wait=3); perm("allow"); drawer(); tap("^activity$", wait=20); see("9-allowed-at-home")
 say("## killed, allowed, started"); sh(f"am force-stop {P}"); perm("allow"); launch(); time.sleep(20); see("8-restarted"); crash()

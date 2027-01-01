@@ -1,0 +1,29 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  p:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { case: guide-make381-py39, make: '3.81', python: '3.9', rust: 'yes' }
+          - { case: make44-py313, make: '4.4', python: '3.13', rust: 'yes' }
+          - { case: make381-py313-norust, make: '3.81', python: '3.13', rust: 'no' }
+          - { case: make44-py314-norust, make: '4.4', python: '3.14', rust: 'no' }
+    name: ${{ matrix.case }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env: { CASE: "${{ matrix.case }}", MAKEV: "${{ matrix.make }}", RUST: "${{ matrix.rust }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: probe }
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: bash probe/build.sh
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.case }}", path: "out/*" }

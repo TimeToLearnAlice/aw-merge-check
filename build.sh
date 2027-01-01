@@ -1,0 +1,18 @@
+# The guide (docs: installing-from-source), line by line, in Git Bash.
+mkdir -p out; O=$PWD/out; P=$PWD/probe
+if [ "$MAKEV" = 3.81 ]; then
+  curl -sL -o m.exe 'https://sourceforge.net/projects/gnuwin32/files/make/3.81/make-3.81.exe/download'
+  MSYS2_ARG_CONV_EXCL='*' ./m.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART; sleep 3
+  export PATH="/c/Program Files (x86)/GnuWin32/bin:$PATH"
+fi
+echo "@@ $(command -v make): $(make --version | head -1)"; python --version; echo "@@ autocrlf: $(git config --get core.autocrlf)"
+T=$SECONDS
+git clone -q --recursive https://github.com/ActivityWatch/activitywatch.git > "$O/clone.log" 2>&1; cd activitywatch || exit 1
+python3 -m pip install -q poetry; poetry --version
+python3 -m venv venv; source ./venv/Scripts/activate
+X=; [ "$RUST" = no ] && X='SKIP_SERVER_RUST=true'
+make build $X > "$O/build.log" 2>&1; echo "@@ make build: exit $? after $((SECONDS-T)) s"
+tail -25 "$O/build.log"
+ls venv/Scripts | grep -i '^aw-' | sed 's/^/@@ in Scripts: /'
+python "$P/run.py" "$O" 2>&1 | tee "$O/run.log"
+exit 0

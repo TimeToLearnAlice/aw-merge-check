@@ -22,6 +22,9 @@ function Front($want) {   # minimise whatever is in front until the wanted windo
   Start-Sleep 6; [uint32]$q = 0; [W.U]::GetWindowThreadProcessId([W.U]::GetForegroundWindow(), [ref]$q) | Out-Null
   "@@ in front: $((Get-Process -Id $q -EA 0).Name) | $(Title)"
 }
+# GitHub's account may open every process (SeDebugPrivilege = 20); drop that here, aw-qt inherits it
+Add-Type -Namespace W -Name A -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetCurrentProcess(); [DllImport("advapi32.dll")] public static extern bool OpenProcessToken(IntPtr p, uint a, out IntPtr t); [DllImport("advapi32.dll")] public static extern bool AdjustTokenPrivileges(IntPtr t, bool d, int[] n, int l, IntPtr o, IntPtr r);'
+$t = [IntPtr]::Zero; [W.A]::OpenProcessToken([W.A]::GetCurrentProcess(), 0x28, [ref]$t) | Out-Null; [W.A]::AdjustTokenPrivileges($t, $false, [int[]](1,20,0,4), 0, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
 Start-Process "$a\aw-qt.exe" -WorkingDirectory C:\
 for ($i=0; $i -lt 40; $i++) { Start-Sleep 1; try { $b = Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 3; if (@($b.PSObject.Properties).Count -ge 2) { break } } catch {} }
 "note" | Set-Content C:\own-program.txt
@@ -31,7 +34,7 @@ Add-Type -Namespace W -Name K -MemberDefinition '[DllImport("kernel32.dll")] pub
 $m = Start-Process C:\Windows\System32\charmap.exe -PassThru
 $sd = New-Object Security.AccessControl.RawSecurityDescriptor 'D:(D;;GA;;;WD)'; $d = New-Object byte[] $sd.BinaryLength; $sd.GetBinaryForm($d, 0)
 "@@ locked: $([W.K]::SetKernelObjectSecurity($m.Handle, 4, $d)), opens: $([W.K]::OpenProcess(0x1000, $false, $m.Id) -ne 0)"
-Front 'Character Map'
+Front 'Character Map'; Start-Sleep 12
 "@@ running: " + ((Get-Process aw-* | Sort-Object Name | ForEach-Object Name) -join ', ')
 foreach ($p in Get-Process aw-*) { $p.Modules | Where-Object ModuleName -match '^(pywintypes|pythoncom|vcruntime140|win32api|win32gui)' | ForEach-Object { "@@ loaded by $($p.Name): $($_.FileName) $($_.FileVersionInfo.FileVersion)" } }
 foreach ($k in (Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/).PSObject.Properties.Name) { foreach ($e in (Invoke-RestMethod "http://127.0.0.1:5600/api/0/buckets/$k/events?limit=8")) { "@@ recorded $k`: $([math]::Round($e.duration,1)) s $($e.data | ConvertTo-Json -Compress)" } }

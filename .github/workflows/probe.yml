@@ -1,0 +1,26 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  lock:
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022, windows-11-arm] } }
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 9
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', architecture: x64 }
+      - shell: bash
+        run: |
+          mkdir -p out
+          gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -O aw.zip &
+          pip install -q "git+https://github.com/ActivityWatch/aw-watcher-afk@f8224774c11e52e71dc59b4cf202d8b60a71dfc4"
+          wait
+          7z x aw.zip -o'C:\t' -y > /dev/null
+      - run: python probe.py
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.os }}", path: "out/*" }

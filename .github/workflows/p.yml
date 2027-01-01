@@ -1,0 +1,26 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env: { PYTHONUTF8: "1", PYTHONUNBUFFERED: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - shell: bash
+        run: |
+          tzutil.exe //s "Eastern Standard Time"
+          curl -sSL -o mt.msi https://cdn.manictime.com/setup/v2026_3_3_0/manictime-setup-2026.3.3.0-win-x64.msi
+          pip install -q pillow
+      - shell: pwsh
+        run: |
+          $p = Start-Process msiexec -ArgumentList '/i','mt.msi','/qn','/norestart' -Wait -PassThru; "@@ install " + $p.ExitCode
+          Get-ChildItem 'C:\Program Files*\ManicTime*','C:\Program Files*\Finkit*',"$env:LOCALAPPDATA\Programs\ManicTime*" -Recurse -Filter *.exe -ErrorAction SilentlyContinue | % { "@@ " + $_.FullName }
+      - run: python probe.py
+        timeout-minutes: 9
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: out, path: "out/*" }

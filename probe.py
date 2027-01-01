@@ -51,7 +51,7 @@ def events(b, since):
 
 
 def screen(): return [d.get("text") or d.get("content-desc") for d in nodes() if d.get("text") or d.get("content-desc")][:25]
-def state(): sh("setenforce 0"); r = sh(f"/data/local/tmp/perm {MAP} {UID} show"); sh("setenforce 1"); return r.split(": ")[-1]
+def state(): r = sh(f"su {UID} sh -c 'echo | nc -w 1 127.0.0.1 9'"); return "DENIED" if "not permitted" in r else "allowed" if "refused" in r else r[:80]
 def see(n): shot(n); say(f"  [{n}] permission {state()} | port {port()} | front {front()} | process {sh('pidof ' + P) or 'GONE'} | texts {screen()}")
 def port(): return "open" if ":5600 " in sh("netstat -ltn") or ":15E0 " in sh("cat /proc/net/tcp") else "closed"
 def crash(): say("  crashes:", [l[-170:] for l in sh("logcat -d -b crash").splitlines() if re.search("Process:|signal|Exception|abort", l)][:6])
@@ -78,7 +78,7 @@ if V == "fix":
     say("## the button"); tap("^open app settings$", wait=4); see("3-settings"); perm("allow"); sh("input keyevent KEYCODE_BACK"); t = time.time()
 else:
     say("## allowed in Settings, then back to the app"); sh(f"am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:{P}"); time.sleep(3); perm("allow"); launch()
-for s in (3, 8, 20): time.sleep(s); see(f"4-allowed-{s}")
+for s in (5, 12): time.sleep(s); see(f"4-allowed-{s}")
 K[0] = key(); adb("forward", "tcp:15600", "tcp:5600"); say("  api", api("buckets/", raw=True), "denied-time events:")
 try:
     for b in api("buckets/"):

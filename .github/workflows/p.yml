@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [ { api: 34, v: v0.12.1 }, { api: 34, v: v0.14.3 }, { api: 34, v: v0.14.4b3 }, { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix } ]
+        on: [ { api: 34, v: v0.14.3 }, { api: 34, v: v0.14.4b3 }, { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix } ]
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}
     runs-on: ubuntu-latest
     timeout-minutes: 13

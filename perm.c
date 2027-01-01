@@ -12,7 +12,7 @@ int main(int c, char **v) { // perm MAP UID deny|allow|show
   uint32_t k = atoi(v[2]); uint8_t p = 0; memset(&a, 0, sizeof a); a.map_fd = fd; a.key = (uint64_t)(uintptr_t)&k; a.value = (uint64_t)(uintptr_t)&p;
   long r = 0;
   if (!strcmp(v[3], "deny")) { a.flags = BPF_ANY; r = syscall(SYS_bpf, BPF_MAP_UPDATE_ELEM, &a, sizeof a); }
-  if (!strcmp(v[3], "allow")) { p = 1; r = syscall(SYS_bpf, BPF_MAP_UPDATE_ELEM, &a, sizeof a); }
+  if (!strcmp(v[3], "allow")) { union bpf_attr d; memset(&d, 0, sizeof d); d.map_fd = fd; d.key = (uint64_t)(uintptr_t)&k; r = syscall(SYS_bpf, BPF_MAP_DELETE_ELEM, &d, sizeof d); }
   if (r) perror(v[3]);
-  a.flags = 0; r = syscall(SYS_bpf, BPF_MAP_LOOKUP_ELEM, &a, sizeof a); printf("uid %u: %s\n", k, r ? "not listed (allowed)" : p & 1 ? "allowed" : "DENIED"); return 0;
+  a.flags = 0; r = syscall(SYS_bpf, BPF_MAP_LOOKUP_ELEM, &a, sizeof a); printf("uid %u: %s\n", k, r ? "not listed (allowed)" : p & 4 ? "allowed" : "DENIED"); return 0;
 }

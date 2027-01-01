@@ -99,14 +99,16 @@ try:
     elif MODE == "unused":
         pc = [p for p in sh("pm list packages permissioncontroller").replace("package:", "").split() if "overlay" not in p][0]
         say("  auto revoke:", sh(f"appops get {P} AUTO_REVOKE_PERMISSIONS_IF_UNUSED"), pc, "jobs", re.findall(r"JOB #\S+ \S*permissioncontroller\S*", sh("dumpsys jobscheduler"))[:8])
-        jump(95); use(); say("\n## 95 days later", date(), status())
-        def check(t):
-            sh("logcat -c"); say("  job:", sh(f"cmd jobscheduler run -u 0 -f {pc} 2")); time.sleep(25)
-            say(f"  after Android's check, {t}:", status()); say("  log:", [l[-170:] for l in sh("logcat -d | grep -iE 'hibernat|autorevoke|unused'").splitlines()][-8:])
         def svc(): return "running" if "BackgroundService" in sh("dumpsys activity services " + P) else "gone"
-        say("  service:", svc()); check("service as it is")
-        sh(f"kill -9 $(pidof {P})"); time.sleep(8); say("  process killed; service:", svc(), "| process", sh("pidof " + P) or "-"); check("service gone")
+        def alarm(): return len(re.findall(r"tag=.*LOG_DATA", sh("dumpsys alarm")))
+        def check(t):
+            sh("logcat -c"); sh(f"cmd jobscheduler run -u 0 -f {pc} 2"); time.sleep(20)
+            say(f"\n## after Android's check, {t}: service {svc()}, hourly alarm {alarm()} |", status()); say("  log:", [l[-170:] for l in sh("logcat -d -s HibernationPolicy HibernationController | grep -iE 'activitywatch.*importance|Unused apps|hibernating'").splitlines()][-5:])
+        # Android counts unused time itself and ignores a changed clock; this is its documented switch for trying it.
+        sh("device_config put permissions auto_revoke_unused_threshold_millis2 20000"); use(12); time.sleep(20)
+        say("  threshold 20 s instead of 90 days; service:", svc(), "alarm", alarm()); check("service running")
+        sh(f"kill -9 $(pidof {P})"); time.sleep(6); use(); time.sleep(4); say("  process killed; service:", svc(), "| process", sh("pidof " + P) or "-", "| alarm", alarm()); check("service gone")
         sh("cmd statusbar expand-notifications"); time.sleep(3); shot("notification"); sh("cmd statusbar collapse")
-        days(2, False); time.sleep(20); read("two days on, never opened"); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("opened")
+        use(); say("  alarm", alarm(), status()); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("opened"); say("  service", svc(), "alarm", alarm())
 except Exception: say("FAILED", traceback.format_exc())
 open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

@@ -2,23 +2,22 @@ name: probe
 on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
-  cc:
-    strategy: { fail-fast: false, matrix: { hide: ['no', 'yes'] } }
-    name: hide-${{ matrix.hide }}
-    runs-on: windows-latest
-    timeout-minutes: 6
+  b:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest], python: ['3.13'] } }
+    name: ${{ matrix.os }}-${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
     steps:
       - uses: actions/setup-python@v5
-        with: { python-version: '3.13' }
+        with: { python-version: "${{ matrix.python }}" }
       - shell: bash
         run: |
-          if [ ${{ matrix.hide }} = yes ]; then
-            mv "/c/Program Files (x86)/Microsoft Visual Studio/Installer" "/c/Program Files (x86)/Microsoft Visual Studio/Installer.off"
-            unset VS170COMNTOOLS VS160COMNTOOLS VS150COMNTOOLS
-          fi
-          pip install -q setuptools; mkdir t; cd t
-          echo '#include <Python.h>' > a.c; echo 'PyMODINIT_FUNC PyInit_a(void){return NULL;}' >> a.c
-          echo 'from setuptools import setup, Extension; setup(name="a", ext_modules=[Extension("a", ["a.c"])])' > setup.py
-          python setup.py build_ext 2>&1 | tail -3 | sed 's/^/@@ plain C extension: /'
-          pip install -q --no-cache-dir markupsafe==2.1.3 && python -c "
-          import markupsafe, importlib.util as u; print('@@ markupsafe', markupsafe.escape('<'), 'compiled part:', bool(u.find_spec('markupsafe._speedups') and u.find_spec('markupsafe._speedups').origin.endswith('.pyd')), markupsafe.escape.__module__)"
+          git clone -q --recursive -j8 https://github.com/ActivityWatch/activitywatch.git 2>/dev/null; cd activitywatch
+          git -C aw-watcher-window fetch -q https://github.com/TimeToLearnAlice/aw-watcher-window build/pywin32-311; git -C aw-watcher-window checkout -q FETCH_HEAD
+          python3 -m pip install -q poetry; python3 -m venv venv; source ./venv/bin/activate
+          S=$SECONDS; rc=0; make build SKIP_WEBUI=true SKIP_SERVER_RUST=true > ../b.log 2>&1 || rc=$?
+          echo "@@ $(python --version) make build: exit $rc after $((SECONDS-S)) s"; [ $rc = 0 ] || { tail -40 ../b.log; exit 1; }
+          for m in aw-server aw-watcher-afk aw-watcher-window; do $m --help > h.log 2>&1 && echo "@@ $m --help works" || { echo "@@ $m --help fails"; tail -5 h.log; }; done
+          [ $RUNNER_OS = Linux ] && export QT_QPA_PLATFORM=offscreen && sudo apt-get install -qq -y libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 > /dev/null 2>&1
+          aw-qt --help > h.log 2>&1 && echo "@@ aw-qt --help works" || { echo "@@ aw-qt --help fails"; tail -5 h.log; }
+          (aw-server --testing > s.log 2>&1 &) ; for i in $(seq 20); do sleep 1; curl -sf http://127.0.0.1:5666/api/0/info && break; done | sed 's/^/@@ server: /'

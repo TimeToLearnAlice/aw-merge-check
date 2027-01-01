@@ -17,6 +17,7 @@ jobs:
           mkdir -p out
           gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -O aw.zip &
           pip install -q "git+https://github.com/ActivityWatch/aw-watcher-afk@f8224774c11e52e71dc59b4cf202d8b60a71dfc4"
+          curl -sSL -o PsExec64.exe https://live.sysinternals.com/PsExec64.exe
           wait
           7z x aw.zip -o'C:\t' -y > /dev/null
       - run: python probe.py

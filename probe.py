@@ -23,6 +23,15 @@ def front():
     q = k.OpenProcess(0x1000, False, p.value); n = W.DWORD(512); e = ctypes.create_unicode_buffer(512)
     if q: k.QueryFullProcessImageNameW(q, 0, e, ctypes.byref(n)); k.CloseHandle(q)
     return f"{os.path.basename(e.value) or p.value} | {b.value}"
+def lockapp():
+    out = []
+    @ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
+    def cb(h, _):
+        b = ctypes.create_unicode_buffer(256); u.GetWindowTextW(W.HWND(h), b, 256)
+        if "lock screen" in b.value.lower(): out.append(f"{b.value} visible={u.IsWindowVisible(W.HWND(h))}")
+        return True
+    u.EnumWindows(cb, 0); return out
+def procs(): return [p for p in ("explorer.exe", "LockApp.exe", "LogonUI.exe") if p.lower() in sh("tasklist").lower()]
 def session():
     p = ctypes.c_void_p(); n = W.DWORD()
     if not wts.WTSQuerySessionInformationW(None, W.DWORD(0xFFFFFFFF), 25, ctypes.byref(p), ctypes.byref(n)): return "?"
@@ -31,6 +40,11 @@ def sh(c): r = S.run(c, shell=True, capture_output=True, text=True, errors="repl
 print(sys.getwindowsversion(), "\n" + sh("query session"), "\n" + sh('powershell -c "(Get-AppxPackage *LockApp*).PackageFullName; (Get-ComputerInfo).WindowsProductName"'), flush=True)
 B = r"C:\t\activitywatch"; ps = []
 def start(*a, name): ps.append(S.Popen(a, stdout=open(O / f"{name}.log", "wb"), stderr=S.STDOUT))
+sid = W.DWORD(); k.ProcessIdToSessionId(k.GetCurrentProcessId(), ctypes.byref(sid))
+here = os.path.abspath(".")
+print("explorer etc.:", procs(), "|", sh(r'reg query "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization"'), "|", sh(r'reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData"'), flush=True)
+def psexec(*a): print("psexec", a[-2:], sh(subprocess_line(["PsExec64.exe", "-accepteula", "-nobanner", "-s", "-d", *a]))[-160:], flush=True)
+subprocess_line = S.list2cmdline
 ports = {"v0.14.6": 5601, "master": 5602}
 for n, p in ports.items(): start(B + r"\aw-server-rust\aw-server-rust.exe", "--port", str(p), "--dbpath", str(pathlib.Path(tempfile.mkdtemp()) / "x.db"), "--no-legacy-import", name=f"server-{n}")
 time.sleep(5)
@@ -55,11 +69,13 @@ def watch(secs, what):
         now = (desktop(), l, session(), front()); idle = seconds_since_last_input()
         if now != last or int(time.time() - T0) % 15 == 0: print(f"{time.time()-T0:5.0f}s {what:9} desktop={now[0]} master_says_locked={now[1]} session={now[2]} idle={idle:.0f} front={now[3]}", flush=True)
         last = now; time.sleep(1)
-watch(30, "working"); print("LockWorkStation:", u.LockWorkStation(), ctypes.get_last_error(), flush=True)
-watch(70, "locked")
-sid = W.DWORD(); k.ProcessIdToSessionId(k.GetCurrentProcessId(), ctypes.byref(sid))
-print(sh("query session")); print(sh(f'schtasks /create /f /tn un /ru SYSTEM /sc once /st 23:59 /tr "tscon {sid.value} /dest:console"'), sh("schtasks /run /tn un"), flush=True)
-watch(30, "unlocked?"); stop = True; time.sleep(1)
+if "explorer.exe" not in procs(): S.Popen(["explorer.exe"]); time.sleep(4); print("started explorer:", procs())
+watch(12, "working"); print("LockWorkStation:", u.LockWorkStation(), ctypes.get_last_error(), flush=True)
+watch(18, "locked"); print(procs(), lockapp(), flush=True)
+psexec("-i", str(sid.value), "-x", sys.executable, here + r"\jig.py")
+watch(25, "+ input"); print(procs(), lockapp(), flush=True)
+psexec(sys.executable, here + r"\unlock.py", str(sid.value))
+watch(25, "unlocked?"); print(procs(), lockapp(), flush=True); stop = True; time.sleep(1)
 for n, p in ports.items():
     get = lambda q: json.load(U.urlopen(f"http://127.0.0.1:{p}/api/0/{q}", timeout=5))
     for b in get("buckets/"):
@@ -68,5 +84,6 @@ for n, p in ports.items():
             import datetime as D
             t = D.datetime.fromisoformat(e["timestamp"].replace("Z", "+00:00")).timestamp() - T0
             print(f"  {t:6.1f} .. {t + e['duration']:6.1f}", e["data"])
+print(pathlib.Path("C:/t/unlock.txt").read_text() if os.path.exists("C:/t/unlock.txt") else "no unlock.txt")
 for p in ps: p.kill()
 sys.stdout.flush(); os._exit(0)

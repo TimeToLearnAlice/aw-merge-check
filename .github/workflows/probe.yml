@@ -5,7 +5,7 @@ jobs:
   p:
     strategy:
       fail-fast: false
-      matrix: { case: [fixed, master] }
+      matrix: { case: [fixed] }
     name: ${{ matrix.case }}
     runs-on: windows-latest
     timeout-minutes: 12
@@ -21,7 +21,7 @@ jobs:
         run: |
           git checkout -q HEAD~1 -- aw_qt/manager.py; git status --short | sed 's/^/@@ /'
       - run: |
-          source venv/Scripts/activate; python -m pytest tests -q 2>&1 | tail -25 | sed 's/^/@@ /'
+          source venv/Scripts/activate; python -m pytest tests/test_stop_cmd_module.py -v 2>&1 | tail -25 | sed 's/^/@@ /'
       - if: matrix.case == 'fixed'
         run: |
           source venv/Scripts/activate; python -m mypy aw_qt --pretty 2>&1 | tail -8 | sed 's/^/@@ mypy: /'

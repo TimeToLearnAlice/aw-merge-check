@@ -7,14 +7,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { case: guide-make381-py39, make: '3.81', python: '3.9', rust: 'yes' }
-          - { case: make44-py313, make: '4.4', python: '3.13', rust: 'yes' }
-          - { case: make381-py313-norust, make: '3.81', python: '3.13', rust: 'no' }
-          - { case: make44-py314-norust, make: '4.4', python: '3.14', rust: 'no' }
+          - { case: fixed-make381-py39-norust, make: '3.81', python: '3.9', rust: 'no', qt: fix/stop-modules-started-by-cmd }
+          - { case: fixed-make44-py312-norust, make: '4.4', python: '3.12', rust: 'no', qt: fix/stop-modules-started-by-cmd }
+          - { case: master-make44-py311-norust, make: '4.4', python: '3.11', rust: 'no', qt: '' }
     name: ${{ matrix.case }}
     runs-on: windows-latest
     timeout-minutes: 45
-    env: { CASE: "${{ matrix.case }}", MAKEV: "${{ matrix.make }}", RUST: "${{ matrix.rust }}" }
+    env: { CASE: "${{ matrix.case }}", MAKEV: "${{ matrix.make }}", RUST: "${{ matrix.rust }}", QT: "${{ matrix.qt }}" }
     steps:
       - uses: actions/checkout@v4
         with: { path: probe }

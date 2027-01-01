@@ -3,7 +3,7 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   p:
-    strategy: { fail-fast: false, matrix: { ed: [free, trial] } }
+    strategy: { fail-fast: false, matrix: { ed: [trial] } }
     name: ${{ matrix.ed }}
     runs-on: windows-latest
     timeout-minutes: 9

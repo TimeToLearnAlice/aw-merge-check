@@ -44,7 +44,7 @@ t0 = time.time()
 (pathlib.Path("note-a.txt")).write_text("a"); (pathlib.Path("note-b.txt")).write_text("b")
 u = ctypes.windll.user32
 u.FindWindowW.restype = ctypes.c_void_p
-for i in range(3):
+for i in range(1):
     for cmd in (["notepad.exe", "note-a.txt"], ["mspaint.exe"], ["notepad.exe", "note-b.txt"]):
         p = S.Popen(cmd)
         for _ in range(11):
@@ -52,13 +52,18 @@ for i in range(3):
         if i == 0: shot("02-" + cmd[-1])
         p.terminate()
 shot("03-end"); time.sleep(5); S.Popen([main]); time.sleep(6); shot("04-main"); dump("main")
-press(r"stopwatch|add tag|new tag|^start") or click(r"stopwatch|add tag|new tag|^start"); time.sleep(3); shot("05-tag"); dump("tag"); time.sleep(3)
+from pywinauto import mouse, keyboard
+w = [w for w in mt() if w.rectangle().width() > 600][0]; r = w.rectangle(); X, Y = r.left, r.top; say("window", X, Y)
+at = lambda x, y: mouse.click(coords=(X + x - 41, Y + y - 17))
+at(560, 89); time.sleep(1); keyboard.send_keys("Client A, Design", with_spaces=True); time.sleep(1); shot("05-typed"); keyboard.send_keys("{ENTER}"); time.sleep(1); shot("06-enter")
+at(667, 89); time.sleep(12); shot("07-running"); at(667, 89); time.sleep(4); shot("08-stopped")
 for who in ("published", "fixed"):
     for f in (r"C:\mt\Data\ManicTimeCore.db", r"C:\mt\Data\ManicTimeReports.db"):
         r = S.run([rf"{who}\Scripts\aw-import-manictime.exe", "preview", f], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "COLUMNS": "150"})
         for l in (r.stdout + r.stderr).splitlines()[-24:]: say(who, os.path.basename(f), r.returncode, l)
 dbs = [d for r in (r"C:\mt", os.environ["LOCALAPPDATA"], os.environ["APPDATA"], r"C:\ProgramData") for d in glob.glob(r + r"\**\*anic*.db*", recursive=True)]
-for d in dbs: say("file", d, os.path.getsize(d)); shutil.copy(d, out)
+for d in dbs:
+    if d.endswith('.db'): s = sqlite3.connect(d); t = sqlite3.connect(out / os.path.basename(d)); s.backup(t); t.close(); s.close()
 for d in glob.glob("out/*.db"):
     say("==", d); c = sqlite3.connect(d)
     for n, s in c.execute("select name, sql from sqlite_master where type='table'").fetchall():

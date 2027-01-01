@@ -85,24 +85,16 @@ for i in range(12):
     if "Onboarding" not in front(): break
     if find("^wait$"): tap("^wait$", wait=5)
     elif not tap("^(continue|finish|next)$"): break
-time.sleep(8); use(); launch(); time.sleep(8); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("day 0")
-N = int(os.environ.get("DAYS", "14"))
-def days(n, stop):
-    if stop: sh(f"am force-stop {P}"); time.sleep(1)
-    for d in range(n):
-        jump(1); use(); say("  used on", date(), "| files", len(files()), "|", status() if d in (0, 2, 6, n - 1) else "")
-try:
-    if MODE == "stopped": days(N, True); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read(f"opened after {N} days")
-    elif MODE == "weekly":
-        for w in (1, 2): days(7, True); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read(f"opened in week {w}")
-    elif MODE == "untouched": days(N, False); time.sleep(25); read(f"never opened in {N} days")
-    elif MODE == "unused":
-        say("  auto revoke:", sh(f"appops get {P} AUTO_REVOKE_PERMISSIONS_IF_UNUSED"), "|", sh("device_config list permissions | grep -i revoke"))
-        jump(95); use(); sh("logcat -c"); say("  95 days later", date(), status())
-        pc = sh("pm list packages permissioncontroller").replace("package:", "").split()[0]
-        for j in (2, 2, 2): say("  job:", sh(f"cmd jobscheduler run -u 0 -f {pc} {j}")); time.sleep(20)
-        say("  after Android's check for unused apps:", status()); say("  log:", [l[-170:] for l in sh("logcat -d | grep -iE 'hibernat|autorevoke|auto-revoke|unused'").splitlines()][:14])
-        say("  permissions:", sh(f"dumpsys package {P} | grep -E 'runtime|granted=' | head -12")); sh("cmd statusbar expand-notifications"); time.sleep(3); shot("notification"); sh("cmd statusbar collapse")
-        days(4, False); time.sleep(20); read("four days on, never opened"); launch(); time.sleep(15); shot("opened"); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("opened")
-except Exception: say("FAILED", traceback.format_exc())
-open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))
+
+time.sleep(8); use(); launch(); time.sleep(8); sh("input keyevent KEYCODE_HOME"); time.sleep(18)
+def st(t):
+    al = len(re.findall(r"tag=.*activitywatch.*LOG_DATA", sh("dumpsys alarm"))); jobs = len(re.findall(r"JOB #.*activitywatch", sh("dumpsys jobscheduler")))
+    say(f"\n## {t} | version {re.findall(r'versionName=(\S+)', sh('dumpsys package ' + P))[:1]} | process {sh('pidof ' + P) or 'GONE'} | port {port()} | service {'running' if 'BackgroundService' in sh('dumpsys activity services ' + P) else 'GONE'} | alarm lines {al} | jobs {jobs} | stopped {re.findall(r'stopped=(true|false)', sh('dumpsys package ' + P))[:1]}")
+    say("   alarms:", [l.strip()[:150] for l in sh("dumpsys alarm | grep -i activitywatch").splitlines()][:6])
+def port(): return "open" if ":5600 " in sh("netstat -ltn") or ":15E0 " in sh("cat /proc/net/tcp /proc/net/tcp6") else "closed"
+st("before the update")
+say(adb("install", "-r", "-g", "apk/new.apk", t=180)[-60:]); time.sleep(5); st("5 s after the update, not opened")
+use(); time.sleep(40); use(); st("a minute later, phone used")
+sh("am broadcast -n net.activitywatch.android/.watcher.AlarmReceiver -a net.activitywatch.android.watcher.LOG_DATA"); time.sleep(12); st("after the hourly alarm's broadcast")
+say("  log:", [l[-160:] for l in sh("logcat -d | grep -E 'AlarmReceiver|SessionEventWatcher|BackgroundService'").splitlines()][-12:])
+launch(); time.sleep(12); st("opened"); open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

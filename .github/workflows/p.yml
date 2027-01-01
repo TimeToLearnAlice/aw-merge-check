@@ -1,5 +1,5 @@
 name: probe
-on: { push: { branches: ["probe/android-weeks"] } }
+on: { push: { branches: ["probe/android-update"] } }
 permissions: { contents: read }
 jobs:
   p:
@@ -7,22 +7,16 @@ jobs:
       fail-fast: false
       matrix:
         on:
-          - { api: 34, v: v0.14.3, m: stopped }
-          - { api: 34, v: v0.14.3, m: weekly }
-          - { api: 34, v: v0.14.3, m: untouched }
-          - { api: 34, v: v0.14.3, m: unused }
-          - { api: 34, v: v0.14.4b3, m: stopped }
-          - { api: 34, v: v0.14.4b3, m: untouched }
-          - { api: 34, v: v0.14.4b3, m: unused }
-          - { api: 30, v: v0.14.3, m: stopped }
-          - { api: 36, v: v0.14.4b3, m: unused }
+          - { api: 34, v: v0.14.3, m: update }
+          - { api: 36, v: v0.14.3, m: update }
+          - { api: 30, v: v0.14.3, m: update }
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh release download $V -R ActivityWatch/aw-android -p aw-android.apk -O apk/$V.apk
+      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh release download $V -R ActivityWatch/aw-android -p aw-android.apk -O apk/$V.apk; gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O apk/new.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.on.api }}

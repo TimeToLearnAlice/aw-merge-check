@@ -7,8 +7,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { case: release-apps, dir: 'C:\apps' }
-          - { case: release-brackets, dir: 'C:\[dhy]' }
           - { case: fixed-brackets, dir: 'C:\[dhy]' }
           - { case: fixed-apps, dir: 'C:\apps' }
     name: ${{ matrix.case }}
@@ -19,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         if: startsWith(matrix.case, 'fixed')
-        with: { repository: TimeToLearnAlice/aw-qt, ref: fix/folder-name-with-brackets, path: qt }
+        with: { repository: TimeToLearnAlice/aw-qt, ref: fix/folder-name-with-brackets, path: qt, submodules: true }
       - uses: actions/setup-python@v5
         if: startsWith(matrix.case, 'fixed')
         with: { python-version: '3.9' }

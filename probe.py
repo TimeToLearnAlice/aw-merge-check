@@ -20,7 +20,7 @@ def mt():
     return r
 def dump(tag):
     for w in mt():
-        try: say(tag, "WINDOW", w.window_text(), [(c.element_info.control_type, c.window_text()[:50]) for c in w.descendants() if c.window_text()][:90])
+        try: say(tag, "WINDOW", w.window_text(), [(c.element_info.control_type, c.window_text()[:50]) for c in w.descendants() if c.window_text() and c.window_text() != "System.Windows.Documents.Hyperlink"][-70:])
         except Exception as e: say(tag, e)
 def click(pat):
     for w in mt():
@@ -30,8 +30,16 @@ def click(pat):
                     say("click", c.element_info.control_type, c.window_text()); c.click_input(); return True
         except Exception as e: say("click", e)
 S.Popen([main]); time.sleep(14); shot("01-start")
-for i, pat in enumerate((r"this machine only", r"free|standard", r"^(next|continue|ok|finish|start|save|close)", r"^(next|continue|ok|finish|start|close)")):
-    click(pat); time.sleep(3); shot(f"01-{i}"); dump(f"after {pat}")
+def press(pat):
+    for w in mt():
+        for c in w.descendants(control_type="Button"):
+            try:
+                if re.search(pat, c.window_text() or "", re.I): say("press", c.window_text()); c.invoke(); return True
+            except Exception as e: say("press", e)
+click("this machine only"); time.sleep(2); click(r"^standard \(free\)"); time.sleep(1); dump("license")
+for i in range(4):
+    if not press(r"^(next|continue|ok|finish|start|save|done|apply|get started)"): break
+    time.sleep(3); shot(f"01-{i}"); dump(f"step {i}")
 t0 = time.time()
 (pathlib.Path("note-a.txt")).write_text("a"); (pathlib.Path("note-b.txt")).write_text("b")
 u = ctypes.windll.user32
@@ -44,7 +52,11 @@ for i in range(3):
         if i == 0: shot("02-" + cmd[-1])
         p.terminate()
 shot("03-end"); time.sleep(5); S.Popen([main]); time.sleep(6); shot("04-main"); dump("main")
-click(r"start (tag|stopwatch)|stopwatch|add tag|new tag"); time.sleep(3); shot("05-tag"); dump("tag"); time.sleep(12)
+press(r"stopwatch|add tag|new tag|start") or click(r"start (tag|stopwatch)|stopwatch|add tag|new tag"); time.sleep(3); shot("05-tag"); dump("tag"); time.sleep(3)
+for who in ("published", "fixed"):
+    for f in (r"C:\mt\Data\ManicTimeCore.db", r"C:\mt\Data\ManicTimeReports.db"):
+        r = S.run([rf"{who}\Scripts\aw-import-manictime.exe", "preview", f], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "COLUMNS": "150"})
+        for l in (r.stdout + r.stderr).splitlines()[-24:]: say(who, os.path.basename(f), r.returncode, l)
 dbs = [d for r in (r"C:\mt", os.environ["LOCALAPPDATA"], os.environ["APPDATA"], r"C:\ProgramData") for d in glob.glob(r + r"\**\*anic*.db*", recursive=True)]
 for d in dbs: say("file", d, os.path.getsize(d)); shutil.copy(d, out)
 for d in glob.glob("out/*.db"):

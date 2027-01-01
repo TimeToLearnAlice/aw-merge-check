@@ -15,6 +15,7 @@ jobs:
           tzutil.exe //s "Eastern Standard Time"
           curl -sSL -o mt.zip https://cdn.manictime.com/setup/v2026_3_3_0/manictime-portable-2026.3.3.0-win-x64.zip
           pip install -q pillow pywinauto
+          for v in published=TimeToBuildBob/aw-import-manictime fixed=TimeToLearnAlice/aw-import-manictime@fix/read-the-real-database; do python -m venv ${v%%=*}; ${v%%=*}/Scripts/pip install -q "git+https://github.com/${v#*=}" & done; wait
           7z x mt.zip -o'C:\mt' -y > /dev/null
       - run: python probe.py
         timeout-minutes: 6

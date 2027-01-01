@@ -4,6 +4,12 @@ git clone -q --recursive -j8 https://github.com/ActivityWatch/activitywatch.git 
 git -C aw-watcher-window fetch -q https://github.com/TimeToLearnAlice/aw-watcher-window "${WIN:-master}"
 if [ -n "$WIN" ]; then git -C aw-watcher-window checkout -q FETCH_HEAD; else git -C aw-watcher-window fetch -q https://github.com/ActivityWatch/aw-watcher-window master && git -C aw-watcher-window checkout -q FETCH_HEAD; fi
 echo "@@ $(python --version), watcher: $(git -C aw-watcher-window log --oneline -1)"
+# As on an ordinary machine: no C compiler. setuptools finds Visual Studio through vswhere and the registry.
+mv "/c/Program Files (x86)/Microsoft Visual Studio/Installer" "/c/Program Files (x86)/Microsoft Visual Studio/Installer.off"
+unset VS170COMNTOOLS VS160COMNTOOLS VS150COMNTOOLS
+python -m pip install -q setuptools; python -c "
+from setuptools._distutils import _msvccompiler as m
+print('@@ Visual Studio found:', m._find_vcvarsall('x86_amd64'))" || echo "@@ compiler check failed"
 python -m pip install -q poetry==2.2.1; python -m venv venv; source venv/Scripts/activate
 [ "$PACK" = yes ] && poetry install -q
 make build SKIP_WEBUI=true SKIP_SERVER_RUST=true > "$O/build.log" 2>&1; rc=$?

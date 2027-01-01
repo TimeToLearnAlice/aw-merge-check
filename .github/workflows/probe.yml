@@ -9,9 +9,6 @@ jobs:
       matrix:
         include:
           - { case: new-313, python: '3.13', win: build/pywin32-311 }
-          - { case: new-314, python: '3.14', win: build/pywin32-311 }
-          - { case: master-313, python: '3.13', win: '' }
-          - { case: package, python: '3.9', win: build/pywin32-311, pack: 'yes' }
     name: ${{ matrix.case }}
     runs-on: windows-latest
     timeout-minutes: 15
@@ -26,25 +23,3 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.case }}", path: "out/*", compression-level: 0 }
-  released:
-    runs-on: windows-latest
-    timeout-minutes: 10
-    env: { CASE: released }
-    steps:
-      - uses: actions/checkout@v4
-      - { run: ./run.ps1, shell: pwsh }
-  app:
-    needs: source
-    if: always()
-    strategy: { fail-fast: false, matrix: { case: [clean, over-0.14.6, old-in-system32] } }
-    name: app-${{ matrix.case }}
-    runs-on: windows-latest
-    timeout-minutes: 10
-    env: { CASE: "${{ matrix.case }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.9' }
-      - uses: actions/download-artifact@v4
-        with: { name: package, path: pk }
-      - { run: ./run.ps1, shell: pwsh }

@@ -1,36 +1,28 @@
-name: probe
-on: { push: { branches: ["probe/android-weeks"] } }
+name: unit
+on: { push: { branches: ["probe/android-unit-unused"] } }
 permissions: { contents: read }
 jobs:
-  p:
-    strategy:
-      fail-fast: false
-      matrix:
-        on:
-          - { api: 34, v: v0.14.3, m: stopped }
-          - { api: 34, v: v0.14.3, m: weekly }
-          - { api: 34, v: v0.14.3, m: untouched }
-          - { api: 34, v: v0.14.3, m: unused }
-          - { api: 34, v: v0.14.4b3, m: stopped }
-          - { api: 34, v: v0.14.4b3, m: untouched }
-          - { api: 34, v: v0.14.4b3, m: unused }
-          - { api: 30, v: v0.14.3, m: stopped }
-          - { api: 36, v: v0.14.4b3, m: unused }
-    name: a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
+  u:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env: { GH_TOKEN: "${{ github.token }}" }
+    strategy: { fail-fast: false, matrix: { what: [ onboarding, all, apk ] } }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh release download $V -R ActivityWatch/aw-android -p aw-android.apk -O apk/$V.apk
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.on.api }}
-          target: google_apis
-          arch: x86_64
-          profile: pixel_5
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
-          script: timeout 1400 python3 probe.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}", path: "out/*" }
+        with: { repository: TimeToLearnAlice/aw-android, ref: 521a0ee914cc2f682f8d44cc8ffa2afc30dde7bc, submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
+      - run: |
+          mkdir -p dist /tmp/l mobile/src/main/jniLibs
+          gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O dist/b3.apk
+          unzip -q dist/b3.apk 'lib/*' -d /tmp/l; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
+      - if: matrix.what == 'onboarding'
+        run: ./gradlew testStandardDebugUnitTest --tests '*OnboardingPagesTest*' 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
+      - if: matrix.what == 'all'
+        run: ./gradlew testStandardDebugUnitTest 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
+      - if: matrix.what == 'apk'
+        run: ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/fix.apk; rm dist/b3.apk
+      - if: matrix.what == 'apk'
+        uses: actions/upload-artifact@v4
+        with: { name: apk, path: dist/fix.apk }

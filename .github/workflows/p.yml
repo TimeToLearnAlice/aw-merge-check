@@ -1,28 +1,39 @@
-name: unit
-on: { push: { branches: ["probe/android-unit-unused"] } }
+name: join
+on: { push: { branches: ["probe/join-541"] } }
 permissions: { contents: read }
 jobs:
   u:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
-    env: { GH_TOKEN: "${{ github.token }}" }
-    strategy: { fail-fast: false, matrix: { what: [ one, all, without ] } }
+    strategy: { fail-fast: false, matrix: { with: [ "540", "519", "523", "520", "521", "522", "525", "526", "529", "530", "531", "511" ] } }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/aw-android, ref: "${{ matrix.what == 'without' && 'c75ba5d334b2e4909e0a15da3164d25ebb48ee07' || 'a2762f7aae730bb73bebd5efd75caedb151e1946' }}", submodules: recursive }
+        with: { repository: ActivityWatch/aw-android, ref: master, submodules: recursive, fetch-depth: 0, persist-credentials: false }
+      - name: join
+        run: |
+          set -eo pipefail
+          git config user.name x; git config user.email x@example.invalid
+          git fetch -q --no-recurse-submodules origin a2762f7aae730bb73bebd5efd75caedb151e1946 pull/${{ matrix.with }}/head:other
+          git merge -q --no-edit a2762f7aae730bb73bebd5efd75caedb151e1946
+          git merge -q --no-edit other
+          git submodule update --init --recursive
+          git log --oneline -4; grep -c MY_PACKAGE_REPLACED mobile/src/main/AndroidManifest.xml
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: gradle }
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
-      - run: |
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
           mkdir -p dist /tmp/l mobile/src/main/jniLibs
           gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O dist/b3.apk
           unzip -q dist/b3.apk 'lib/*' -d /tmp/l; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
-      - if: matrix.what == 'one' || matrix.what == 'without'
-        run: ./gradlew testStandardDebugUnitTest --tests '*AlarmReceiverBootTest*' 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
-      - if: matrix.what == 'all'
-        run: ./gradlew testStandardDebugUnitTest 2>&1 | tail -60; test ${PIPESTATUS[0]} = 0
-      - if: matrix.what == 'apk'
-        run: ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/fix.apk; rm dist/b3.apk
-      - if: matrix.what == 'apk'
-        uses: actions/upload-artifact@v4
-        with: { name: apk, path: dist/fix.apk }
+      - name: tests
+        run: |
+          set -o pipefail
+          ./gradlew testStandardDebugUnitTest 2>&1 | tail -60
+          python3 - <<'P'
+          import glob, re
+          t = f = 0
+          for p in glob.glob("mobile/build/test-results/testStandardDebugUnitTest/*.xml"):
+              m = re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"', open(p).read()); t += int(m[1]); f += int(m[2]) + int(m[3])
+          print("RESULT tests", t, "failed", f); assert t > 50
+          P

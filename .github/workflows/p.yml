@@ -3,9 +3,11 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   p:
+    strategy: { fail-fast: false, matrix: { ed: [free, trial] } }
+    name: ${{ matrix.ed }}
     runs-on: windows-latest
     timeout-minutes: 9
-    env: { PYTHONUTF8: "1", PYTHONUNBUFFERED: "1" }
+    env: { ED: "${{ matrix.ed }}", PYTHONUTF8: "1", PYTHONUNBUFFERED: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,4 +23,4 @@ jobs:
         timeout-minutes: 6
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: out, path: "out/*" }
+        with: { name: "${{ matrix.ed }}", path: "out/*" }

@@ -36,9 +36,9 @@ def press(pat):
             try:
                 if re.search(pat, c.window_text() or "", re.I): say("press", c.window_text()); c.invoke(); return True
             except Exception as e: say("press", e)
-click("this machine only"); time.sleep(2); click(r"^standard \(free\)"); time.sleep(1); dump("license")
-for i in range(4):
-    if not press(r"^(next|continue|ok|finish|start|save|done|apply|get started)"): break
+click("this machine only"); time.sleep(2); click({"free": r"^standard \(free\)", "trial": r"^professional \(trial\)"}[os.environ["ED"]]); time.sleep(1); dump("license")
+for i in range(6):
+    if not (press(r"^yes") or press(r"^(finish|start|ok|continue|save|done|apply|get started)") or press(r"^next")): break
     time.sleep(3); shot(f"01-{i}"); dump(f"step {i}")
 t0 = time.time()
 (pathlib.Path("note-a.txt")).write_text("a"); (pathlib.Path("note-b.txt")).write_text("b")
@@ -52,7 +52,7 @@ for i in range(3):
         if i == 0: shot("02-" + cmd[-1])
         p.terminate()
 shot("03-end"); time.sleep(5); S.Popen([main]); time.sleep(6); shot("04-main"); dump("main")
-press(r"stopwatch|add tag|new tag|start") or click(r"start (tag|stopwatch)|stopwatch|add tag|new tag"); time.sleep(3); shot("05-tag"); dump("tag"); time.sleep(3)
+press(r"stopwatch|add tag|new tag|^start") or click(r"stopwatch|add tag|new tag|^start"); time.sleep(3); shot("05-tag"); dump("tag"); time.sleep(3)
 for who in ("published", "fixed"):
     for f in (r"C:\mt\Data\ManicTimeCore.db", r"C:\mt\Data\ManicTimeReports.db"):
         r = S.run([rf"{who}\Scripts\aw-import-manictime.exe", "preview", f], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "COLUMNS": "150"})

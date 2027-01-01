@@ -26,9 +26,12 @@ Start-Process "$a\aw-qt.exe" -WorkingDirectory C:\
 for ($i=0; $i -lt 40; $i++) { Start-Sleep 1; try { $b = Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/ -TimeoutSec 3; if (@($b.PSObject.Properties).Count -ge 2) { break } } catch {} }
 "note" | Set-Content C:\own-program.txt
 Start-Process notepad C:\own-program.txt; Front 'own-program'
-$pw = 'Aw!' + [guid]::NewGuid().ToString('N').Substring(0,12); net user other $pw /add | Out-Null
-$c = New-Object pscredential 'other', (ConvertTo-SecureString $pw -AsPlainText -Force)
-Start-Process C:\Windows\System32\charmap.exe -Credential $c -WorkingDirectory C:\; Front 'Character Map'   # refused to OpenProcess: the WMI way
+# A program whose process nobody may open, like one of another user: the watcher has to ask WMI
+Add-Type -Namespace W -Name K -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr OpenProcess(uint a, bool i, int p); [DllImport("advapi32.dll", SetLastError=true)] public static extern bool SetKernelObjectSecurity(IntPtr h, int i, byte[] d);'
+$m = Start-Process C:\Windows\System32\charmap.exe -PassThru
+$sd = New-Object Security.AccessControl.RawSecurityDescriptor 'D:(D;;GA;;;WD)'; $d = New-Object byte[] $sd.BinaryLength; $sd.GetBinaryForm($d, 0)
+"@@ locked: $([W.K]::SetKernelObjectSecurity($m.Handle, 4, $d)), opens: $([W.K]::OpenProcess(0x1000, $false, $m.Id) -ne 0)"
+Front 'Character Map'
 "@@ running: " + ((Get-Process aw-* | Sort-Object Name | ForEach-Object Name) -join ', ')
 foreach ($p in Get-Process aw-*) { $p.Modules | Where-Object ModuleName -match '^(pywintypes|pythoncom|vcruntime140|win32api|win32gui)' | ForEach-Object { "@@ loaded by $($p.Name): $($_.FileName) $($_.FileVersionInfo.FileVersion)" } }
 foreach ($k in (Invoke-RestMethod http://127.0.0.1:5600/api/0/buckets/).PSObject.Properties.Name) { foreach ($e in (Invoke-RestMethod "http://127.0.0.1:5600/api/0/buckets/$k/events?limit=8")) { "@@ recorded $k`: $([math]::Round($e.duration,1)) s $($e.data | ConvertTo-Json -Compress)" } }

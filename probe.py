@@ -29,14 +29,14 @@ def click(pat):
                 if re.search(pat, c.window_text() or "", re.I) and c.is_visible():
                     say("click", c.element_info.control_type, c.window_text()); c.click_input(); return True
         except Exception as e: say("click", e)
-S.Popen([main]); time.sleep(14); shot("01-start")
+S.Popen([main]); time.sleep(12); shot("01-start")
 def press(pat):
     for w in mt():
         for c in w.descendants(control_type="Button"):
             try:
                 if re.search(pat, c.window_text() or "", re.I): say("press", c.window_text()); c.invoke(); return True
             except Exception as e: say("press", e)
-click("this machine only"); time.sleep(2); click({"free": r"^standard \(free\)", "trial": r"^professional \(trial\)"}[os.environ["ED"]]); time.sleep(1); dump("license")
+any(click("this machine only") or time.sleep(3) for _ in range(20)); time.sleep(2); click({"free": r"^standard \(free\)", "trial": r"^professional \(trial\)"}[os.environ["ED"]]); time.sleep(1); dump("license")
 for i in range(6):
     if not (press(r"^yes") or press(r"^(finish|start|ok|continue|save|done|apply|get started)") or press(r"^next")): break
     time.sleep(3); shot(f"01-{i}"); dump(f"step {i}")

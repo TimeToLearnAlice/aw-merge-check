@@ -3,7 +3,7 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   lock:
-    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022], only: [v0.14.6, master, fix] } }
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022], only: [fix] } }
     name: ${{ matrix.os }} ${{ matrix.only }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 9
@@ -18,7 +18,7 @@ jobs:
           gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -O aw.zip &
           pip install -q "git+https://github.com/ActivityWatch/aw-watcher-afk@f8224774c11e52e71dc59b4cf202d8b60a71dfc4"
           curl -sSL -o PsExec64.exe https://live.sysinternals.com/PsExec64.exe
-          pip install -q --no-deps --target fixlib "git+https://github.com/TimeToLearnAlice/aw-watcher-afk@fix/windows-lock-screen-app"
+          pip install -q --no-deps --target fixlib "git+https://github.com/TimeToLearnAlice/aw-watcher-afk@b3eef94f55862ac0c8870181420fc7b97784765d"
           wait
           7z x aw.zip -o'C:\t' -y > /dev/null
       - run: python probe.py

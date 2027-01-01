@@ -1,5 +1,5 @@
 {
- "when": "2026-12-31T11:14+00:00",
+ "when": "2027-01-01T11:21+00:00",
  "repos": [
   "activitywatch",
   "activitywatch.github.io",
@@ -58,7 +58,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -69,7 +69,7 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-27",
    "draft": true,
-   "head": "a176a4f509877269c215cf1858160eadffa9dd8d",
+   "head": "7e6e96df6563f18f571ad10f0c7fad54f6deac68",
    "master": "dd387d10ab7baed5d7689a3728408a4018cba90b",
    "behind": 23,
    "state": "fits",
@@ -80,7 +80,7 @@
    ],
    "breaks": {},
    "passed": 872,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -102,7 +102,7 @@
    ],
    "breaks": {},
    "passed": 872,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -137,7 +137,7 @@
     ]
    },
    "passed": 901,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {
     "ubuntu": [
      "tests: scripts/tests/test_bundle_cost.py::test_a_whole_period_that_takes_too_long_is_not_measured",
@@ -171,7 +171,7 @@
    ],
    "breaks": {},
    "passed": 879,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -181,7 +181,7 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-31",
    "draft": false,
-   "head": "48033dba37e0aa4cf4a84dfc617d51b3feb8bf69",
+   "head": "4b98571e9b0e2cded26ffe5a7a51d49215c7c524",
    "master": "dd387d10ab7baed5d7689a3728408a4018cba90b",
    "behind": 0,
    "state": "fits",
@@ -193,7 +193,7 @@
    ],
    "breaks": {},
    "passed": 949,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -212,7 +212,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -231,7 +231,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -253,7 +253,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -272,7 +272,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -291,7 +291,25 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "activitywatch.github.io",
+   "n": 129,
+   "title": "fix(downloads): send /download, /install and /android to the downloads page",
+   "author": "TimeToBuildBob",
+   "opened": "2027-01-01",
+   "draft": true,
+   "head": "27e0ee6c53f2d46d6ae2c3767238640dd046e1e3",
+   "master": "ae61849f278184410f9f9d551556b8b2bb527645",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [],
+   "breaks": {},
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -310,7 +328,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -328,7 +346,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -347,7 +365,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -366,7 +384,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -390,7 +408,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -419,7 +437,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -440,7 +458,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -456,13 +474,13 @@
    "behind": 47,
    "state": "fits",
    "conflicts": [],
-   "order": 11,
+   "order": 12,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -477,13 +495,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 7,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -503,7 +521,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -519,13 +537,13 @@
    "behind": 2,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
+   "order": 9,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -545,7 +563,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -566,7 +584,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -587,7 +605,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -603,13 +621,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 8,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -624,13 +642,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
+   "order": 10,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -645,13 +663,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 4,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -666,13 +684,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -687,13 +705,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 2,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -713,7 +731,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -734,7 +752,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -750,13 +768,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 5,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -771,13 +789,13 @@
    "behind": 6,
    "state": "fits",
    "conflicts": [],
-   "order": 12,
+   "order": 13,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -792,13 +810,13 @@
    "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 6,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -813,13 +831,13 @@
    "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 14,
+   "order": 15,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -834,13 +852,13 @@
    "behind": 4,
    "state": "fits",
    "conflicts": [],
-   "order": 13,
+   "order": 14,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -860,7 +878,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -876,13 +894,34 @@
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 11,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-android",
+   "n": 535,
+   "title": "fix(onboarding): say that private tabs are recorded before browser logging is turned on",
+   "author": "TimeToBuildBob",
+   "opened": "2027-01-01",
+   "draft": false,
+   "head": "bfeac4a9602c0c529ca48c8ba56a42f502bbca1d",
+   "master": "ffd97ef18f46c4c488279d3508301ccb93c5a7ae",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -904,7 +943,7 @@
    ],
    "breaks": {},
    "passed": 634,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -926,7 +965,7 @@
    ],
    "breaks": {},
    "passed": 646,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -946,7 +985,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -967,7 +1006,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -978,18 +1017,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "2801692bbf976a4463f13deaf85c0557deb6ad70",
-   "master": "5202e884336feebdce64b9938c1d609167f1ecf4",
-   "behind": 5,
+   "master": "77502899def11107cf414fca30f079f66baebfcc",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 2,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 855,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 889,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1000,18 +1039,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "6a6463855aebee0641ce2333651ee15bb762756c",
-   "master": "5202e884336feebdce64b9938c1d609167f1ecf4",
-   "behind": 5,
+   "master": "77502899def11107cf414fca30f079f66baebfcc",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 862,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 896,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1022,30 +1061,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "5c6677814b4599ca6b0570df49ef198e35329276",
-   "master": "5202e884336feebdce64b9938c1d609167f1ecf4",
-   "behind": 5,
-   "state": "fits",
-   "conflicts": [],
-   "order": 2,
-   "tested_on": [
-    "ubuntu",
-    "windows"
-   ],
-   "breaks": {},
-   "passed": 853,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-core",
-   "n": 261,
-   "title": "perf(peewee): don't rewrite the index when a heartbeat extends an event",
-   "author": "TimeToLearnAlice",
-   "opened": "2026-12-31",
-   "draft": false,
-   "head": "c6f4d5236563360001b70f3e03288b6c2f627e89",
-   "master": "5202e884336feebdce64b9938c1d609167f1ecf4",
-   "behind": 0,
+   "master": "77502899def11107cf414fca30f079f66baebfcc",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -1054,8 +1071,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 850,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 887,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1075,7 +1092,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1095,7 +1112,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1114,7 +1131,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1134,7 +1151,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1152,7 +1169,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1171,7 +1188,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1190,7 +1207,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1218,7 +1235,7 @@
     ]
    },
    "passed": 35,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1241,7 +1258,7 @@
    ],
    "breaks": {},
    "passed": 37,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1263,7 +1280,7 @@
    ],
    "breaks": {},
    "passed": 46,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1285,7 +1302,7 @@
    ],
    "breaks": {},
    "passed": 39,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1296,8 +1313,8 @@
    "opened": "2024-12-19",
    "draft": false,
    "head": "3f2e24358ee94eeabeccd485135d0c4e4314d681",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 55,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 59,
    "state": "conflict",
    "conflicts": [
     "tests/test_persist_toggles.py"
@@ -1305,7 +1322,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1317,8 +1334,8 @@
    "opened": "2026-12-17",
    "draft": false,
    "head": "dc3d4b3786df299e1ce86f4620334d0dbcd72bf9",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 10,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 14,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -1327,42 +1344,20 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 655,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 656,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
    "repo": "aw-qt",
-   "n": 196,
-   "title": "fix: cope with a slow server, a taken port and a module that can't start",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-27",
-   "draft": false,
-   "head": "7d2c04ed950f0b506af0c8f8f3389457ea29aeaa",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 1,
-   "state": "fits",
-   "conflicts": [],
-   "tested_on": [
-    "ubuntu",
-    "windows"
-   ],
-   "breaks": {},
-   "passed": 651,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {},
-   "order": null
-  },
-  {
-   "repo": "aw-qt",
    "n": 198,
-   "title": "fix(tray): keep Quit reachable without a tray, and close the message when one turns up",
+   "title": "fix(tray): keep no-tray controls available and show server failures",
    "author": "TimeToBuildBob",
    "opened": "2026-12-27",
    "draft": false,
-   "head": "fcc1b65e48b45ee80174f99375e659cd5778698b",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 6,
+   "head": "0ee13ebfbef94c8bf3a84ec68f2c77817e25028e",
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -1371,8 +1366,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 653,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 661,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1383,8 +1378,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "01bcf4fd5be5bd864ea4ceea3f0fb0da628f2a5f",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 6,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 10,
    "state": "fits",
    "conflicts": [],
    "order": 3,
@@ -1393,8 +1388,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 660,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 661,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1405,8 +1400,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "6070c160a4d98893dfab2a939c909d9ec0615533",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 0,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -1414,8 +1409,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 672,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 673,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1427,8 +1422,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "6c242fcd97315d0e047cf74370a007551c87434a",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 2,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 6,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -1436,8 +1431,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 664,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 665,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1448,18 +1443,19 @@
    "author": "TimeToLearnAlice",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "a903088d0c5d47faf3964e0c0a1cc1b299d4802d",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 2,
+   "head": "44790f3e56cefc9f3b0ee1580916dcb1e23a5720",
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
    "order": 6,
    "tested_on": [
+    "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 599,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 673,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1470,8 +1466,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "bd1f1cd498045779a39beace990aad4d546d9ee6",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 2,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 6,
    "state": "fits",
    "conflicts": [],
    "order": 4,
@@ -1480,8 +1476,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 677,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 678,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1492,8 +1488,8 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "c78f982143a2a46c03071ebaf38a9a3489bd7bbe",
-   "master": "3c4e254f86cc938b8e148c8955bd165f3720d8b1",
-   "behind": 1,
+   "master": "b9b6e801aca686f3c8bf8f8dae6c6562bab32e9c",
+   "behind": 5,
    "state": "fits",
    "conflicts": [],
    "order": 5,
@@ -1502,8 +1498,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 660,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 661,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1523,29 +1519,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-server",
-   "n": 291,
-   "title": "fix(deps): bump aw-core for long events, damaged databases and slow category rules",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-26",
-   "draft": false,
-   "head": "1c8747d769fec828887b27324aaf715fb5429709",
-   "master": "373dcdfebcf1a48a10f6f7c987124b4237aab089",
-   "behind": 12,
-   "state": "fits",
-   "conflicts": [],
-   "order": 3,
-   "tested_on": [
-    "ubuntu",
-    "windows"
-   ],
-   "breaks": {},
-   "passed": 670,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1556,18 +1530,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "0af59f22a3a27db59664b1c23816b99676e12dfa",
-   "master": "373dcdfebcf1a48a10f6f7c987124b4237aab089",
-   "behind": 13,
+   "master": "2bc47b862a220577dc190d1a15a80cd817402d50",
+   "behind": 16,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 669,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 720,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1578,8 +1552,30 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "05db1f65e15612f9c1da20e0eef559136248f115",
-   "master": "373dcdfebcf1a48a10f6f7c987124b4237aab089",
-   "behind": 13,
+   "master": "2bc47b862a220577dc190d1a15a80cd817402d50",
+   "behind": 16,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 716,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server",
+   "n": 309,
+   "title": "fix(rest): reject negative event ids on write",
+   "author": "Saksham576",
+   "opened": "2026-12-31",
+   "draft": false,
+   "head": "03efd8d3dd66770b26502cb060f8ad8cfaef72bc",
+   "master": "2bc47b862a220577dc190d1a15a80cd817402d50",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -1588,8 +1584,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 665,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 720,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1600,8 +1596,8 @@
    "opened": "2020-05-31",
    "draft": true,
    "head": "c4233211cceca1295ed06254c195122288848cb4",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 713,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 717,
    "state": "conflict",
    "conflicts": [
     "Makefile",
@@ -1613,7 +1609,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1625,8 +1621,8 @@
    "opened": "2020-11-01",
    "draft": true,
    "head": "e43829b2f4032a09e9ba61b1d89baea16e38a0a9",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 643,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 647,
    "state": "conflict",
    "conflicts": [
     "aw-query/src/functions.rs",
@@ -1636,7 +1632,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1648,8 +1644,8 @@
    "opened": "2026-07-28",
    "draft": false,
    "head": "8da2e3ed4f3339677150fe7817a5018db5f248a6",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 290,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 294,
    "state": "conflict",
    "conflicts": [
     "Cargo.lock"
@@ -1657,7 +1653,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1668,19 +1664,19 @@
    "author": "TimeToBuildBob",
    "opened": "2026-10-02",
    "draft": false,
-   "head": "f3b48d5e19a3e82da3d9362e3e8a0e9b056f8522",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 5,
+   "head": "2a198d80212ff3cfdc614c037d9d92ac86c5393c",
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
-   "order": 16,
+   "order": 17,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1069,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1082,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1691,8 +1687,8 @@
    "opened": "2026-10-06",
    "draft": true,
    "head": "d000dd243798d40bc4f22a4dd068b8bfd495c42b",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 108,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 112,
    "state": "conflict",
    "conflicts": [
     "aw-datastore/src/datastore.rs",
@@ -1701,7 +1697,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1713,8 +1709,8 @@
    "opened": "2026-10-06",
    "draft": false,
    "head": "3ecf150ce1996d685d98f61f83d318a7445d1576",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 22,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 26,
    "state": "conflict",
    "conflicts": [
     "aw-sync/README.md",
@@ -1724,7 +1720,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1736,8 +1732,8 @@
    "opened": "2026-12-11",
    "draft": false,
    "head": "b7f931b3c12caa5841cc45a525bedf1d6870f948",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 96,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 100,
    "state": "conflict",
    "conflicts": [
     "aw-sync/src/accessmethod.rs",
@@ -1746,7 +1742,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1758,8 +1754,8 @@
    "opened": "2026-12-11",
    "draft": false,
    "head": "b1d1544cd885276898c43374a1c18078449eed52",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 96,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 100,
    "state": "conflict",
    "conflicts": [
     "aw-query/src/functions.rs",
@@ -1770,7 +1766,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1782,18 +1778,18 @@
    "opened": "2026-12-17",
    "draft": false,
    "head": "6f4c4a648ee9d0548e251fecf36c72c73fc3f72b",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
-   "order": 17,
+   "order": 18,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1067,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1080,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1804,18 +1800,18 @@
    "opened": "2026-12-24",
    "draft": false,
    "head": "d730df6e3dab55c1b82e190890d70336fd7f726e",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 80,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 84,
    "state": "fits",
    "conflicts": [],
-   "order": 14,
+   "order": 15,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1072,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1085,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1826,8 +1822,8 @@
    "opened": "2026-12-27",
    "draft": true,
    "head": "69d4ff5d6c96ce3a54f5e67d94e1cb4a2a45ae1b",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -1835,8 +1831,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 1079,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1092,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1848,18 +1844,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "915503ef894f5465e3742caea51a5736127c2d43",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 12,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1077,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1090,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1870,8 +1866,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "a6bc42a9c300096867c6a6aed9e51831bdffa72c",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -1879,8 +1875,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 1103,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1116,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -1892,18 +1888,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "bbbf7b9f09b2542e3f3ab55f31849a0b4ed35fec",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
-   "order": 1,
+   "order": 2,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1068,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1081,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1914,18 +1910,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "6286f2c1bc462efd71f3744d0044eaf47bc6a353",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
-   "order": 15,
+   "order": 16,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1070,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1083,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1936,18 +1932,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "33fef69ea144fc26d4076e90a444a94a1b92578d",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
-   "order": 12,
+   "order": 14,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1072,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1085,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1958,18 +1954,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "c84b3aa2537e2104d7090b3e27419b03e76fd585",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 16,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 20,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1068,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1081,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -1980,40 +1976,18 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "34640efa09f91ff3720d40b096c4298ad4e4fc7e",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 19,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 23,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 9,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1072,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-server-rust",
-   "n": 1037,
-   "title": "fix(privacy): match a rule however the accents are stored",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-29",
-   "draft": false,
-   "head": "f3a9c5acdfa2f290eb56a5eead9ab0bf0fcf5f1e",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 5,
-   "state": "fits",
-   "conflicts": [],
-   "order": 13,
-   "tested_on": [
-    "ubuntu",
-    "windows"
-   ],
-   "breaks": {},
-   "passed": 1075,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1085,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2024,8 +1998,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "e5ef7aebe4df785072f21db57ef4ac394e5a1424",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2033,8 +2007,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 1107,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1120,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2046,8 +2020,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "01f581e164ed82505a1a146588647f9e35e6f49d",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 13,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 17,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2055,8 +2029,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 1070,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1083,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2068,18 +2042,18 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "4bd5d56fe86876820ef34679e2beada928aaf69e",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 11,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 15,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
+   "order": 10,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1068,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1081,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2090,8 +2064,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "076f4f9cbab7f654de71ed370404ed87d0e38567",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2099,8 +2073,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 1079,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1092,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2112,18 +2086,18 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "d59e4ecfe5b66e5d5ac061d811cf1c7db8c2bd64",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 2,
+   "order": 3,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1068,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1081,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2134,18 +2108,18 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "4e5d526d3c5ca4a03e158a334a7f39975f5ed621",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 8,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1070,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1083,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2156,18 +2130,18 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "dc9843e34ba8de0c1ac4a5859daad441c932a2ec",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 9,
+   "order": 11,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1071,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1084,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2178,18 +2152,18 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "bac558880e437a4f97137778796cb06d6eea62cf",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 11,
+   "order": 13,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1075,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1088,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2200,18 +2174,18 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "8ae3192f9caf94702620cefa187689c7f4ce58bf",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 9,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 13,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 4,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1068,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1081,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2222,18 +2196,18 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "837056cf8a2167bdcdd03f5e13186e88506bdc5c",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 8,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 12,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 1070,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1083,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2244,8 +2218,8 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "391d148ea604cb3b9ed5056494200003fc5af192",
-   "master": "ca0d8865af606efccc5c35bef4b1fe88abe92c9d",
-   "behind": 4,
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2253,10 +2227,54 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 1069,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 1082,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1063,
+   "title": "fix(datastore): save answered writes on close after a failed commit",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-31",
+   "draft": false,
+   "head": "6b121c7a0ea6e62b8cd16ebc42e0a998a8a53706",
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 4,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1082,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-server-rust",
+   "n": 1067,
+   "title": "fix(service): restart aw-server after a crash",
+   "author": "tobixen",
+   "opened": "2027-01-01",
+   "draft": false,
+   "head": "40a2ecbbe7e01ceb6d9409deb12e797c23a3deed",
+   "master": "e061d078e49b1a3da33996bd8b869a6fae2ed814",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 1,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 1080,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
   },
   {
    "repo": "aw-tauri",
@@ -2266,8 +2284,8 @@
    "opened": "2026-01-21",
    "draft": true,
    "head": "9c547b5e2240903dc9e8e30f124e0a459852c623",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 80,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 81,
    "state": "conflict",
    "conflicts": [
     "src-tauri/src/autostart.rs",
@@ -2276,7 +2294,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2287,8 +2305,8 @@
    "opened": "2026-09-23",
    "draft": false,
    "head": "1448717ce55ee9c63c415c805eadd91be6a0b61a",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 98,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 99,
    "state": "conflict",
    "conflicts": [
     "src-tauri/Cargo.lock"
@@ -2296,7 +2314,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2307,8 +2325,8 @@
    "opened": "2026-12-06",
    "draft": false,
    "head": "5850e4f982c46dbc091a9bb6b32959c7fb8dd303",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 25,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 26,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2316,8 +2334,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 276,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 277,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2328,18 +2346,18 @@
    "opened": "2026-12-08",
    "draft": false,
    "head": "82f27862aa2f9ea94f57fc6f0a0affdd724d4e3d",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 68,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 69,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 6,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 250,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 251,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2350,8 +2368,8 @@
    "opened": "2026-12-08",
    "draft": false,
    "head": "1837f4517a9693c13bbedfd98898347ecd6d8434",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 68,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 69,
    "state": "conflict",
    "conflicts": [
     "src-tauri/src/logging.rs"
@@ -2359,7 +2377,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2370,8 +2388,8 @@
    "opened": "2026-12-26",
    "draft": false,
    "head": "931b8a73f33dd1552dd5233b2f8df8de45946ffe",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 11,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 12,
    "state": "fits",
    "conflicts": [],
    "order": 10,
@@ -2380,8 +2398,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 250,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 251,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2392,18 +2410,18 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "2d735cb4b6438f6b14e89688c87e8d3de2bd1b97",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 0,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 5,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 248,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 249,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2414,8 +2432,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "5ee560d722befad4e0cffea75507a7f4068d3389",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 8,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 9,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2423,8 +2441,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 247,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 248,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2435,8 +2453,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "ad5f117a5b96eed741363e22eaf811963f1a25c9",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 25,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 26,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2444,8 +2462,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 252,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 253,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2456,8 +2474,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "b0856c4c7aeb4c687f23af1023ec2ffafedcd56d",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 24,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 25,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -2466,8 +2484,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 247,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 248,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2477,9 +2495,9 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "45728e0c821518c496b7028aa694804e5b30e2c7",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 19,
+   "head": "ee77df1175b2d8142b5f762777175b11488e2bc0",
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 20,
    "state": "fits",
    "conflicts": [],
    "order": 11,
@@ -2488,8 +2506,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 257,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 258,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2500,8 +2518,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "291ece4399063fddb53d5806ab82353e9881a559",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 19,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 20,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2509,8 +2527,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 247,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 248,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2521,18 +2539,18 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "bc49e36463a38486b0f70cf33df24e5b1741dda1",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 16,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 17,
    "state": "fits",
    "conflicts": [],
-   "order": 5,
+   "order": 4,
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
-   "passed": 250,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 251,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2543,8 +2561,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "13bb97ee514e8a92b2929892145feab7d2284a9f",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 14,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 15,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2552,8 +2570,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 249,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 250,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2564,8 +2582,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "1977f6ab6d03373bc7e6f3ce1fe1b3cdae2a01df",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 7,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 8,
    "state": "fits",
    "conflicts": [],
    "order": 8,
@@ -2574,8 +2592,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 261,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 262,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2586,8 +2604,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "8638fd5dd76335e35bd060fc897963dc2497f9e2",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 18,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 19,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -2596,8 +2614,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 247,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 248,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2608,8 +2626,8 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "d6228ddca1484ff85e2f8a985f9aa44382f473df",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 14,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 15,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -2621,8 +2639,8 @@
      "tests: error[E0061]: this function takes 4 arguments but 3 arguments were supplied"
     ]
    },
-   "passed": 247,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 248,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2633,11 +2651,11 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "a12f3e6f08eb2bbe5b9e162c923947fb65aaafdc",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 14,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 15,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 3,
    "tested_on": [
     "ubuntu"
    ],
@@ -2650,7 +2668,7 @@
     ]
    },
    "passed": 1,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2661,8 +2679,8 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "fd50a4b86b7e86cbfbe49bc4ebee6fd83403c36d",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
-   "behind": 8,
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 9,
    "state": "fits",
    "conflicts": [],
    "order": 9,
@@ -2671,30 +2689,51 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 250,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 251,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
    "repo": "aw-tauri",
-   "n": 452,
-   "title": "fix(linux): keep the AppImage's copy out of ~/.cache",
-   "author": "TimeToLearnAlice",
+   "n": 456,
+   "title": "fix(export): remove files after a reported native export failure",
+   "author": "TimeToBuildBob",
    "opened": "2026-12-31",
    "draft": false,
-   "head": "01fb1fcc3b0fe2b6724b3faa8237f38cf38411b1",
-   "master": "c78d46d84dd9182892762928136ab3c80a9d9290",
+   "head": "205d48ebb58e5cfe50ea2296403721d902d6e098",
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
    "behind": 0,
    "state": "fits",
    "conflicts": [],
-   "order": 3,
+   "order": 7,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 257,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-tauri",
+   "n": 457,
+   "title": "build(deps): bump rustls to 0.23.46 and cookie to 0.18.3",
+   "author": "TimeToBuildBob",
+   "opened": "2027-01-01",
+   "draft": true,
+   "head": "6de5fb7396ceebfe8baef5f890def81788e11f7c",
+   "master": "7cfa04a590dfa1872d2815feaa0c5624c0a7bec1",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
    "tested_on": [
     "ubuntu",
     "windows"
    ],
    "breaks": {},
    "passed": 248,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2705,8 +2744,8 @@
    "opened": "2025-02-06",
    "draft": false,
    "head": "512f2af28d42fb88c10631e6a0582cdc8817082a",
-   "master": "f8224774c11e52e71dc59b4cf202d8b60a71dfc4",
-   "behind": 27,
+   "master": "192b5d34d94d20bd9d6facfa358025e473362366",
+   "behind": 28,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_afk/listeners.py",
@@ -2717,7 +2756,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2729,8 +2768,8 @@
    "opened": "2026-10-02",
    "draft": false,
    "head": "e2f1a08b6f608c0a6d5ea0eb6b37b51ae0b34e5c",
-   "master": "f8224774c11e52e71dc59b4cf202d8b60a71dfc4",
-   "behind": 0,
+   "master": "192b5d34d94d20bd9d6facfa358025e473362366",
+   "behind": 1,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -2739,8 +2778,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 152,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 157,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2751,8 +2790,8 @@
    "opened": "2026-10-02",
    "draft": false,
    "head": "78a2cd1db2df3d52e6d53b8bb2d9231dbf1064f0",
-   "master": "f8224774c11e52e71dc59b4cf202d8b60a71dfc4",
-   "behind": 9,
+   "master": "192b5d34d94d20bd9d6facfa358025e473362366",
+   "behind": 10,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -2761,8 +2800,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 160,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 165,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2773,8 +2812,8 @@
    "opened": "2026-12-09",
    "draft": false,
    "head": "c45c0fb6463fb229861143825974fb799529406e",
-   "master": "f8224774c11e52e71dc59b4cf202d8b60a71dfc4",
-   "behind": 7,
+   "master": "192b5d34d94d20bd9d6facfa358025e473362366",
+   "behind": 8,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_afk/macos.py"
@@ -2782,7 +2821,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2794,17 +2833,17 @@
    "opened": "2026-12-24",
    "draft": true,
    "head": "551a65d88e82e61da64b0e95e15edd85978fc01d",
-   "master": "f8224774c11e52e71dc59b4cf202d8b60a71dfc4",
-   "behind": 0,
-   "state": "fits",
-   "conflicts": [],
-   "tested_on": [
-    "ubuntu",
-    "windows"
+   "master": "192b5d34d94d20bd9d6facfa358025e473362366",
+   "behind": 1,
+   "state": "conflict",
+   "conflicts": [
+    "aw_watcher_afk/windows.py",
+    "tests/test_afk_windows_lock.py"
    ],
+   "tested_on": [],
    "breaks": {},
-   "passed": 219,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2861,7 +2900,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2880,7 +2919,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2900,7 +2939,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2922,7 +2961,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2943,7 +2982,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -2954,8 +2993,8 @@
    "opened": "2025-06-29",
    "draft": false,
    "head": "37b2911ebebfd1eabe326fef89f4dfc09b1af4a0",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 85,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 88,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/build.yml",
@@ -2970,7 +3009,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -2982,8 +3021,8 @@
    "opened": "2026-10-12",
    "draft": true,
    "head": "96b92902e3f2ebf04d7369758919f553d96e0b69",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 65,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 68,
    "state": "conflict",
    "conflicts": [
     "src/background/heartbeat.ts",
@@ -2994,7 +3033,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3006,16 +3045,16 @@
    "opened": "2026-12-06",
    "draft": false,
    "head": "7eb65a86816e27862480c54c44f113ffda685ac6",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 1,
-   "state": "fits",
-   "conflicts": [],
-   "tested_on": [
-    "ubuntu"
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 4,
+   "state": "conflict",
+   "conflicts": [
+    "src/background/main.ts"
    ],
+   "tested_on": [],
    "breaks": {},
-   "passed": 349,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3027,8 +3066,8 @@
    "opened": "2026-12-18",
    "draft": false,
    "head": "46320ef9c58c22aefa8f0028ce8a2b5246d10b05",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 44,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 47,
    "state": "conflict",
    "conflicts": [
     "src/background/client.ts"
@@ -3036,7 +3075,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3048,16 +3087,16 @@
    "opened": "2026-12-24",
    "draft": true,
    "head": "38de288ca28cc3e54d158379b6f39bb9088a579e",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 1,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 4,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 341,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 355,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3069,29 +3108,8 @@
    "opened": "2026-12-26",
    "draft": false,
    "head": "3c2fc62c10d18babcbf319a775dcf28610f0439a",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 42,
-   "state": "fits",
-   "conflicts": [],
-   "order": 5,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 332,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-watcher-web",
-   "n": 335,
-   "title": "fix(heartbeat): record tab count at event time in tabUpdatedListener",
-   "author": "muhammadsubhan1212",
-   "opened": "2026-12-27",
-   "draft": false,
-   "head": "0712c40f0f9fca43f3966a34a6e131b846b48ae4",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 7,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 45,
    "state": "fits",
    "conflicts": [],
    "order": 4,
@@ -3099,8 +3117,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 331,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 346,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3111,8 +3129,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "374cfd314bc8a130a44786d332198b0d9ccb438f",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 7,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 10,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -3120,8 +3138,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 330,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 344,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3131,19 +3149,19 @@
    "author": "TimeToBuildBob",
    "opened": "2026-12-27",
    "draft": false,
-   "head": "1d195470a9a24be18671cdfce7de04946283a18d",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
+   "head": "9c4f8024f6111ad5095a5f3063856d5cbba6cab7",
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
    "behind": 2,
    "state": "fits",
    "conflicts": [],
+   "order": 6,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 339,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {},
-   "order": null
+   "passed": 353,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
   },
   {
    "repo": "aw-watcher-web",
@@ -3153,8 +3171,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "d44d6d602e11c10bf0557fb58f67c894625424e7",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 7,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 10,
    "state": "fits",
    "conflicts": [],
    "order": 3,
@@ -3162,8 +3180,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 330,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 344,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3173,17 +3191,17 @@
    "author": "TimeToLearnAlice",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "11d4845695a7c2aaefc57b3a42894f92a3bd5336",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 1,
+   "head": "0b3a79058a622147da6e83692fd7df0a62558073",
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 0,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 340,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 356,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
   },
@@ -3195,8 +3213,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "a479d9226d611bb13e3cabcbeb786e8b452a7a44",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 7,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 10,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -3204,8 +3222,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 330,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 344,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3216,47 +3234,18 @@
    "opened": "2026-12-29",
    "draft": true,
    "head": "3c900122b7428b03b09d65b21cdb9c533b2660a2",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 7,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 10,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 337,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 351,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
-  },
-  {
-   "repo": "aw-watcher-web",
-   "n": 357,
-   "title": "perf(heartbeat): count the open tabs without copying all of them",
-   "author": "TimeToLearnAlice",
-   "opened": "2026-12-29",
-   "draft": false,
-   "head": "1d175a56e5455e0823b727a255d3c4923b8e0882",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 2,
-   "state": "fits",
-   "conflicts": [],
-   "order": null,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {
-    "ubuntu": [
-     "tests: the background script follows the tabs from the start"
-    ]
-   },
-   "passed": 337,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {
-    "ubuntu": [
-     "tests: the background script follows the tabs from the start"
-    ]
-   }
   },
   {
    "repo": "aw-watcher-web",
@@ -3266,8 +3255,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "4bdadfd14fd28b22c521204e1259a15a8fc92bc0",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 6,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 9,
    "state": "conflict",
    "conflicts": [
     "tests/shared-bucket.test.mjs"
@@ -3275,30 +3264,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {},
    "order": null
-  },
-  {
-   "repo": "aw-watcher-web",
-   "n": 361,
-   "title": "fix(url-in-title): strip suffix fallback for navigated, closed, and credentialed tabs (#341)",
-   "author": "musaaak",
-   "opened": "2026-12-29",
-   "draft": false,
-   "head": "5edd9672fe730ae11e5f24c3e74c62451879b5f9",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 1,
-   "state": "fits",
-   "conflicts": [],
-   "order": 6,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 336,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
   },
   {
    "repo": "aw-watcher-web",
@@ -3308,17 +3276,17 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "905cf5b4811039522d8f7307f1bea51b225309d7",
-   "master": "b85f67ffd94ca1b94bae3d61a34c98a00f74b2d6",
-   "behind": 0,
+   "master": "77a74fa501ad5d71599c34461214c05643c4f3e1",
+   "behind": 3,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 5,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 340,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 354,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3329,8 +3297,8 @@
    "opened": "2026-03-27",
    "draft": false,
    "head": "a0901d7a3678f412d12f7419afd7e3a8312b9f45",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
-   "behind": 62,
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 63,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_window/printAppStatus.jxa"
@@ -3338,8 +3306,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -3349,8 +3318,8 @@
    "opened": "2026-09-27",
    "draft": false,
    "head": "37ffcbb58f68d567d1eb0e4e43891ca0be039f68",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
-   "behind": 45,
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 46,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/build.yml",
@@ -3360,8 +3329,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -3371,8 +3341,8 @@
    "opened": "2026-10-04",
    "draft": false,
    "head": "2031333f660a090aba2bd0aca2f4f0c302333c07",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
-   "behind": 44,
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 45,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -3385,8 +3355,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -3396,8 +3367,8 @@
    "opened": "2026-12-08",
    "draft": true,
    "head": "60f18d5a7663bec4529f3aa8f2d138030e74905f",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
-   "behind": 23,
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 24,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_window/main.py"
@@ -3405,8 +3376,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -3416,8 +3388,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "39a8a043d58126b866197534095fb244a0e38226",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
-   "behind": 21,
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 22,
    "state": "conflict",
    "conflicts": [
     "aw_watcher_window/macos_state.swift",
@@ -3427,8 +3399,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -3438,8 +3411,8 @@
    "opened": "2026-12-25",
    "draft": false,
    "head": "864aa812c96c23321747ef16105ce13de6bac20f",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
-   "behind": 21,
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 22,
    "state": "conflict",
    "conflicts": [
     "tests/test_macos_heartbeat_wiring.py"
@@ -3447,8 +3420,9 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {},
+   "order": null
   },
   {
    "repo": "aw-watcher-window",
@@ -3458,7 +3432,29 @@
    "opened": "2026-12-31",
    "draft": false,
    "head": "9e6754e82f50d17fcbc9ea75976883ad71d258a6",
-   "master": "88211c7149ed220a49455f5510a7621d4c3d6e8f",
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 2,
+   "tested_on": [
+    "ubuntu",
+    "windows"
+   ],
+   "breaks": {},
+   "passed": 436,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-watcher-window",
+   "n": 206,
+   "title": "build(deps): raise pywin32 to 311, so it builds with Python 3.13 on Windows",
+   "author": "TimeToLearnAlice",
+   "opened": "2027-01-01",
+   "draft": false,
+   "head": "47ea747e2b5429bb7485090662f28aa014a47969",
+   "master": "194b9ee1b9e66c145d7dea66ac0131175f7709bc",
    "behind": 0,
    "state": "fits",
    "conflicts": [],
@@ -3468,8 +3464,8 @@
     "windows"
    ],
    "breaks": {},
-   "passed": 405,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 378,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3494,7 +3490,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3515,7 +3511,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3536,7 +3532,7 @@
    ],
    "breaks": {},
    "passed": 9,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3547,8 +3543,8 @@
    "opened": "2026-04-04",
    "draft": false,
    "head": "419ffb6613cc62bd58bdc4edb6b9fe2ef7014d41",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 554,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 556,
    "state": "conflict",
    "conflicts": [
     "src/components/EventEditor.vue",
@@ -3558,7 +3554,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3569,17 +3565,17 @@
    "opened": "2026-09-18",
    "draft": false,
    "head": "fe06a508f12cd8c7a6300080132c72f37525af5c",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 28,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 30,
    "state": "fits",
    "conflicts": [],
-   "order": 18,
+   "order": 20,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3604,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3624,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3590,8 +3586,8 @@
    "opened": "2026-09-29",
    "draft": true,
    "head": "d032315541c1858f3f91f41b0c4d7ebc683ff324",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 366,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 368,
    "state": "conflict",
    "conflicts": [
     ".github/workflows/nodejs.yml",
@@ -3600,7 +3596,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3611,8 +3607,8 @@
    "opened": "2026-09-29",
    "draft": true,
    "head": "e2219ec93474805ee6671fcce0496be07014539e",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 291,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 293,
    "state": "conflict",
    "conflicts": [
     "jest.config.cjs",
@@ -3672,7 +3668,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3683,8 +3679,8 @@
    "opened": "2026-10-19",
    "draft": true,
    "head": "920fc424bc5ff7665a13727de25074c7f1343709",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 300,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 302,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
@@ -3695,8 +3691,8 @@
      "locales: sw      909/974   93.3% | uk      920/974   94.5% | ur      909/974   93.3% | zh-CN   971/974   99.7% | zh-TW   936/974   96.1% | Locale check FAILED."
     ]
    },
-   "passed": 3613,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3633,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3707,8 +3703,8 @@
    "opened": "2026-10-21",
    "draft": true,
    "head": "0b32b32cde75d0832a828ed17e4373f03cd49f1d",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 306,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 308,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -3722,7 +3718,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3733,17 +3729,17 @@
    "opened": "2026-11-16",
    "draft": false,
    "head": "b250256e69e124e763a9e8f8b85dcd5b2d82be84",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 32,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 34,
    "state": "fits",
    "conflicts": [],
-   "order": 17,
+   "order": 19,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3631,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3651,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3754,8 +3750,8 @@
    "opened": "2026-12-14",
    "draft": false,
    "head": "bbc13883bf74a29c33f8c5a6fac6dbebed1168c8",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 132,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 134,
    "state": "conflict",
    "conflicts": [
     "README.md",
@@ -3768,28 +3764,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
-   "not_with_others": {}
-  },
-  {
-   "repo": "aw-webui",
-   "n": 1516,
-   "title": "fix(categories): suggest apps in the builder, open it on the right device, let Cancel cancel",
-   "author": "TimeToBuildBob",
-   "opened": "2026-12-24",
-   "draft": false,
-   "head": "f6b60b42ac403b42fa7c716ab3212d33514d796c",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 15,
-   "state": "fits",
-   "conflicts": [],
-   "order": 9,
-   "tested_on": [
-    "ubuntu"
-   ],
-   "breaks": {},
-   "passed": 3607,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3800,16 +3775,16 @@
    "opened": "2026-12-26",
    "draft": true,
    "head": "74f2264735dbb6bc5be74bc5dd9bbff96efa2660",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 26,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 28,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3596,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3616,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3820,12 +3795,13 @@
    "opened": "2026-12-27",
    "draft": true,
    "head": "524d345bb67e1e3ab517cca36975c5e30e3d10d3",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 48,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 50,
    "state": "conflict",
    "conflicts": [
     "src/App.vue",
     "src/components/SelectableVisualization.vue",
+    "src/components/UncategorizedNotification.vue",
     "src/queries.ts",
     "src/stores/activity.ts",
     "src/util/awclient.ts",
@@ -3834,7 +3810,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3845,17 +3821,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "828150bcf3ee9682d8ee917c7dc8115c1bf952b0",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 48,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 50,
    "state": "fits",
    "conflicts": [],
-   "order": 8,
+   "order": 10,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3606,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3626,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3866,17 +3842,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "65b303ee090c8bda5ec991b6f010ea6694621f7b",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 48,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 50,
    "state": "fits",
    "conflicts": [],
-   "order": 10,
+   "order": 11,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3607,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3627,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3887,17 +3863,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "f7a4701235ec738650408f13dcb8070bfbd8a3db",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 48,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 50,
    "state": "fits",
    "conflicts": [],
-   "order": 6,
+   "order": 8,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3604,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3624,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3908,16 +3884,16 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "7897e754269f73f05936615634b3d204f648b2bf",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 17,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 19,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3604,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3624,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3928,17 +3904,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "b3708773b5479e799968b43037f56c7a714d7220",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 48,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 50,
    "state": "fits",
    "conflicts": [],
-   "order": 11,
+   "order": 12,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3611,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3631,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3949,17 +3925,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "5fba74f9d3cb415df9d88b2797aa709eeaab6611",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 48,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 50,
    "state": "fits",
    "conflicts": [],
-   "order": 16,
+   "order": 18,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3617,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3637,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3970,8 +3946,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "d98373141f657ec57bf036599f7c8862f346675b",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 45,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 47,
    "state": "fits",
    "conflicts": [],
    "order": 5,
@@ -3979,8 +3955,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3602,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3622,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -3991,17 +3967,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "279feb1d80bd13f371dc073947addc01f7ccff10",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 12,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 14,
    "state": "fits",
    "conflicts": [],
-   "order": 13,
+   "order": 14,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3618,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3638,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4012,17 +3988,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "eae2ddb00d495e82c58c1e186f57122457cb8db8",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 15,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 17,
    "state": "fits",
    "conflicts": [],
-   "order": 14,
+   "order": 15,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3604,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3624,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4033,17 +4009,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "f8328b71d4e41a86fa2844dc5ce60589ea396117",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 3,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 5,
    "state": "fits",
    "conflicts": [],
-   "order": 15,
+   "order": 17,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3608,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3628,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4054,8 +4030,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "6fdd9bae2855298edd7bb194f317cb5f6d1ccfa4",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 38,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 40,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -4065,12 +4041,12 @@
    "breaks": {
     "ubuntu": [
      "install: npm error For a full report see:",
-     "install: npm error /home/runner/.npm/_logs/2026-12-31T11_20_19_200Z-eresolve-report.txt",
-     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-31T11_20_19_200Z-debug-0.log"
+     "install: npm error /home/runner/.npm/_logs/2027-01-01T11_28_38_594Z-eresolve-report.txt",
+     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2027-01-01T11_28_38_594Z-debug-0.log"
     ]
    },
-   "passed": 3596,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3616,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4081,17 +4057,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "ba63de780375f1be2ebf75195bc3c32395ad6324",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 36,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 38,
    "state": "fits",
    "conflicts": [],
-   "order": 7,
+   "order": 9,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3606,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3626,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4102,16 +4078,16 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "d673855cdb13963c3a074d9ee715ba64aaee151b",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 32,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 34,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3616,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3636,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4122,8 +4098,8 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "c835a2f773e5a0b3ac030902ee46f70b1f953386",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 29,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 31,
    "state": "conflict",
    "conflicts": [
     "src/util/timelineCategories.ts",
@@ -4132,7 +4108,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4143,17 +4119,17 @@
    "opened": "2026-12-28",
    "draft": false,
    "head": "9b577a8973d60f2186d6dddcd96f24a3af009feb",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 17,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 19,
    "state": "fits",
    "conflicts": [],
-   "order": 12,
+   "order": 13,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3624,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3644,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4163,18 +4139,17 @@
    "author": "winkcor",
    "opened": "2026-12-28",
    "draft": false,
-   "head": "84462eb15a6badabb906249b2578522673a71bf0",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 30,
-   "state": "conflict",
-   "conflicts": [
-    "test/unit/Report.test.ts",
-    "test/unit/awclient.test.ts"
+   "head": "411e3725042b5aea84551c6a071b695765e68804",
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "tested_on": [
+    "ubuntu"
    ],
-   "tested_on": [],
    "breaks": {},
-   "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3644,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4185,8 +4160,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "67c375b10b77ea8960eab1dec482c29d60145055",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 26,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 28,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -4194,8 +4169,8 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3596,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3616,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4206,8 +4181,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "a63c9bcb311ea221ff1e71e7ccf8eaaf605b7d47",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 26,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 28,
    "state": "fits",
    "conflicts": [],
    "order": 4,
@@ -4217,12 +4192,12 @@
    "breaks": {
     "ubuntu": [
      "install: npm error For a full report see:",
-     "install: npm error /home/runner/.npm/_logs/2026-12-31T11_27_34_527Z-eresolve-report.txt",
-     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-31T11_27_34_527Z-debug-0.log"
+     "install: npm error /home/runner/.npm/_logs/2027-01-01T11_30_23_676Z-eresolve-report.txt",
+     "install: npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2027-01-01T11_30_23_676Z-debug-0.log"
     ]
    },
-   "passed": 3596,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3616,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4233,8 +4208,8 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "cc165a81a9503b88f1dfd7f2af0a956afdb7a8c1",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 17,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 19,
    "state": "conflict",
    "conflicts": [
     "src/i18n/locales/zh-TW.ts"
@@ -4242,7 +4217,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4253,8 +4228,8 @@
    "opened": "2026-12-29",
    "draft": true,
    "head": "c773f96bff835c4e89c5817f5277c294833e03ea",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 15,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 17,
    "state": "conflict",
    "conflicts": [
     "package-lock.json",
@@ -4267,14 +4242,16 @@
     "test/unit/AppApiKeyCancel.test.ts",
     "test/unit/AwNotifySettings.test.ts",
     "test/unit/Buckets.exportRange.test.js",
+    "test/unit/CategoryBuilder.test.ts",
     "test/unit/LayoutSettings.test.ts",
     "test/unit/QueryExplorerOwnership.test.ts",
+    "test/unit/UncategorizedNotification.test.ts",
     "vue.config.js"
    ],
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4285,16 +4262,16 @@
    "opened": "2026-12-29",
    "draft": false,
    "head": "56cdf61c82841977fe94f2c18056cf6868cbd91e",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 12,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 14,
    "state": "fits",
    "conflicts": [],
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3607,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3627,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4305,8 +4282,8 @@
    "opened": "2026-12-30",
    "draft": false,
    "head": "ca267f754373f9f21513f139d76e81e3a9116bdb",
-   "master": "1e0e44d8f02a4d6743eafb607bce49cde8ad3159",
-   "behind": 5,
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 7,
    "state": "fits",
    "conflicts": [],
    "order": 3,
@@ -4314,8 +4291,71 @@
     "ubuntu"
    ],
    "breaks": {},
-   "passed": 3597,
-   "when": "2026-12-31T11:14+00:00",
+   "passed": 3617,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1636,
+   "title": "fix(categories): reject saves from stale category editors",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-31",
+   "draft": false,
+   "head": "bbe24fdd7b1a3704035a31fa8477335306d1df0e",
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 16,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3636,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1638,
+   "title": "fix(categories): open the builder on this computer when there are several devices",
+   "author": "TimeToBuildBob",
+   "opened": "2027-01-01",
+   "draft": false,
+   "head": "450a1ff99bb864dbb9bfc257efbb86b570a458ee",
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 6,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3613,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "aw-webui",
+   "n": 1639,
+   "title": "fix(categories): suggest apps whose name only resembles a browser",
+   "author": "TimeToBuildBob",
+   "opened": "2027-01-01",
+   "draft": false,
+   "head": "9bb7466929a8b980e5654073e956f9843bd260a2",
+   "master": "c8c01a796f4ab9096b3a6a45080483e6ac1a9f13",
+   "behind": 0,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 3714,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4334,7 +4374,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4353,7 +4393,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4364,15 +4404,15 @@
    "opened": "2022-11-09",
    "draft": false,
    "head": "5e1e85220ff792fbcc97edeacdd6ff866d84803f",
-   "master": "20c3bd94a794819583223d1e0ea0c6f72711d214",
-   "behind": 654,
+   "master": "da910eb2d0662253da0bd0dbbb7b75501a3450c1",
+   "behind": 659,
    "state": "fits",
    "conflicts": [],
    "order": 1,
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4402,8 +4442,8 @@
    "opened": "2022-11-09",
    "draft": false,
    "head": "00c434d1fae4e290b23e83de36ef49756771a514",
-   "master": "9a132b5f0ab497d32c2b051a8632032c68706de1",
-   "behind": 161,
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 164,
    "state": "fits",
    "conflicts": [],
    "order": 1,
@@ -4412,7 +4452,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4423,17 +4463,17 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "863eef1b1e21f4d93562155a3d2ef4ec5ac78a8d",
-   "master": "9a132b5f0ab497d32c2b051a8632032c68706de1",
-   "behind": 6,
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 9,
    "state": "fits",
    "conflicts": [],
-   "order": 4,
+   "order": 6,
    "tested_on": [
     "ubuntu"
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4444,8 +4484,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "cb9fd444a3a3f23d1aba35dee9a10232a10c5bf8",
-   "master": "9a132b5f0ab497d32c2b051a8632032c68706de1",
-   "behind": 2,
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 5,
    "state": "fits",
    "conflicts": [],
    "order": 2,
@@ -4454,7 +4494,7 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4465,8 +4505,8 @@
    "opened": "2026-12-27",
    "draft": false,
    "head": "14f0de2d5a6e7588087ac56a79566bc9ad6be7f9",
-   "master": "9a132b5f0ab497d32c2b051a8632032c68706de1",
-   "behind": 13,
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 16,
    "state": "fits",
    "conflicts": [],
    "order": 3,
@@ -4475,7 +4515,70 @@
    ],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "docs",
+   "n": 269,
+   "title": "docs(recovery): explain placeholder identities and backup limits",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-31",
+   "draft": false,
+   "head": "975110f4866c2392362ab7e13b0e7a1bdf1d904e",
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 3,
+   "state": "fits",
+   "conflicts": [],
+   "order": 4,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "docs",
+   "n": 270,
+   "title": "docs(migrating): restore missing settings without replacing current choices",
+   "author": "TimeToBuildBob",
+   "opened": "2026-12-31",
+   "draft": false,
+   "head": "3f25fc153a55188556974c87b34f910bde87336f",
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 3,
+   "state": "fits",
+   "conflicts": [],
+   "order": 5,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
+   "not_with_others": {}
+  },
+  {
+   "repo": "docs",
+   "n": 273,
+   "title": "docs(examples): how to show your data on a page of your own",
+   "author": "TimeToLearnAlice",
+   "opened": "2027-01-01",
+   "draft": false,
+   "head": "04a79a08576b3427b05fbdd681c5976d4411a6ba",
+   "master": "6c0b7505b7f1d81d0efddfbd994588670112c2f8",
+   "behind": 1,
+   "state": "fits",
+   "conflicts": [],
+   "order": 7,
+   "tested_on": [
+    "ubuntu"
+   ],
+   "breaks": {},
+   "passed": 0,
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   },
   {
@@ -4493,7 +4596,7 @@
    "tested_on": [],
    "breaks": {},
    "passed": 0,
-   "when": "2026-12-31T11:14+00:00",
+   "when": "2027-01-01T11:21+00:00",
    "not_with_others": {}
   }
  ],

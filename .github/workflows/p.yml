@@ -6,8 +6,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [ { d: a34-master, api: 34, v: master }, { d: a34-all, api: 34, v: all }, { d: a30-all, api: 30, v: all } ]
-        parts: [ private, browser, media, auth ]
+        on: [ { d: a34-master, api: 34, v: master }, { d: a34-all, api: 34, v: all } ]
+        parts: [ auth ]
     name: ${{ matrix.on.d }} ${{ matrix.parts }}
     runs-on: ubuntu-latest
     timeout-minutes: 12

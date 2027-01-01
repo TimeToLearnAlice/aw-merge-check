@@ -108,9 +108,10 @@ def dialog():
 def setup():
     sh(f"am force-stop {P}; appops set {P} GET_USAGE_STATS allow; settings put secure enabled_accessibility_services {P}/net.activitywatch.android.watcher.WebWatcher; settings put secure accessibility_enabled 1")
     sh(f"am start -n {P}/net.activitywatch.android.MainActivity"); time.sleep(10); shot("app")
-    for _ in range(5):
+    for _ in range(9):
         if "Onboarding" not in front(): break
-        tap("^(continue|finish)$")
+        if find("^wait$"): tap("^wait$", wait=5)
+        else: tap("^(continue|finish)$")
     adb("forward", "tcp:15600", "tcp:5600"); K[0] = key()
     for _ in range(30):
         if api("buckets/", raw=True) == 200: break

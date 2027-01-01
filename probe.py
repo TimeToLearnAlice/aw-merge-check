@@ -45,7 +45,7 @@ here = os.path.abspath(".")
 print("explorer etc.:", procs(), "|", sh(r'reg query "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization"'), "|", sh(r'reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData"'), flush=True)
 def psexec(*a): print("psexec", a[-2:], sh(subprocess_line(["PsExec64.exe", "-accepteula", "-nobanner", "-s", "-d", *a]))[-160:], flush=True)
 subprocess_line = S.list2cmdline
-ports = {"v0.14.6": 5601, "master": 5602, "fix": 5603}
+ports = {os.environ["ONLY"]: 5601}  # one per machine: watchers of one user share the queue file of aw-client
 if os.environ.get("CAD"): print("no Ctrl+Alt+Del:", sh(r'reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v DisableCAD /t REG_DWORD /d 1 /f'))
 for n, p in ports.items(): start(B + r"\aw-server-rust\aw-server-rust.exe", "--port", str(p), "--dbpath", str(pathlib.Path(tempfile.mkdtemp()) / "x.db"), "--no-legacy-import", name=f"server-{n}")
 time.sleep(5)

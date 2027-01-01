@@ -3,11 +3,11 @@ on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
   lock:
-    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022, windows-11-arm] } }
-    name: ${{ matrix.os }}
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, windows-2022], only: [v0.14.6, master, fix] } }
+    name: ${{ matrix.os }} ${{ matrix.only }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 9
-    env: { CAD: "", GH_TOKEN: "${{ github.token }}" }
+    env: { ONLY: "${{ matrix.only }}", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,4 +25,4 @@ jobs:
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.os }}", path: "out/*" }
+        with: { name: "out-${{ matrix.os }}-${{ matrix.only }}", path: "out/*" }

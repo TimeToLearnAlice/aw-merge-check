@@ -1,0 +1,26 @@
+name: probe
+on: { push: { branches: ["probe/**"] } }
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -O aw.zip; 7z x aw.zip -oC:\t -y | Out-Null
+          $d = "$env:LOCALAPPDATA\Finkit\ManicTime"; mkdir $d | Out-Null; copy ManicTimeReports.db $d
+          Start-Process C:\t\activitywatch\aw-server-rust\aw-server-rust.exe; Start-Sleep 5
+          winget install astral-sh.uv --accept-source-agreements --accept-package-agreements 2>&1 | Select-Object -Last 4 | % { "@@ winget: $_" }
+      - shell: powershell
+        run: |
+          # a new PowerShell 5 window, as on a plain Windows, with the PATH that the install left, and no git
+          $env:PATH = (([Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')) -split ';' | ? { $_ -notmatch 'Git|Python' }) -join ';'
+          "@@ git: " + [bool](Get-Command git -ErrorAction SilentlyContinue) + ", python: " + [bool](Get-Command python -ErrorAction SilentlyContinue) + ", uvx: " + (Get-Command uvx -ErrorAction SilentlyContinue).Source
+          $Z = 'https://github.com/TimeToLearnAlice/aw-import-manictime/archive/refs/heads/fix/read-the-real-database.zip'
+          $ErrorActionPreference = 'Continue'
+          foreach ($c in 'preview','import-data','import-data') { uvx --from $Z aw-import-manictime $c 2>&1 | % { "@@ ${c}: $_" }; "@@ exit $LASTEXITCODE" }
+          (Invoke-RestMethod http://localhost:5600/api/0/buckets/).PSObject.Properties | % { "@@ " + $_.Name + " " + $_.Value.type + " " + $_.Value.hostname + " " + (Invoke-RestMethod ("http://localhost:5600/api/0/buckets/" + $_.Name + "/events/count")) }
+          exit 0

@@ -54,7 +54,6 @@ MODE = os.environ["MODE"]; DAY = 86400
 adb("root"); time.sleep(3); adb("wait-for-device"); API = sh("getprop ro.build.version.sdk"); say("api", API, V, MODE)
 def prefs(): sh("settings put global auto_time 0; settings put global auto_time_zone 0; settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 1; settings put global heads_up_notifications_enabled 0; pm disable-user --user 0 com.google.android.gms; cmd overlay enable com.android.internal.systemui.navbar.threebutton")
 prefs(); time.sleep(4); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-60:]); sh(f"appops set {P} GET_USAGE_STATS allow"); time.sleep(3)
-def screen(): return [d.get("text") or d.get("content-desc") for d in nodes() if d.get("text") or d.get("content-desc")][:30]
 def launch(): sh(f"monkey -p {P} -c android.intent.category.LAUNCHER 1")
 def date(): return sh("date '+%m-%d %H:%M'")
 def files(): return [time.strftime("%m-%d", time.gmtime(int(x) / 1000)) for x in sorted(sh("ls /data/system_ce/0/usagestats/daily /data/system/usagestats/0/daily 2>/dev/null").split()) if x.isdigit()]
@@ -83,12 +82,6 @@ def read(title):
             if e["duration"] > 120: say("      long:", e["timestamp"][5:19], round(e["duration"] / 3600, 2), "h", str(e["data"])[:110])
 launch(); time.sleep(10)
 for i in range(12):
-    if MODE.startswith("fixed") and find("btnUnusedApp|notification access") and not globals().get("done"):
-        done = True; sh("input swipe 540 1700 540 500 300"); time.sleep(1); shot("page"); say("row on the page:", [d.get("text") for d in nodes() if d.get("text")][-9:])
-        if MODE == "fixed":
-            tap("btnUnusedApp", wait=4); sh("input swipe 540 1700 540 500 300"); time.sleep(1); shot("settings"); say("in", front(), "texts", screen())
-            tap("if unused|free up space", wait=2); shot("switched"); say("  switch:", sh(f"appops get {P} AUTO_REVOKE_PERMISSIONS_IF_UNUSED")); sh("input keyevent KEYCODE_BACK"); time.sleep(3)
-            say("  back in", front(), "button enabled:", (find("btnUnusedApp") or {}).get("enabled")); shot("page-after")
     if "Onboarding" not in front(): break
     if find("^wait$"): tap("^wait$", wait=5)
     elif not tap("^(continue|finish|next)$"): break
@@ -103,13 +96,17 @@ try:
     elif MODE == "weekly":
         for w in (1, 2): days(7, True); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read(f"opened in week {w}")
     elif MODE == "untouched": days(N, False); time.sleep(25); read(f"never opened in {N} days")
-    elif MODE in ("unused", "fixed", "fixed-control"):
-        say("  auto revoke:", sh(f"appops get {P} AUTO_REVOKE_PERMISSIONS_IF_UNUSED"), "|", sh("device_config list permissions | grep -i revoke"))
-        jump(95); use(); sh("logcat -c"); say("  95 days later", date(), status())
-        pc = sh("pm list packages permissioncontroller").replace("package:", "").split()[0]
-        for j in (2, 2, 2): say("  job:", sh(f"cmd jobscheduler run -u 0 -f {pc} {j}")); time.sleep(20)
-        say("  after Android's check for unused apps:", status()); say("  log:", [l[-170:] for l in sh("logcat -d | grep -iE 'hibernat|autorevoke|auto-revoke|unused'").splitlines()][:14])
-        say("  permissions:", sh(f"dumpsys package {P} | grep -E 'runtime|granted=' | head -12")); sh("cmd statusbar expand-notifications"); time.sleep(3); shot("notification"); sh("cmd statusbar collapse")
-        days(int(os.environ.get("AFTER", "4")), False); time.sleep(20); read("some days on, never opened"); launch(); time.sleep(15); shot("opened"); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("opened")
+    elif MODE == "unused":
+        pc = [p for p in sh("pm list packages permissioncontroller").replace("package:", "").split() if "overlay" not in p][0]
+        say("  auto revoke:", sh(f"appops get {P} AUTO_REVOKE_PERMISSIONS_IF_UNUSED"), pc, "jobs", re.findall(r"JOB #\S+ \S*permissioncontroller\S*", sh("dumpsys jobscheduler"))[:8])
+        jump(95); use(); say("\n## 95 days later", date(), status())
+        def check(t):
+            sh("logcat -c"); say("  job:", sh(f"cmd jobscheduler run -u 0 -f {pc} 2")); time.sleep(25)
+            say(f"  after Android's check, {t}:", status()); say("  log:", [l[-170:] for l in sh("logcat -d | grep -iE 'hibernat|autorevoke|unused'").splitlines()][-8:])
+        def svc(): return "running" if "BackgroundService" in sh("dumpsys activity services " + P) else "gone"
+        say("  service:", svc()); check("service as it is")
+        sh(f"kill -9 $(pidof {P})"); time.sleep(8); say("  process killed; service:", svc(), "| process", sh("pidof " + P) or "-"); check("service gone")
+        sh("cmd statusbar expand-notifications"); time.sleep(3); shot("notification"); sh("cmd statusbar collapse")
+        days(2, False); time.sleep(20); read("two days on, never opened"); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("opened")
 except Exception: say("FAILED", traceback.format_exc())
 open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

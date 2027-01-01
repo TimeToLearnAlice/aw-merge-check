@@ -7,18 +7,17 @@ jobs:
       fail-fast: false
       matrix:
         on:
-          - { api: 34, v: fix, m: fixed }
-          - { api: 34, v: fix, m: fixed-control }
-          - { api: 31, v: fix, m: fixed }
-          - { api: 36, v: fix, m: fixed }
-          - { api: 30, v: fix, m: fixed-control }
+          - { api: 34, v: v0.14.3, m: unused }
+          - { api: 34, v: v0.14.4b3, m: unused }
+          - { api: 31, v: v0.14.3, m: unused }
+          - { api: 36, v: v0.14.3, m: unused }
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", AFTER: "2", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh run download 53213933230 -R TimeToLearnAlice/aw-merge-check -n apk -D apk; ls -l apk
+      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh release download $V -R ActivityWatch/aw-android -p aw-android.apk -O apk/$V.apk
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.on.api }}

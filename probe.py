@@ -145,6 +145,21 @@ def private():
     drawer(); say("  resumed:", tap("^resume")); shot("resumed"); watch()
     for e in secret("resumed"): say("   resumed:", *e)
 
+def empty():
+    """Empty tabs, private and normal, and the address bar tapped over an open page."""
+    go("rehearsal"); time.sleep(8); bar = at("url_bar"); dots = at("more options"); hit(dots); inc, new = at("new incognito tab"), at("^new tab$"); sh(BACK); time.sleep(1); watch()
+    sh(HOME); time.sleep(3); T = now(); m = lambda s: say(f"  {now()-T:6.1f}  {s}")
+    m("page one"); go("one"); time.sleep(8)
+    m("empty private tab, 12 s"); hit(dots); hit(inc, 4); shot("empty-private"); time.sleep(8)
+    m("page two"); go("two"); time.sleep(8)
+    m("empty normal tab, 12 s"); hit(dots); hit(new, 4); shot("empty-normal"); time.sleep(8)
+    m("page three"); go("three"); time.sleep(8)
+    m("address bar tapped over page three"); hit(bar, 3); shot("bar-tapped"); time.sleep(5)
+    m("back once"); sh(BACK); time.sleep(3); shot("bar-back-1")
+    m("back twice"); sh(BACK); time.sleep(3); shot("bar-back-2"); m("front " + front()); time.sleep(4)
+    m("home"); sh(HOME); time.sleep(6)
+    for e in events("aw-watcher-android-web", T): say("   web", *e)
+
 def media():
     """Music that is paused while the notification listener reconnects five times."""
     L = f"{P}/net.activitywatch.android.watcher.MediaWatcher"; sh(f"cmd notification allow_listener {L}"); time.sleep(4)
@@ -171,6 +186,6 @@ def auth():
 W = os.environ["PARTS"].split()
 if "dialog" in W: part(dialog)
 part(setup)
-for f in (browser, private, media, auth):
+for f in (empty, browser, private, media, auth):
     if f.__name__ in W: part(f)
 say("crashes:", adb("logcat", "-d", "-b", "crash")[:3000] or "none"); open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

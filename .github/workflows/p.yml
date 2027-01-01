@@ -1,13 +1,52 @@
 name: probe
 on: { push: { branches: ["probe/android-b4"] } }
-permissions: { contents: read, actions: read }
+permissions: { contents: read }
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy: { fail-fast: false, matrix: { include: [ { n: master, ref: 00b27082b259b0c740d034d9016743ccd4d80995, repo: ActivityWatch/aw-android }, { n: fix, ref: f21d2b5edbcc964a7837fa9a37c91934d65bfee3, repo: TimeToLearnAlice/aw-android } ] } }
+    name: build-${{ matrix.n }}
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: "${{ matrix.repo }}", ref: "${{ matrix.ref }}", submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
+      - run: |
+          gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O /tmp/b.apk
+          mkdir -p /tmp/l dist; unzip -q /tmp/b.apk 'lib/*' -d /tmp/l; mkdir -p mobile/src/main/jniLibs; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
+          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/${{ matrix.n }}.apk; ls -l dist
+      - uses: actions/upload-artifact@v4
+        with: { name: "apk-${{ matrix.n }}", path: dist/*.apk }
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: TimeToLearnAlice/aw-android, ref: f21d2b5edbcc964a7837fa9a37c91934d65bfee3, submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
+      - run: |
+          ./gradlew testStandardDebugUnitTest > /tmp/t.txt 2>&1 || true; tail -40 /tmp/t.txt
+          python3 - <<'X'
+          import glob,re
+          t=f=0
+          for p in glob.glob('mobile/build/test-results/testStandardDebugUnitTest/*.xml'):
+              m=re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"',open(p).read()); t+=int(m[1]); f+=int(m[2])+int(m[3])
+          print('UNIT TESTS',t,'failed',f)
+          X
   p:
+    needs: build
+    if: always()
     strategy:
       fail-fast: false
       matrix:
-        on: [ { d: a34-master, api: 34, v: master }, { d: a34-all, api: 34, v: all }, { d: a30-all, api: 30, v: all } ]
-        parts: [ private, browser ]
+        on: [ { d: a34-master, api: 34, v: master }, { d: a34-fix, api: 34, v: fix }, { d: a30-fix, api: 30, v: fix } ]
+        parts: [ empty, private, browser ]
     name: ${{ matrix.on.d }} ${{ matrix.parts }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -15,7 +54,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: "apk-${{ matrix.on.v }}", path: apk, run-id: "53143670719", github-token: "${{ github.token }}" }
+        with: { name: "apk-${{ matrix.on.v }}", path: apk }
       - run: sudo chmod 0666 /dev/kvm; mkdir -p out
       - uses: reactivecircus/android-emulator-runner@v2
         with:

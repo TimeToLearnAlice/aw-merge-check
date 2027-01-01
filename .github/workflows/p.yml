@@ -2,27 +2,49 @@ name: probe
 on: { push: { branches: ["probe/**"] } }
 permissions: { contents: read }
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: TimeToLearnAlice/aw-android, ref: fix/keep-counting-after-recents, submodules: recursive, fetch-depth: 3 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | sdkmanager "ndk;28.2.13676358" > /dev/null
+      - run: |
+          gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O /tmp/b.apk
+          mkdir -p /tmp/l dist; unzip -q /tmp/b.apk 'lib/*' -d /tmp/l; mkdir -p mobile/src/main/jniLibs; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
+          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/fix.apk
+          P=mobile/src/main/java/net/activitywatch/android; git checkout -q HEAD~1 -- $P
+          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/master.apk
+          git checkout -q HEAD -- $P; ls -l dist
+      - uses: actions/upload-artifact@v4
+        with: { name: apks, path: dist/*.apk }
+      - run: ./gradlew testStandardDebugUnitTest --tests '*.parser.*' --tests '*Session*' 2>&1 | tail -15
   p:
+    needs: build
     strategy:
       fail-fast: false
       matrix:
         include:
           - { name: a34-gest, api: 34, gest: "1", live: "" }
           - { name: a34-btn, api: 34, gest: "0", live: "" }
-          - { name: a30-gest, api: 30, gest: "1", live: "" }
-          - { name: a34-live-old, api: 34, gest: "1", live: "v0.12.1" }
-          - { name: a34-live-new, api: 34, gest: "1", live: "v0.14.3" }
-          - { name: a34-live-beta, api: 34, gest: "1", live: "v0.14.4b3" }
+          - { name: a35-gest, api: 35, gest: "1", live: "" }
+          - { name: a34-live-fix, api: 34, gest: "1", live: "fix" }
+          - { name: a34-live-master, api: 34, gest: "1", live: "master" }
     name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 16
-    env: { GEST: "${{ matrix.gest }}", LIVE: "${{ matrix.live }}", API: "${{ matrix.api }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
+    env: { GEST: "${{ matrix.gest }}", LIVE: "${{ matrix.live }}", PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks, path: apk }
       - run: |
           sudo chmod 0666 /dev/kvm
-          mkdir -p apk out
-          for v in v0.12.1 v0.14.3 v0.14.4b3; do gh release download $v -R ActivityWatch/aw-android -p aw-android.apk -O apk/$v.apk & done
+          mkdir -p out
+          for v in v0.12.1 v0.14.3; do gh release download $v -R ActivityWatch/aw-android -p aw-android.apk -O apk/$v.apk & done
           gh release download v1.101.68 -R brave/brave-browser -p BraveMonox64.apk -O apk/brave.apk &
           wait; ls -l apk
       - uses: reactivecircus/android-emulator-runner@v2
@@ -33,7 +55,7 @@ jobs:
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
           disable-animations: false
-          script: timeout 600 python3 probe.py
+          script: timeout 620 python3 probe.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "${{ matrix.name }}", path: "out/*" }

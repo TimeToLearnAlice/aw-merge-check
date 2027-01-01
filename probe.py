@@ -1,6 +1,6 @@
 """Weeks without opening ActivityWatch: the clock moves a day at a time, with the phone used every day."""
 import os, re, subprocess, time, json, threading, traceback, http.server, math, struct, wave, io, urllib.request as U
-V = os.environ["V"]; P = "net.activitywatch.android" + (".debug" if V == "fix" else ""); C = "com.android.chrome"
+V = os.environ["V"]; P = "net.activitywatch.android" + (".debug" if V in ("fix", "control") else ""); C = "com.android.chrome"
 log = open("out/log.txt", "w")
 def say(*a): print(*a, flush=True); print(*a, file=log, flush=True)
 def adb(*a, t=60):
@@ -95,6 +95,6 @@ def port(): return "open" if ":5600 " in sh("netstat -ltn") or ":15E0 " in sh("c
 st("before the update")
 say(adb("install", "-r", "-g", "apk/new.apk", t=180)[-60:]); time.sleep(5); st("5 s after the update, not opened")
 use(); time.sleep(40); use(); st("a minute later, phone used")
-sh("am broadcast -n net.activitywatch.android/.watcher.AlarmReceiver -a net.activitywatch.android.watcher.LOG_DATA"); time.sleep(12); st("after the hourly alarm's broadcast")
+sh(f"am broadcast -n {P}/net.activitywatch.android.watcher.AlarmReceiver -a net.activitywatch.android.watcher.LOG_DATA"); time.sleep(12); st("after the hourly alarm's broadcast")
 say("  log:", [l[-160:] for l in sh("logcat -d | grep -E 'AlarmReceiver|SessionEventWatcher|BackgroundService'").splitlines()][-12:])
 launch(); time.sleep(12); st("opened"); open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))

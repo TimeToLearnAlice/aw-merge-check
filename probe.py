@@ -74,7 +74,7 @@ def part(f):
 adb("root"); time.sleep(3); adb("wait-for-device"); API = sh("getprop ro.build.version.sdk"); say("api", API, "chrome", re.findall(r"versionName=(\S+)", sh(f"dumpsys package {C}"))[:1])
 sh("settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 1; cmd overlay enable com.android.internal.systemui.navbar.threebutton")
 sh(f"am set-debug-app --persistent {C}; echo 'chrome --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line")
-sh("pm disable-user --user 0 com.google.android.gms"); sh(f"pm grant {C} android.permission.POST_NOTIFICATIONS")  # a crash of Play services takes the app with it
+sh("settings put global heads_up_notifications_enabled 0; pm disable-user --user 0 com.google.android.gms"); sh(f"pm grant {C} android.permission.POST_NOTIFICATIONS")  # a crash of Play services takes the app with it
 time.sleep(5); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-100:])
 W_ = f"{P}/net.activitywatch.android.watcher.WebWatcher"
 def watch():

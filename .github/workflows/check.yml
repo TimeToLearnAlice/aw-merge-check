@@ -1,0 +1,12 @@
+name: check
+on: [push]
+permissions: {}
+jobs:
+  mac:
+    runs-on: ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {os: [macos-14, macos-15, macos-26, macos-15-intel]}}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash mac.sh

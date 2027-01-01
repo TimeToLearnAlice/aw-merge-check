@@ -1,61 +1,39 @@
 name: probe
-on: { push: { branches: ["probe/android-b4"] } }
+on: { push: { branches: ["probe/network-denied"] } }
 permissions: { contents: read }
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
-    strategy: { fail-fast: false, matrix: { include: [ { n: master, ref: 00b27082b259b0c740d034d9016743ccd4d80995, repo: ActivityWatch/aw-android }, { n: fix, ref: f21d2b5edbcc964a7837fa9a37c91934d65bfee3, repo: TimeToLearnAlice/aw-android } ] } }
-    name: build-${{ matrix.n }}
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { repository: "${{ matrix.repo }}", ref: "${{ matrix.ref }}", submodules: recursive }
+        with: { repository: TimeToLearnAlice/aw-android, ref: d9ecd10db9bd860b9dfdc4a822b47afdc56755b0, submodules: recursive }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17', cache: gradle }
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
       - run: |
-          gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O /tmp/b.apk
-          mkdir -p /tmp/l dist; unzip -q /tmp/b.apk 'lib/*' -d /tmp/l; mkdir -p mobile/src/main/jniLibs; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
-          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/${{ matrix.n }}.apk; ls -l dist
+          mkdir -p dist /tmp/l mobile/src/main/jniLibs
+          for v in 0.12.1 0.14.3 0.14.4b3; do gh release download v$v -R ActivityWatch/aw-android -p aw-android.apk -O dist/v$v.apk; done
+          unzip -q dist/v0.14.4b3.apk 'lib/*' -d /tmp/l; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
+          ./gradlew -q assembleStandardDebug assembleStandardDebugAndroidTest; cp mobile/build/outputs/apk/standard/debug/*.apk dist/fix.apk; cp mobile/build/outputs/apk/androidTest/standard/debug/*.apk dist/test.apk; ls -l dist
       - uses: actions/upload-artifact@v4
-        with: { name: "apk-${{ matrix.n }}", path: dist/*.apk }
-  unit:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 14
-    env: { GH_TOKEN: "${{ github.token }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/aw-android, ref: f21d2b5edbcc964a7837fa9a37c91934d65bfee3, submodules: recursive }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17', cache: gradle }
-      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
-      - run: |
-          ./gradlew testStandardDebugUnitTest > /tmp/t.txt 2>&1 || true; tail -40 /tmp/t.txt
-          python3 - <<'X'
-          import glob,re
-          t=f=0
-          for p in glob.glob('mobile/build/test-results/testStandardDebugUnitTest/*.xml'):
-              m=re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"',open(p).read()); t+=int(m[1]); f+=int(m[2])+int(m[3])
-          print('UNIT TESTS',t,'failed',f)
-          X
+        with: { name: apk, path: dist/*.apk }
   p:
     needs: build
-    if: always()
     strategy:
       fail-fast: false
       matrix:
-        on: [ { d: a34-master, api: 34, v: master }, { d: a34-fix, api: 34, v: fix }, { d: a30-fix, api: 30, v: fix } ]
-        parts: [ empty, private, browser ]
-    name: ${{ matrix.on.d }} ${{ matrix.parts }}
+        on: [ { api: 34, v: v0.12.1 }, { api: 34, v: v0.14.3 }, { api: 34, v: v0.14.4b3 }, { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix }, { api: 34, v: test } ]
+    name: a${{ matrix.on.api }}-${{ matrix.on.v }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    env: { V: "${{ matrix.on.v }}", PARTS: "${{ matrix.parts }}", PYTHONUNBUFFERED: "1" }
+    timeout-minutes: 13
+    env: { V: "${{ matrix.on.v }}", PYTHONUNBUFFERED: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: "apk-${{ matrix.on.v }}", path: apk }
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out
+        with: { name: apk, path: apk }
+      - run: sudo chmod 0666 /dev/kvm; mkdir -p out; gcc -static -O1 -o perm perm.c
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.on.api }}
@@ -63,7 +41,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
-          script: timeout 420 python3 probe.py
+          script: timeout 540 bash run.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "${{ matrix.on.d }} ${{ matrix.parts }}", path: "out/*" }
+        with: { name: "a${{ matrix.on.api }}-${{ matrix.on.v }}", path: "out/*" }

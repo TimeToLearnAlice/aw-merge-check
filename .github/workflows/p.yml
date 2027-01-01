@@ -1,12 +1,30 @@
 name: probe
-on: { push: { branches: ["probe/network-denied-3"] } }
-permissions: { contents: read, actions: read }
+on: { push: { branches: ["probe/network-denied-4"] } }
+permissions: { contents: read }
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: TimeToLearnAlice/aw-android, ref: 1bacde4ee55f08c723eed2e4d24a9ce204beb63d, submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
+      - run: |
+          mkdir -p dist /tmp/l mobile/src/main/jniLibs
+          for v in 0.12.1 0.14.3 0.14.4b3; do gh release download v$v -R ActivityWatch/aw-android -p aw-android.apk -O dist/v$v.apk; done
+          unzip -q dist/v0.14.4b3.apk 'lib/*' -d /tmp/l; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
+          ./gradlew -q assembleStandardDebug assembleStandardDebugAndroidTest; cp mobile/build/outputs/apk/standard/debug/*.apk dist/fix.apk; cp mobile/build/outputs/apk/androidTest/standard/debug/*.apk dist/test.apk; ls -l dist
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: dist/*.apk }
   p:
+    needs: build
     strategy:
       fail-fast: false
       matrix:
-        on: [ { api: 34, v: v0.14.3 }, { api: 34, v: v0.14.4b3 }, { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix } ]
+        on: [ { api: 34, v: fix }, { api: 36, v: fix }, { api: 30, v: fix }, { api: 34, v: test } ]
     name: a${{ matrix.on.api }}-${{ matrix.on.v }}
     runs-on: ubuntu-latest
     timeout-minutes: 13
@@ -14,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: apk, path: apk, run-id: 53164462807, github-token: "${{ github.token }}" }
+        with: { name: apk, path: apk }
       - run: sudo chmod 0666 /dev/kvm; mkdir -p out; gcc -static -O1 -o perm perm.c
       - uses: reactivecircus/android-emulator-runner@v2
         with:

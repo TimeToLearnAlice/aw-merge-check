@@ -1,69 +1,25 @@
-name: probe
-on: { push: { branches: ["probe/android-b4"] } }
+name: unit
+on: { push: { branches: ["probe/android-unit"] } }
 permissions: { contents: read }
 jobs:
-  build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 14
-    strategy: { fail-fast: false, matrix: { include: [ { n: master, ref: 00b27082b259b0c740d034d9016743ccd4d80995, repo: ActivityWatch/aw-android }, { n: fix, ref: f21d2b5edbcc964a7837fa9a37c91934d65bfee3, repo: TimeToLearnAlice/aw-android } ] } }
-    name: build-${{ matrix.n }}
-    env: { GH_TOKEN: "${{ github.token }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { repository: "${{ matrix.repo }}", ref: "${{ matrix.ref }}", submodules: recursive }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17', cache: gradle }
-      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
-      - run: |
-          gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O /tmp/b.apk
-          mkdir -p /tmp/l dist; unzip -q /tmp/b.apk 'lib/*' -d /tmp/l; mkdir -p mobile/src/main/jniLibs; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
-          ./gradlew -q assembleStandardDebug; cp mobile/build/outputs/apk/standard/debug/*.apk dist/${{ matrix.n }}.apk; ls -l dist
-      - uses: actions/upload-artifact@v4
-        with: { name: "apk-${{ matrix.n }}", path: dist/*.apk }
   unit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
-    env: { GH_TOKEN: "${{ github.token }}" }
-    steps:
-      - uses: actions/checkout@v4
-        with: { repository: TimeToLearnAlice/aw-android, ref: f21d2b5edbcc964a7837fa9a37c91934d65bfee3, submodules: recursive }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17', cache: gradle }
-      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
-      - run: |
-          ./gradlew testStandardDebugUnitTest > /tmp/t.txt 2>&1 || true; tail -40 /tmp/t.txt
-          python3 - <<'X'
-          import glob,re
-          t=f=0
-          for p in glob.glob('mobile/build/test-results/testStandardDebugUnitTest/*.xml'):
-              m=re.search(r'tests="(\d+)" skipped="\d+" failures="(\d+)" errors="(\d+)"',open(p).read()); t+=int(m[1]); f+=int(m[2])+int(m[3])
-          print('UNIT TESTS',t,'failed',f)
-          X
-  p:
-    needs: build
-    if: always()
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        on: [ { d: a34-master, api: 34, v: master }, { d: a34-fix, api: 34, v: fix }, { d: a30-fix, api: 30, v: fix } ]
-        parts: [ empty, private, browser ]
-    name: ${{ matrix.on.d }} ${{ matrix.parts }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    env: { V: "${{ matrix.on.v }}", PARTS: "${{ matrix.parts }}", PYTHONUNBUFFERED: "1" }
+        include:
+          - { n: as-it-is, sed: "", tests: "" }
+          - { n: fault-hint-ignored, sed: "s/isPlaceholder = node?.isShowingHintText == true/isPlaceholder = false/", tests: "--tests *WebWatcherEmptyTabTest --tests *UrlExtractionTest" }
+          - { n: fault-focus-ends-visit, sed: "s/isPlaceholder -> if (isFocused) null else NO_PAGE/isPlaceholder -> NO_PAGE/", tests: "--tests *WebWatcherEmptyTabTest --tests *UrlExtractionTest" }
+    name: ${{ matrix.n }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { name: "apk-${{ matrix.on.v }}", path: apk }
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.on.api }}
-          target: google_apis
-          arch: x86_64
-          profile: pixel_5
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
-          script: timeout 420 python3 probe.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "${{ matrix.on.d }} ${{ matrix.parts }}", path: "out/*" }
+        with: { repository: TimeToLearnAlice/aw-android, ref: 6e12b2d132cf80f79cb3051f4f292af681ba0547, submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
+      - run: |
+          set -f
+          if [ -n "${{ matrix.sed }}" ]; then sed -i "${{ matrix.sed }}" mobile/src/main/java/net/activitywatch/android/watcher/{WebWatcher,UrlExtraction}.kt; git diff; git diff --quiet && exit 9; fi
+          ./gradlew testStandardDebugUnitTest ${{ matrix.tests }}

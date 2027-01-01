@@ -74,7 +74,22 @@ def part(f):
 adb("root"); time.sleep(3); adb("wait-for-device"); API = sh("getprop ro.build.version.sdk"); say("api", API, "chrome", re.findall(r"versionName=(\S+)", sh(f"dumpsys package {C}"))[:1])
 sh("settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 1; cmd overlay enable com.android.internal.systemui.navbar.threebutton")
 sh(f"am set-debug-app --persistent {C}; echo 'chrome --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line")
-say(adb("install", "-g", f"apk/{V}.apk", t=180)[-100:])
+sh("pm disable-user --user 0 com.google.android.gms"); sh(f"pm grant {C} android.permission.POST_NOTIFICATIONS")  # a crash of Play services takes the app with it
+time.sleep(5); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-100:])
+W_ = f"{P}/net.activitywatch.android.watcher.WebWatcher"
+def watch():
+    """uiautomator switches accessibility services off: switch ours on again and don't use uiautomator until the reading."""
+    sh("settings put secure enabled_accessibility_services null"); time.sleep(1.5); sh(f"settings put secure enabled_accessibility_services {W_}; settings put secure accessibility_enabled 1"); time.sleep(4)
+    b = re.findall(r"(?s)Bound services:\{(.*?)\n", sh("dumpsys accessibility")); say("  watcher bound:", "ctivity" in str(b), str(b)[:120])
+def at(rx):
+    """Position of something on screen, for a tap without uiautomator."""
+    for _ in range(3):
+        ns = nodes(); d = find(rx, ns)
+        if d and len(d["b"]) == 4: b = d["b"]; return (b[0]+b[2])//2, (b[1]+b[3])//2
+        time.sleep(1)
+    say("  NOT FOUND", rx, [d.get("text") or d.get("content-desc") for d in ns if d.get("text") or d.get("content-desc")][:25]); return (1, 1)
+def hit(p, wait=2): sh(f"input tap {p[0]} {p[1]}"); time.sleep(wait)
+BACK, HOME = "input keyevent KEYCODE_BACK", "input keyevent KEYCODE_HOME"
 
 def dialog():
     """The text before the accessibility permission, as somebody new sees it, normal and largest."""
@@ -104,30 +119,30 @@ def setup():
 
 def browser():
     """What is counted as time on a page while Chrome shows its own screens."""
-    T = now(); m = lambda s: say(f"  {now()-T:6.1f}  {s}")
-    go("one"); time.sleep(12); m("page one, 12 s"); shot("page")
-    m("menu opens"); tap("more options"); time.sleep(6); m("menu closes"); sh("input keyevent KEYCODE_BACK"); time.sleep(6)
-    m("menu, then Settings"); tap("more options"); tap("^settings$"); m("in " + front()); shot("settings"); time.sleep(20)
-    m("back to the page"); sh("input keyevent KEYCODE_BACK"); time.sleep(10)
-    m("menu, then Downloads"); tap("more options"); tap("^downloads$"); m("in " + front()); shot("downloads"); time.sleep(20)
-    m("back to the page"); sh("input keyevent KEYCODE_BACK"); time.sleep(10)
-    m("page two"); go("two"); time.sleep(10); m("home"); sh("input keyevent KEYCODE_HOME"); time.sleep(6)
-    for e in events("aw-watcher-android-web", T): say("   web", e[0], "-", e[1], e[2].get("title"), e[2].get("url"))
+    go("rehearsal"); time.sleep(8); dots = at("more options"); hit(dots); st, dl = at("^settings$"), at("^downloads$"); sh(BACK); time.sleep(1); watch()
+    sh(HOME); time.sleep(3); T = now(); m = lambda s: say(f"  {now()-T:6.1f}  {s}")
+    go("one"); time.sleep(10); m("page one, 10 s"); shot("page")
+    m("menu opens"); hit(dots); shot("menu-open"); time.sleep(5); m("menu closes"); sh(BACK); time.sleep(8)
+    m("menu, then Settings"); hit(dots); hit(st); m("in " + front()); shot("settings"); time.sleep(20)
+    m("back to the page"); sh(BACK); time.sleep(10)
+    m("menu, then Downloads"); hit(dots); hit(dl); m("in " + front()); shot("downloads"); time.sleep(20)
+    m("back to the page"); sh(BACK); time.sleep(10)
+    m("page two"); go("two"); time.sleep(8); m("home"); sh(HOME); time.sleep(6)
+    for e in events("aw-watcher-android-web", T): say("   web", *e)
 
 def private():
     """An Incognito tab, then the way the text names to leave it out."""
+    go("rehearsal"); time.sleep(8); dots = at("more options"); hit(dots); inc = at("new incognito tab"); hit(inc, 4); box = at("search or type|url_bar|search_box")
     def secret(n):
-        go("plain-" + n); time.sleep(5); tap("more options"); tap("new incognito tab"); time.sleep(3)
-        tap("search or type|url_bar|search_box"); sh(f"input text 10.0.2.2:8000/secret-{n}"); sh("input keyevent KEYCODE_ENTER"); time.sleep(12); shot("incognito-" + n)
-        sh("input keyevent KEYCODE_HOME"); time.sleep(5)
-    T = now(); secret("before")
-    for e in events("aw-watcher-android-web", T): say("   not paused:", e[0], "-", e[1], e[2].get("url"))
-    sh(f"am start -n {P}/net.activitywatch.android.MainActivity"); time.sleep(6); sh("input swipe 2 1200 800 1200 250"); time.sleep(2); shot("menu")
-    say("  the entry is in the menu:", tap("^pause web and media logging$")); shot("pause-question"); say("  confirmed:", tap("button1|^pause web and media logging$")); shot("paused")
-    T = now(); secret("after")
-    for e in events("aw-watcher-android-web", T): say("   paused:", e[0], "-", e[1], e[2].get("url"))
-    say("   events while paused:", sum(e[0] > 0 for e in events("aw-watcher-android-web", T)))
-    sh(f"am start -n {P}/net.activitywatch.android.MainActivity"); time.sleep(5); sh("input swipe 2 1200 800 1200 250"); time.sleep(2); say("  resumed:", tap("^resume"))
+        sh(HOME); time.sleep(2); T = now(); go("plain-" + n); time.sleep(6); hit(dots); hit(inc, 4); hit(box); sh(f"input text 10.0.2.2:8000/secret-{n}"); sh("input keyevent KEYCODE_ENTER"); time.sleep(10); shot("incognito-" + n)
+        sh(HOME); time.sleep(6); return [e for e in events("aw-watcher-android-web", T) if e[0] != "no bucket" and e[1] > 0]
+    def drawer(): sh(f"am start -n {P}/net.activitywatch.android.MainActivity"); time.sleep(6); sh("input swipe 2 1200 800 1200 250"); time.sleep(2)
+    watch()
+    for e in secret("before"): say("   not paused:", *e)
+    drawer(); shot("menu"); say("  tapped the entry:", tap("^pause web and media logging$")); say("  confirmed:", tap("android:id/button1")); shot("paused"); watch()
+    r = secret("after"); say("   EVENTS WHILE PAUSED:", len(r), r)
+    drawer(); say("  resumed:", tap("^resume")); shot("resumed"); watch()
+    for e in secret("resumed"): say("   resumed:", *e)
 
 def media():
     """Music that is paused while the notification listener reconnects five times."""
@@ -137,20 +152,20 @@ def media():
     say("  sessions:", re.findall(r"state=PlaybackState \{state=(\w+)", sh("dumpsys media_session")))
     for i in range(5): sh(f"cmd notification disallow_listener {L}"); time.sleep(2); sh(f"cmd notification allow_listener {L}"); time.sleep(3)
     m("reconnected five times"); sh("input tap 540 1200"); m("plays again"); time.sleep(10); sh("input tap 540 1200"); m("paused"); time.sleep(5)
-    for e in events("aw-watcher-android-media", T): say("   media", e[0], "-", e[1], json.dumps(e[2])[:160])
+    for e in events("aw-watcher-android-media", T): say("   media", *e)
 
 def auth():
     """A new key: does the server take it, and is everything still recorded afterwards?"""
     before = {b: len(api(f"buckets/{b}/events?limit=-1")) for b in api("buckets/")}; pid = sh(f"pidof {P}")
     sh(f"am start -n {P}/net.activitywatch.android.AuthSettingsActivity"); time.sleep(4); shot("auth-1"); tap("regenerate key"); time.sleep(3); shot("auth-2")
     new = key(); say("  key changed", new != K[0]); K[0] = new; say("  server with the new key:", api("buckets/", raw=True))
-    if find("restart activitywatch$"): say("  restart offered; tapped", tap("^restart activitywatch$"))
-    else: say("  no restart offered; app swiped away"); sh("input keyevent KEYCODE_HOME"); sh(f"am start -n {P}/net.activitywatch.android.MainActivity")
+    if find("restart activitywatch$"): r = at("^restart activitywatch$"); watch(); hit(r); say("  restart offered and tapped")
+    else: say("  no restart offered; app left and opened again"); watch(); sh(HOME); sh(f"am start -n {P}/net.activitywatch.android.MainActivity")
     time.sleep(14); shot("auth-3"); say("  process", pid, "->", sh(f"pidof {P}"), "front", front(), "server with the new key:", api("buckets/", raw=True))
     try: say("  events before", before, "after", {b: len(api(f"buckets/{b}/events?limit=-1")) for b in api("buckets/")})
     except Exception as e: say("  reading failed", e); return
     T = now(); go("after-restart"); time.sleep(12); sh("input keyevent KEYCODE_HOME"); time.sleep(5)
-    for e in events("aw-watcher-android-web", T): say("   web after the restart", e[0], "-", e[1], e[2].get("url"))
+    for e in events("aw-watcher-android-web", T): say("   web after the restart", *e)
 
 W = os.environ["PARTS"].split()
 if "dialog" in W: part(dialog)

@@ -7,7 +7,7 @@ jobs:
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 9
-    env: { CAD: "1", GH_TOKEN: "${{ github.token }}" }
+    env: { CAD: "", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

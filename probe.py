@@ -45,10 +45,11 @@ here = os.path.abspath(".")
 print("explorer etc.:", procs(), "|", sh(r'reg query "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization"'), "|", sh(r'reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\LogonUI\SessionData"'), flush=True)
 def psexec(*a): print("psexec", a[-2:], sh(subprocess_line(["PsExec64.exe", "-accepteula", "-nobanner", "-s", "-d", *a]))[-160:], flush=True)
 subprocess_line = S.list2cmdline
-ports = {"v0.14.6": 5601, "master": 5602}
+ports = {"v0.14.6": 5601, "master": 5602, "fix": 5603}
+if os.environ.get("CAD"): print("no Ctrl+Alt+Del:", sh(r'reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v DisableCAD /t REG_DWORD /d 1 /f'))
 for n, p in ports.items(): start(B + r"\aw-server-rust\aw-server-rust.exe", "--port", str(p), "--dbpath", str(pathlib.Path(tempfile.mkdtemp()) / "x.db"), "--no-legacy-import", name=f"server-{n}")
 time.sleep(5)
-exe = {"v0.14.6": [B + r"\aw-watcher-afk\aw-watcher-afk.exe"], "master": [sys.executable, "-m", "aw_watcher_afk"]}
+exe = {"v0.14.6": [B + r"\aw-watcher-afk\aw-watcher-afk.exe"], "master": [sys.executable, "-m", "aw_watcher_afk"], "fix": [sys.executable, "-c", "import sys; sys.path.insert(0, 'fixlib'); import aw_watcher_afk.windows as w; assert hasattr(w, '_session_is_locked'); from aw_watcher_afk.__main__ import main; main()"]}
 for n, p in ports.items():
     start(*exe[n], "--host", "127.0.0.1", "--port", str(p), "--verbose", name=f"afk-{n}")
     start(B + r"\aw-watcher-window\aw-watcher-window.exe", "--host", "127.0.0.1", "--port", str(p), name=f"window-{n}")

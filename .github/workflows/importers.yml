@@ -1,0 +1,29 @@
+name: importers from main
+on: { push: { branches: ["probe/importers-main"] } }
+permissions: { contents: read }
+jobs:
+  p:
+    strategy: { fail-fast: false, matrix: { tool: [toggl, rescuetime] } }
+    runs-on: windows-latest
+    timeout-minutes: 8
+    env: { GH_TOKEN: "${{ github.token }}", TOOL: "${{ matrix.tool }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: |
+          tzutil /s "W. Europe Standard Time"
+          gh release download v0.14.6 -R ActivityWatch/activitywatch -p 'activitywatch-v0.14.6-windows-x86_64.zip' -O aw.zip; 7z x aw.zip -oC:\t -y | Out-Null
+          Start-Process C:\t\activitywatch\aw-server-rust\aw-server-rust.exe; Start-Sleep 5
+          winget install astral-sh.uv --accept-source-agreements --accept-package-agreements 2>&1 | Select-Object -Last 2 | % { "@@ winget: $_" }
+      - shell: powershell
+        run: |
+          # a new PowerShell 5 window, as on a plain Windows, with the PATH that the install left, no git, no python
+          $env:PATH = (([Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')) -split ';' | ? { $_ -notmatch 'Git|Python' }) -join ';'
+          "@@ git: " + [bool](Get-Command git -ErrorAction SilentlyContinue) + ", python: " + [bool](Get-Command python -ErrorAction SilentlyContinue) + ", uvx: " + (Get-Command uvx -ErrorAction SilentlyContinue).Source
+          $Z = "https://github.com/TimeToBuildBob/aw-import-$env:TOOL/archive/refs/heads/main.zip"
+          $imp = if ($env:TOOL -eq 'toggl') { 'import' } else { 'import-data' }
+          $ErrorActionPreference = 'Continue'
+          foreach ($c in 'preview',$imp,$imp) { uvx --from $Z "aw-import-$env:TOOL" $c "$env:TOOL.csv" 2>&1 | % { "@@ ${c}: $_" }; "@@ exit $LASTEXITCODE" }
+          $B = 'http://localhost:5600/api/0/buckets/'
+          (Invoke-RestMethod $B).PSObject.Properties | % { "@@ BUCKET " + $_.Name + " " + $_.Value.type + " " + $_.Value.hostname; (Invoke-WebRequest -UseBasicParsing ($B + $_.Name + "/events?limit=10")).Content | % { "@@ $_" } }
+          exit 0

@@ -1,0 +1,4 @@
+Date,Time Spent (seconds),Number of People,Activity,Category,Productivity
+2026-11-03T09:00:00,1800,1,example.org,Reference,1
+2026-11-03T09:00:00,600,1,Writer,Writing,2
+2026-11-03T10:00:00,1200,1,Writer,Writing,2

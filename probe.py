@@ -9,7 +9,30 @@ main = next(e for e in allexe if os.path.basename(e).lower() in ("manictimeclien
 def shot(n): 
     try: ImageGrab.grab().save(out / f"{n}.png")
     except Exception as e: say("shot", e)
-S.Popen([main]); time.sleep(25); shot("01-start")
+from pywinauto import Desktop
+import re
+def mt():
+    r = []
+    for w in Desktop(backend="uia").windows():
+        try:
+            if "anic" in (w.window_text() or "") or "anic" in S.run(["tasklist","/fi",f"PID eq {w.process_id()}","/fo","csv","/nh"],capture_output=True,text=True).stdout: r.append(w)
+        except Exception: pass
+    return r
+def dump(tag):
+    for w in mt():
+        try: say(tag, "WINDOW", w.window_text(), [(c.element_info.control_type, c.window_text()[:50]) for c in w.descendants() if c.window_text()][:90])
+        except Exception as e: say(tag, e)
+def click(pat):
+    for w in mt():
+        try:
+            for c in w.descendants():
+                if re.search(pat, c.window_text() or "", re.I) and c.is_visible():
+                    say("click", c.element_info.control_type, c.window_text()); c.click_input(); return True
+        except Exception as e: say("click", e)
+S.Popen([main]); time.sleep(14); shot("01-start")
+for i, pat in enumerate((r"this machine only", r"free|standard", r"^(next|continue|ok|finish|start|save|close)", r"^(next|continue|ok|finish|start|close)")):
+    click(pat); time.sleep(3); shot(f"01-{i}"); dump(f"after {pat}")
+t0 = time.time()
 (pathlib.Path("note-a.txt")).write_text("a"); (pathlib.Path("note-b.txt")).write_text("b")
 u = ctypes.windll.user32
 u.FindWindowW.restype = ctypes.c_void_p
@@ -20,7 +43,8 @@ for i in range(3):
             time.sleep(1); u.mouse_event(1, 3, 3, 0, 0)
         if i == 0: shot("02-" + cmd[-1])
         p.terminate()
-shot("03-end"); time.sleep(20)
+shot("03-end"); time.sleep(5); S.Popen([main]); time.sleep(6); shot("04-main"); dump("main")
+click(r"start (tag|stopwatch)|stopwatch|add tag|new tag"); time.sleep(3); shot("05-tag"); dump("tag"); time.sleep(12)
 dbs = [d for r in (r"C:\mt", os.environ["LOCALAPPDATA"], os.environ["APPDATA"], r"C:\ProgramData") for d in glob.glob(r + r"\**\*anic*.db*", recursive=True)]
 for d in dbs: say("file", d, os.path.getsize(d)); shutil.copy(d, out)
 for d in glob.glob("out/*.db"):
@@ -29,7 +53,7 @@ for d in glob.glob("out/*.db"):
         k = c.execute(f'select count(*) from "{n}"').fetchone()[0]
         if k: say(n, k)
 for m in mtc:
-    say("help", S.run([m, "help", "export"], capture_output=True, text=True, timeout=60).stdout[:3000])
+    h = S.run([m, "help", "export"], capture_output=True, text=True, timeout=60); say("help", h.returncode, h.stdout[:2500], h.stderr[:800])
     for t in ("ManicTime/Applications", "ManicTime/Tags", "ManicTime/ComputerUsage"):
         r = S.run([m, "export", t, str(out / (t.split("/")[1] + ".csv")), "/fd:" + time.strftime("%Y-%m-%d")], capture_output=True, text=True, timeout=90)
         say(t, r.returncode, r.stdout[-300:], r.stderr[-300:])

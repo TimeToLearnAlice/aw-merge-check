@@ -14,9 +14,8 @@ jobs:
         run: |
           tzutil.exe //s "Eastern Standard Time"
           curl -sSL -o mt.zip https://cdn.manictime.com/setup/v2026_3_3_0/manictime-portable-2026.3.3.0-win-x64.zip
-          pip install -q pillow
+          pip install -q pillow pywinauto
           7z x mt.zip -o'C:\mt' -y > /dev/null
-          find /c/mt -maxdepth 3 | head -60 | sed 's/^/@@ /'
       - run: python probe.py
         timeout-minutes: 6
       - uses: actions/upload-artifact@v4

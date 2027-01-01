@@ -51,14 +51,15 @@ def events(b, since):
 
 
 def screen(): return [d.get("text") or d.get("content-desc") for d in nodes() if d.get("text") or d.get("content-desc")][:25]
-def see(n): shot(n); say(f"  [{n}] front {front()} | process {sh('pidof ' + P) or 'GONE'} | texts {screen()}")
-def port(): return sh("run-as x true; (ss -ltn || netstat -ltn) 2>/dev/null | grep -c ':5600 '")
+def state(): sh("setenforce 0"); r = sh(f"/data/local/tmp/perm {MAP} {UID} show"); sh("setenforce 1"); return r.split(": ")[-1]
+def see(n): shot(n); say(f"  [{n}] permission {state()} | port {port()} | front {front()} | process {sh('pidof ' + P) or 'GONE'} | texts {screen()}")
+def port(): return "open" if ":5600 " in sh("netstat -ltn") or ":15E0 " in sh("cat /proc/net/tcp") else "closed"
 def crash(): say("  crashes:", [l[-170:] for l in sh("logcat -d -b crash").splitlines() if re.search("Process:|signal|Exception|abort", l)][:6])
 def launch(): sh(f"monkey -p {P} -c android.intent.category.LAUNCHER 1")
 adb("root"); time.sleep(3); adb("wait-for-device"); API = sh("getprop ro.build.version.sdk"); say("api", API, V)
 sh("settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 0; cmd overlay enable com.android.internal.systemui.navbar.threebutton; settings put global heads_up_notifications_enabled 0; pm disable-user --user 0 com.google.android.gms")
 adb("push", "perm", "/data/local/tmp/perm"); sh("chmod 755 /data/local/tmp/perm"); MAP = sh("find /sys/fs/bpf -name '*uid_permission_map*'").split(); say("map", MAP); MAP = MAP[0]
-time.sleep(5); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-100:])
+time.sleep(5); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-100:]); time.sleep(20)  # the system writes the map itself after an install
 UID = re.findall(r"(?:appId|userId)=(\d+)", sh(f"dumpsys package {P}"))[0]
 def perm(w): sh("setenforce 0"); r = sh(f"/data/local/tmp/perm {MAP} {UID} {w}"); sh("setenforce 1"); say("  PERMISSION", w, "->", r)
 def sock(): return sh(f"su {UID} sh -c 'echo | nc -w 1 127.0.0.1 5037'")
@@ -71,13 +72,13 @@ for i in range(12):
     elif not tap("^(continue|finish|next)$"): break
 time.sleep(15); see("1-denied"); crash()
 if not sh("pidof " + P): launch(); time.sleep(12); see("1b-again"); crash()
-say("  log:", [l[-200:] for l in sh("logcat -d | grep -iE 'Cannot open a socket|Socket probe|WebView received error|network-check'").splitlines()][:5])
+say("  log:", [l[-200:] for l in sh("logcat -d").splitlines() if re.search("Cannot open a socket|Socket probe|WebView received error", l)][:4])
 say("## used for 25 s while denied, then back"); T = now(); sh("am start -a android.settings.SETTINGS"); time.sleep(25); launch(); time.sleep(8); see("2-back")
 if V == "fix":
     say("## the button"); tap("^open app settings$", wait=4); see("3-settings"); perm("allow"); sh("input keyevent KEYCODE_BACK"); t = time.time()
 else:
     say("## allowed in Settings, then back to the app"); sh(f"am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:{P}"); time.sleep(3); perm("allow"); launch()
-for s in (3, 8, 20): time.sleep(s); see(f"4-allowed-{s}"); say("  port open", port())
+for s in (3, 8, 20): time.sleep(s); see(f"4-allowed-{s}")
 K[0] = key(); adb("forward", "tcp:15600", "tcp:5600"); say("  api", api("buckets/", raw=True), "denied-time events:")
 try:
     for b in api("buckets/"):

@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     env: { GH_TOKEN: "${{ github.token }}" }
-    strategy: { fail-fast: false, matrix: { what: [ one, all, without ] }
+    strategy: { fail-fast: false, matrix: { what: [ one, all, without ] } }
     steps:
       - uses: actions/checkout@v4
         with: { repository: TimeToLearnAlice/aw-android, ref: "${{ matrix.what == 'without' && 'c75ba5d334b2e4909e0a15da3164d25ebb48ee07' || 'a2762f7aae730bb73bebd5efd75caedb151e1946' }}", submodules: recursive }

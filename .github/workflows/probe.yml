@@ -15,9 +15,13 @@ jobs:
         with: { repository: TimeToLearnAlice/aw-qt, ref: fix/stop-modules-started-by-cmd, submodules: true, fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: '3.9' }
-      - run: pip install -q poetry && python -m venv venv && source venv/Scripts/activate && poetry install -q; ls venv/Scripts | grep -i aw- | sed 's/^/@@ /'
+      - run: |
+          pip install -q poetry && python -m venv venv && source venv/Scripts/activate && poetry install -q; ls venv/Scripts | grep -i aw- | sed 's/^/@@ /'
       - if: matrix.case == 'master'
-        run: git checkout -q HEAD~1 -- aw_qt/manager.py; git status --short | sed 's/^/@@ /'
-      - run: source venv/Scripts/activate; python -m pytest tests -q 2>&1 | tail -25 | sed 's/^/@@ /'
+        run: |
+          git checkout -q HEAD~1 -- aw_qt/manager.py; git status --short | sed 's/^/@@ /'
+      - run: |
+          source venv/Scripts/activate; python -m pytest tests -q 2>&1 | tail -25 | sed 's/^/@@ /'
       - if: matrix.case == 'fixed'
-        run: source venv/Scripts/activate; python -m mypy aw_qt --pretty 2>&1 | tail -8 | sed 's/^/@@ mypy: /'
+        run: |
+          source venv/Scripts/activate; python -m mypy aw_qt --pretty 2>&1 | tail -8 | sed 's/^/@@ mypy: /'

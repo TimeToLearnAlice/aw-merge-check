@@ -69,6 +69,9 @@ def watch(secs, what):
         now = (desktop(), l, session(), front()); idle = seconds_since_last_input()
         if now != last or int(time.time() - T0) % 15 == 0: print(f"{time.time()-T0:5.0f}s {what:9} desktop={now[0]} master_says_locked={now[1]} session={now[2]} idle={idle:.0f} front={now[3]}", flush=True)
         last = now; time.sleep(1)
+if "WWAHost.exe" in front():  # Windows 11's first-run screen, which can't be locked
+    for c in (r'reg add "HKLM\SYSTEM\Setup" /v OOBEInProgress /t REG_DWORD /d 0 /f', r'reg add "HKLM\SYSTEM\Setup" /v SetupType /t REG_DWORD /d 0 /f', r'reg add "HKLM\SYSTEM\Setup" /v SystemSetupInProgress /t REG_DWORD /d 0 /f', "taskkill /f /im WWAHost.exe", "taskkill /f /im CloudExperienceHostBroker.exe", "taskkill /f /im UserOOBEBroker.exe", "taskkill /f /im explorer.exe"): print(c[-60:], sh(c)[-90:])
+    time.sleep(2); S.Popen(["explorer.exe"]); time.sleep(8); S.Popen(["notepad.exe"]); time.sleep(3); print("now", front(), procs())
 if "explorer.exe" not in procs(): S.Popen(["explorer.exe"]); time.sleep(4); print("started explorer:", procs())
 watch(12, "working"); print("LockWorkStation:", u.LockWorkStation(), ctypes.get_last_error(), flush=True)
 watch(18, "locked"); print(procs(), lockapp(), flush=True)

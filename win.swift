@@ -3,4 +3,4 @@ import Cocoa
 if CommandLine.arguments.contains("ax") { print("trusted:", AXIsProcessTrusted()); exit(0) }
 let l = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
 for w in l { let o = w["kCGWindowOwnerName"] as? String ?? "?"; let p = w["kCGWindowOwnerPID"] as? Int ?? 0; let b = w["kCGWindowBounds"] as? [String: Any] ?? [:]
-  if CommandLine.arguments.contains("all") || o.lowercased().contains("watcher") || o.lowercased().contains("python") { print("\(o) pid=\(p) \(b["Width"] ?? 0)x\(b["Height"] ?? 0)") } }
+  if CommandLine.arguments.contains("all") || o.lowercased().contains("watch") || o.lowercased().contains("python") { print("\(o) pid=\(p) \(b["Width"] ?? 0)x\(b["Height"] ?? 0)") } }

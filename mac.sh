@@ -14,14 +14,9 @@ t0=$(date +%s); el() { echo $(( $(date +%s) - t0 ))s; }
 alive() { kill -0 $1 2>/dev/null && echo "STILL RUNNING" || { wait $1; echo "ended, status $?"; }; }
 wins() { ./win | sort | uniq -c | tr '\n' ';'; }
 clean() { pkill -9 -f aw-watcher-window; sleep 1; }
-echo "=== 1. broken exclude_titles, started three times like the app does, dialog closed after 8 s each time"
-for n in 1 2 3; do "$M" --exclude-titles '(bank' > one$n.log 2>&1 & p=$!; sleep 8
- echo "start $n: windows: [$(wins)] watcher: $(alive $p)"; [ $n = 1 ] && screencapture -x pics/broken.png
- pkill -9 -P $p; sleep 1.5; echo "   dialog closed: $(alive $p)"; clean; done; grep -v '^ ' one1.log | tail -6
-echo "=== 2. working config: is the dialog there, and does the watcher end when told to?"
-"$M" > two.log 2>&1 & p=$!; sleep 11; echo "windows: [$(wins)] watcher: $(alive $p)"; screencapture -x pics/working.png
-kill -TERM $p; sleep 4; echo "4 s after TERM: windows: [$(wins)] watcher: $(alive $p)"; clean
-echo "=== 3. working config, the helper crashes while the dialog is open"
-"$M" > three.log 2>&1 & p=$!; sleep 11; echo "windows: [$(wins)]"; pkill -ABRT -f aw-watcher-window-macos; sleep 4
-echo "4 s after the crash: windows: [$(wins)] watcher: $(alive $p)"; clean; tail -5 three.log
+echo "=== 1. broken exclude_titles, started three times like the app does"
+for n in 1 2 3; do "$M" --exclude-titles '(bank' > one$n.log 2>&1 & p=$!
+ for i in $(seq 20); do sleep 1; [ -n "$(./win)" ] && break; done; sleep 1
+ echo "start $n: after ${i} s: windows: [$(wins)] watcher: $(alive $p)"; screencapture -x pics/broken$n.png; pgrep -fl aw-watcher-window | cut -c1-150
+ pkill -9 -P $p; sleep 2; echo "   dialog closed: windows: [$(wins)] $(alive $p)"; clean; done; tail -4 one2.log
 echo "=== took $(el)"; ./win all | sort | uniq -c | head -20

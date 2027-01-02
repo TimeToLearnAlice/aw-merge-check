@@ -426,7 +426,7 @@ def passed(out: str) -> int:
 def stack(repo, osname, where, base, numbers, test, master) -> None:
     """Merge them all, in this order. Where something breaks, find the one it starts with and go on without it."""
     tip, kept, out, rest = base, [], [], list(numbers)
-    count = lambda res: {name: c["passed"] for name, c in res["checks"].items()}  # noqa: E731
+    count = lambda res: {name: c.get("passed", 0) for name, c in res["checks"].items()}  # noqa: E731
     ran: dict = {"master": count(master)}
 
     def save() -> None:
@@ -507,7 +507,8 @@ def run(repo: str, osname: str, numbers: list[int], together: bool = False) -> N
                     break
                 time.sleep(wait)
                 rc, out = sh(cmd, where, env)
-            if rc and label != "master" and set(failures(out)) - set(master["checks"][name]["failed"]):
+            # not after a hang (124): once more would cost another 25 minutes
+            if rc not in (0, 124) and label != "master" and set(failures(out)) - set(master["checks"][name]["failed"]):
                 rc2, out2 = sh(cmd, where, env)  # once more: some tests depend on luck
                 if rc2 == 0 or len(failures(out2)) < len(failures(out)):
                     rc, out = rc2, out2

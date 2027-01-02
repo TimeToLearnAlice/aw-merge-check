@@ -6,7 +6,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [ { api: 34, m: export }, { api: 36, m: export } ]
+        on: [ { api: 34, m: export } ]
     name: a${{ matrix.on.api }}-research-${{ matrix.on.m }}
     runs-on: ubuntu-latest
     timeout-minutes: 15

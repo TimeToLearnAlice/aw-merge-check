@@ -1,0 +1,15 @@
+name: check
+on: [push]
+permissions: {}
+jobs:
+  mac:
+    runs-on: macos-15
+    strategy: {fail-fast: false, matrix: {v: [released, fix]}}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: bash mac.sh ${{ matrix.v }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "pics-${{ matrix.v }}", path: ~/w/pics}

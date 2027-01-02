@@ -1,6 +1,6 @@
 """Weeks without opening ActivityWatch: the clock moves a day at a time, with the phone used every day."""
 import os, re, subprocess, time, json, threading, traceback, http.server, math, struct, wave, io, urllib.request as U
-V = os.environ["V"]; P = "net.activitywatch.android" + (".debug" if V == "fix" else ""); C = "com.android.chrome"
+V = os.environ["V"]; P = "net.activitywatch.android.research.debug"; C = "com.android.chrome"
 log = open("out/log.txt", "w")
 def say(*a): print(*a, flush=True); print(*a, file=log, flush=True)
 def adb(*a, t=60):
@@ -53,7 +53,7 @@ def events(b, since):
 MODE = os.environ["MODE"]; DAY = 86400
 adb("root"); time.sleep(3); adb("wait-for-device"); API = sh("getprop ro.build.version.sdk"); say("api", API, V, MODE)
 def prefs(): sh("settings put global auto_time 0; settings put global auto_time_zone 0; settings put system screen_off_timeout 1800000; locksettings set-disabled true; settings put global hide_error_dialogs 1; settings put global heads_up_notifications_enabled 0; pm disable-user --user 0 com.google.android.gms; cmd overlay enable com.android.internal.systemui.navbar.threebutton")
-prefs(); time.sleep(4); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-60:]); sh(f"appops set {P} GET_USAGE_STATS allow"); time.sleep(3)
+prefs(); time.sleep(4); say(adb("install", "-g", f"apk/{V}.apk", t=180)[-60:]); say("  installed:", sh("pm list packages activitywatch"), re.findall(r"versionName=\S+", sh("dumpsys package " + P))[:1]); sh(f"appops set {P} GET_USAGE_STATS allow"); time.sleep(3)
 def launch(): sh(f"monkey -p {P} -c android.intent.category.LAUNCHER 1")
 def date(): return sh("date '+%m-%d %H:%M'")
 def files(): return [time.strftime("%m-%d", time.gmtime(int(x) / 1000)) for x in sorted(sh("ls /data/system_ce/0/usagestats/daily /data/system/usagestats/0/daily 2>/dev/null").split()) if x.isdigit()]
@@ -70,7 +70,7 @@ def status(): return f"process {sh('pidof ' + P) or '-'} | stopped {re.findall(r
 def read(title):
     say("\n##", title, "|", date(), "|", status()); say("  history files Android keeps:", files())
     for _ in range(25):
-        K[0] = key(); adb("forward", "tcp:15600", "tcp:5600")
+        K[0] = key(); adb("forward", "tcp:15600", "tcp:5667")
         if api("buckets/", raw=True) == 200: break
         time.sleep(2)
     else: say("  no server:", api("buckets/", raw=True)); return
@@ -85,12 +85,14 @@ for i in range(12):
     if "Onboarding" not in front(): break
     if find("^wait$"): tap("^wait$", wait=5)
     elif not tap("^(continue|finish|next)$"): break
-time.sleep(8); use(); launch(); time.sleep(8); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("day 0")
+time.sleep(8); use(); launch(); time.sleep(8); shot("dashboard"); say("  first page:", [d.get("text") or d.get("content-desc") for d in nodes() if d.get("text") or d.get("content-desc")][:40], front()); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("day 0")
 N = int(os.environ.get("DAYS", "14"))
 def days(n, stop):
     if stop: sh(f"am force-stop {P}"); time.sleep(1)
     for d in range(n):
-        jump(1); use(); say("  used on", date(), "| files", len(files()), "|", status() if d in (0, 2, 6, n - 1) else "")
+        jump(1)
+        if stop: sh(f"am force-stop {P}"); time.sleep(1)
+        use(); say("  used on", date(), "| files", len(files()), "| pid", sh("pidof " + P) or "-", "| stopped", re.findall(r"stopped=(true|false)", sh("dumpsys package " + P))[:1])
 try:
     if MODE == "stopped": days(N, True); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read(f"opened after {N} days")
     elif MODE == "weekly":

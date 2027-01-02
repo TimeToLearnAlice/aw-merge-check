@@ -1,22 +1,43 @@
 name: probe
-on: { push: { branches: ["probe/android-weeks-fix"] } }
+on: { push: { branches: ["probe/research-weeks"] } }
 permissions: { contents: read, actions: read }
 jobs:
+  b:
+    name: research apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: ActivityWatch/aw-android, ref: v0.14.4b3, submodules: recursive, persist-credentials: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;28.2.13676358" > /dev/null
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p dist /tmp/l mobile/src/main/jniLibs
+          gh release download v0.14.4b3 -R ActivityWatch/aw-android -p aw-android.apk -O dist/b3.apk
+          unzip -q dist/b3.apk 'lib/*' -d /tmp/l; cp -r /tmp/l/lib/* mobile/src/main/jniLibs/
+      - run: |
+          set -o pipefail
+          ./gradlew assembleResearchDebug 2>&1 | tail -30
+          find mobile/build/outputs/apk -name '*.apk'; cp $(find mobile/build/outputs/apk/research -name '*.apk' | grep -v androidTest | head -1) /tmp/research.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: research-apk, path: /tmp/research.apk }
   p:
+    needs: b
     strategy:
       fail-fast: false
       matrix:
-        on:
-          - { api: 34, v: v0.14.3, m: unused }
-          - { api: 31, v: v0.14.3, m: unused }
-          - { api: 36, v: v0.14.3, m: unused }
-    name: a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}
+        on: [ { api: 34, m: weekly }, { api: 34, m: stopped }, { api: 36, m: weekly }, { api: 36, m: stopped } ]
+    name: a${{ matrix.on.api }}-research-${{ matrix.on.m }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env: { V: "${{ matrix.on.v }}", MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1", AFTER: "2", GH_TOKEN: "${{ github.token }}" }
+    timeout-minutes: 35
+    env: { V: research, MODE: "${{ matrix.on.m }}", PYTHONUNBUFFERED: "1" }
     steps:
       - uses: actions/checkout@v4
-      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk; gh release download $V -R ActivityWatch/aw-android -p aw-android.apk -O apk/$V.apk
+      - run: sudo chmod 0666 /dev/kvm; mkdir -p out apk
+      - uses: actions/download-artifact@v4
+        with: { name: research-apk, path: apk }
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.on.api }}
@@ -24,7 +45,7 @@ jobs:
           arch: x86_64
           profile: pixel_5
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot-save -memory 3072
-          script: timeout 1400 python3 probe.py
+          script: timeout 1700 python3 probe.py
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "a${{ matrix.on.api }}-${{ matrix.on.v }}-${{ matrix.on.m }}", path: "out/*" }
+        with: { name: "a${{ matrix.on.api }}-research-${{ matrix.on.m }}", path: "out/*" }

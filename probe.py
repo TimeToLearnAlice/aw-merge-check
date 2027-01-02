@@ -86,31 +86,18 @@ for i in range(12):
     if find("^wait$"): tap("^wait$", wait=5)
     elif not tap("^(continue|finish|next)$"): break
 time.sleep(8); use(); launch(); time.sleep(8); shot("dashboard"); say("  first page:", [d.get("text") or d.get("content-desc") for d in nodes() if d.get("text") or d.get("content-desc")][:40], front()); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("day 0")
-N = int(os.environ.get("DAYS", "14"))
-def days(n, stop):
-    if stop: sh(f"am force-stop {P}"); time.sleep(1)
-    for d in range(n):
-        jump(1)
-        if stop: sh(f"am force-stop {P}"); time.sleep(1)
-        use(); say("  used on", date(), "| files", len(files()), "| pid", sh("pidof " + P) or "-", "| stopped", re.findall(r"stopped=(true|false)", sh("dumpsys package " + P))[:1])
+def see(n): shot(n); say("\n##", n, "|", front()); say("  ", [d.get("text") or d.get("content-desc") for d in nodes() if d.get("text") or d.get("content-desc")][:60])
+def saved(): return sh("find /sdcard/Download /sdcard/Documents -type f 2>/dev/null | head; ls -la /sdcard/Download")
 try:
-    if MODE == "stopped": days(N, True); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read(f"opened after {N} days")
-    elif MODE == "weekly":
-        for w in (1, 2): days(7, True); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read(f"opened in week {w}")
-    elif MODE == "untouched": days(N, False); time.sleep(25); read(f"never opened in {N} days")
-    elif MODE == "unused":
-        pc = [p for p in sh("pm list packages permissioncontroller").replace("package:", "").split() if "overlay" not in p][0]
-        say("  auto revoke:", sh(f"appops get {P} AUTO_REVOKE_PERMISSIONS_IF_UNUSED"), pc, "jobs", re.findall(r"JOB #\S+ \S*permissioncontroller\S*", sh("dumpsys jobscheduler"))[:8])
-        def svc(): return "running" if "BackgroundService" in sh("dumpsys activity services " + P) else "gone"
-        def alarm(): return len(re.findall(r"tag=.*LOG_DATA", sh("dumpsys alarm")))
-        def check(t):
-            sh("logcat -c"); sh(f"cmd jobscheduler run -u 0 -f {pc} 2"); time.sleep(20)
-            say(f"\n## after Android's check, {t}: service {svc()}, hourly alarm {alarm()} |", status()); say("  log:", [l[-170:] for l in sh("logcat -d -s HibernationPolicy HibernationController | grep -iE 'activitywatch.*importance|Unused apps|hibernating'").splitlines()][-5:])
-        # Android counts unused time itself and ignores a changed clock; this is its documented switch for trying it.
-        sh("device_config put permissions auto_revoke_unused_threshold_millis2 20000"); use(12); time.sleep(20)
-        say("  threshold 20 s instead of 90 days; service:", svc(), "alarm", alarm()); check("service running")
-        sh(f"kill -9 $(pidof {P})"); time.sleep(6); use(); time.sleep(4); say("  process killed; service:", svc(), "| process", sh("pidof " + P) or "-", "| alarm", alarm()); check("service gone")
-        sh("cmd statusbar expand-notifications"); time.sleep(3); shot("notification"); sh("cmd statusbar collapse")
-        use(); say("  alarm", alarm(), status()); launch(); time.sleep(15); sh("input keyevent KEYCODE_HOME"); time.sleep(18); read("opened"); say("  service", svc(), "alarm", alarm())
+    launch(); time.sleep(10); see("1-app")
+    if not find("^(raw data|data)$"): tap("toggle navigation|navbar-toggler|^menu$|open navigation|navigation drawer"); time.sleep(2); see("2-menu")
+    tap("^(raw data|data)$"); time.sleep(5); see("3-data")
+    for k in range(8):
+        if find("export all buckets as json"): break
+        sh("input swipe 540 1700 540 700 400"); time.sleep(1.5)
+    see("4-export"); tap("export all buckets as json", wait=5); see("5-after-tap")
+    say("  files before save:", saved())
+    if tap("^save$", wait=5): see("6-after-save")
+    say("  files:", saved())
 except Exception: say("FAILED", traceback.format_exc())
 open("out/logcat.txt", "w").write(adb("logcat", "-d", t=90))
